@@ -49,5 +49,14 @@ namespace WindowsFormsApp1.CapaNegocio
                 backupDAO.Restore(ruta, posicion);
             }
         }
+
+        public bool ExisteDB()
+        {
+            using (var context = new MiDbContext())
+            {
+                BackUpDAO backupDAO = new BackUpDAO(context);
+                return backupDAO.ExistsDB();
+            }
+        }
     }
 }

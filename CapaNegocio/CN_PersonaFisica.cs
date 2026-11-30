@@ -40,6 +40,10 @@ namespace WindowsFormsApp1.CapaNegocio
             {
                 errores.Add("TBDni", "El campo dni debe contener un valor numerico.");
             }
+            else if (persona_fisica.dni_persona < 0)
+            {
+                errores.Add("TBDni", "El campo dni no puede ser menor a cero.");
+            }
             else if (persona_fisica.dni_persona > 99999999)
             {
                 errores.Add("TBDni", "El campo dni no puede tener mas de 8 cifras.");

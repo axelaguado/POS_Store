@@ -22,6 +22,8 @@ namespace WindowsFormsApp1.CapaEntidad
 
         public decimal saldo_inicial { get; set; }
 
+        public decimal saldo_esperado { get; set; }
+
         public decimal saldo_cierre { get; set; }
 
         public bool estado_caja { get; set; }

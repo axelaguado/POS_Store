@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using WindowsFormsApp1.CapaDatos;
@@ -112,12 +113,21 @@ namespace WindowsFormsApp1.CapaNegocio
             }
         }
 
-        public List<Caja> ObtenerCajas()
+        public async Task<List<Caja>> ObtenerCajas(CancellationToken token, DateTime date, string username)
         {
             using (var context = new MiDbContext())
             {
                 CajaDAO caja = new CajaDAO(context);
-                return caja.GetCajas();
+                return await caja.GetCajas(token, date, username);
+            }
+        }
+
+        public async Task<List<Caja>> ObtenerCajas(CancellationToken token, DateTime date, bool estado_caja, string username)
+        {
+            using (var context = new MiDbContext())
+            {
+                CajaDAO caja = new CajaDAO(context);
+                return await caja.GetCajas(token, date, estado_caja, username);
             }
         }
 

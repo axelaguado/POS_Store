@@ -5,6 +5,7 @@ using System.Data.SqlClient;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Configuration;
 using System.Threading.Tasks;
 using WindowsFormsApp1.CapaEntidad;
 
@@ -14,7 +15,7 @@ namespace WindowsFormsApp1.CapaDatos
     {
         public MiDbContext context;
 
-        public BackUpDAO (MiDbContext context)
+        public BackUpDAO(MiDbContext context)
         {
             this.context = context;
         }
@@ -25,55 +26,55 @@ namespace WindowsFormsApp1.CapaDatos
 
             using (SqlConnection conexion = new SqlConnection(connection_string))
             {
-                    // @: Le dice a C# que tome todo el texto literalmente tal cual está escrito
-                    string unidad = Directory.Exists(@"D:\") ? @"D:\" : @"C:\";
-                    string carpeta_destino = Path.Combine(unidad, "BackUp_POS");
+                // @: Le dice a C# que tome todo el texto literalmente tal cual está escrito
+                string unidad = Directory.Exists(@"D:\") ? @"D:\" : @"C:\";
+                string carpeta_destino = Path.Combine(unidad, "BackUp_POS");
 
-                    if (!Directory.Exists(carpeta_destino))
-                    {
-                        Directory.CreateDirectory(carpeta_destino);
-                    }
+                if (!Directory.Exists(carpeta_destino))
+                {
+                    Directory.CreateDirectory(carpeta_destino);
+                }
 
-                    string fecha = DateTime.Now.ToString("yyyyMMdd_HHmmss");
-                    string file_name = "BackUp" + fecha + ".bak";
+                string fecha = DateTime.Now.ToString("yyyyMMdd_HHmmss");
+                string file_name = "BackUp" + fecha + ".bak";
 
-                    // Sirve para incrustar variables en una cadena, usando las llaves alrededor de la variable
-                    string ruta_final = Path.Combine(carpeta_destino, $"{file_name}");
+                // Sirve para incrustar variables en una cadena, usando las llaves alrededor de la variable
+                string ruta_final = Path.Combine(carpeta_destino, $"{file_name}");
 
-                    StringBuilder query = new StringBuilder();
+                StringBuilder query = new StringBuilder();
 
-                    /*
-                        La N delante de las comillas simples indica que esa cadena de texto es Unicode (específicamente de tipo NVARCHAR / NCHAR en SQL Server).
-                        ¿Por qué es importante usarla en rutas y nombres?
-                        _ Soporte de caracteres especiales y tildes: 
-                        Permite guardar rutas de carpetas o nombres de backup que contengan tildes (á, é, í, ó, ú), eñes (ñ), símbolos o caracteres de cualquier idioma 
-                        sin que SQL Server los convierta en signos de interrogación (?) o letras corruptas.
-                        _ Buenas prácticas en C#: 
-                        Cuando pasás parámetros de texto (string) desde C# a SQL Server, .NET maneja todos sus strings en Unicode (UTF-16) de forma nativa. 
-                        Usar N'...' asegura que no haya conversión ni pérdida de caracteres entre tu aplicación y el motor de base de datos.
-                    */
+                /*
+                    La N delante de las comillas simples indica que esa cadena de texto es Unicode (específicamente de tipo NVARCHAR / NCHAR en SQL Server).
+                    ¿Por qué es importante usarla en rutas y nombres?
+                    _ Soporte de caracteres especiales y tildes: 
+                    Permite guardar rutas de carpetas o nombres de backup que contengan tildes (á, é, í, ó, ú), eñes (ñ), símbolos o caracteres de cualquier idioma 
+                    sin que SQL Server los convierta en signos de interrogación (?) o letras corruptas.
+                    _ Buenas prácticas en C#: 
+                    Cuando pasás parámetros de texto (string) desde C# a SQL Server, .NET maneja todos sus strings en Unicode (UTF-16) de forma nativa. 
+                    Usar N'...' asegura que no haya conversión ni pérdida de caracteres entre tu aplicación y el motor de base de datos.
+                */
 
-                    query.AppendLine("BACKUP DATABASE [db_distribucion] TO DISK = @Ruta" + // N'D:\\Backup_POS\\" + file_name + "' " +
-                                         " WITH " + // Parametros de la sentencia WITH ..
-                                         "NOFORMAT, " + // Conserva el media header y los conjuntos de copias de seguridad existentes en el archivo - Lo opuesto a FORMAT que borra todo el archivo y crea una estructura nueva.
-                                         "NOINIT, " + // Agrega este nuevo backup al final del archivo especificado, manteniendo intactos los backups anteriores guardados dentro de ese mismo archivo - INIT: si quisieras sobrescribir el contenido previo.
-                                         "NAME = 'DB_distribucion - Full Database Backup´" + fecha + "', " + // Asigna una etiqueta interna al conjunto de respaldo. Sirve para identificarlo luego al listar el historial del archivo con RESTORE HEADERONLY.
-                                         "SKIP, " + // Omite la verificación de fecha de expiración de los backups existentes en el archivo antes de escribir encima o agregar uno nuevo.
-                                         "NOREWIND, " + // Mantiene la cinta abierta al finalizar. Es un parámetro heredado de las unidades de cinta magnética; SQL Server lo ignora cuando el destino es DISK.
-                                         "NOUNLOAD, " + // Indica que no se expulse automáticamente la cinta al terminar.Al igual que NOREWIND, no tiene efecto en respaldos a disco y suele aparecer porque es la plantilla que genera por defecto el asistente de SSMS.
-                                         "STATS = 10"); // Envía un mensaje informativo de progreso cada vez que se completa un 10% del proceso. Es el parámetro clave para alimentar barras de progreso.
+                query.AppendLine("BACKUP DATABASE [db_distribucion] TO DISK = @Ruta" + // N'D:\\Backup_POS\\" + file_name + "' " +
+                                     " WITH " + // Parametros de la sentencia WITH ..
+                                     "NOFORMAT, " + // Conserva el media header y los conjuntos de copias de seguridad existentes en el archivo - Lo opuesto a FORMAT que borra todo el archivo y crea una estructura nueva.
+                                     "NOINIT, " + // Agrega este nuevo backup al final del archivo especificado, manteniendo intactos los backups anteriores guardados dentro de ese mismo archivo - INIT: si quisieras sobrescribir el contenido previo.
+                                     "NAME = 'DB_distribucion - Full Database Backup´" + fecha + "', " + // Asigna una etiqueta interna al conjunto de respaldo. Sirve para identificarlo luego al listar el historial del archivo con RESTORE HEADERONLY.
+                                     "SKIP, " + // Omite la verificación de fecha de expiración de los backups existentes en el archivo antes de escribir encima o agregar uno nuevo.
+                                     "NOREWIND, " + // Mantiene la cinta abierta al finalizar. Es un parámetro heredado de las unidades de cinta magnética; SQL Server lo ignora cuando el destino es DISK.
+                                     "NOUNLOAD, " + // Indica que no se expulse automáticamente la cinta al terminar.Al igual que NOREWIND, no tiene efecto en respaldos a disco y suele aparecer porque es la plantilla que genera por defecto el asistente de SSMS.
+                                     "STATS = 10"); // Envía un mensaje informativo de progreso cada vez que se completa un 10% del proceso. Es el parámetro clave para alimentar barras de progreso.
 
-                    // SqlCommand representa un procedimiento almacenado o una instruccion Transac-SQL que se ejecuta en una BD de SQL Server
-                    SqlCommand cmd = new SqlCommand(query.ToString(), conexion);
+                // SqlCommand representa un procedimiento almacenado o una instruccion Transac-SQL que se ejecuta en una BD de SQL Server
+                SqlCommand cmd = new SqlCommand(query.ToString(), conexion);
 
-                    conexion.Open();
-                    cmd.Parameters.Add("@Ruta", SqlDbType.NVarChar, 500).Value = ruta_final;
-                    cmd.CommandType = CommandType.Text;
-                    cmd.CommandTimeout = 0;
-                    cmd.ExecuteNonQuery();
-                    conexion.Close();
+                conexion.Open();
+                cmd.Parameters.Add("@Ruta", SqlDbType.NVarChar, 500).Value = ruta_final;
+                cmd.CommandType = CommandType.Text;
+                cmd.CommandTimeout = 0;
+                cmd.ExecuteNonQuery();
+                conexion.Close();
 
-                    return ruta_final;
+                return ruta_final;
             }
         }
 
@@ -97,7 +98,7 @@ namespace WindowsFormsApp1.CapaDatos
                 string logicalLog = "";
 
                 // RESOTRE FILELISTONLY - devuelve una lista con los archivos de datos, de registro y contenedores incluidos en un conjunto de copia de seguridad
-                // Esto srive siempre y cuando el archivo no tengas mas de un BackUp en el historial. O debemos indicar la posicion.
+                // Esta implementacion siempre y cuando el archivo no tengas mas de un BackUp en el historial. O debemos indicar la posicion.
                 using (SqlCommand cmdFileList = new SqlCommand("RESTORE FILELISTONLY FROM DISK = @RutaBak;", conexion))
                 {
                     cmdFileList.Parameters.Add("@RutaBak", SqlDbType.NVarChar, 500).Value = rutaBak;
@@ -227,15 +228,15 @@ namespace WindowsFormsApp1.CapaDatos
             }
         }
 
-        public string GetBDActive() 
-        { 
+        public string GetBDActive()
+        {
             return this.context.Database.Connection.Database;
         }
 
         public string GetFoldRestore()
         {
             // @: Le dice a C# que tome todo el texto literalmente tal cual está escrito
-            string unidad = Directory.Exists(@"D:\")? @"D:\" : @"C:\";
+            string unidad = Directory.Exists(@"D:\") ? @"D:\" : @"C:\";
             string carpeta_backup = Path.Combine(unidad, "BackUp_POS");
 
             if (!Directory.Exists(carpeta_backup))
@@ -246,37 +247,27 @@ namespace WindowsFormsApp1.CapaDatos
             return carpeta_backup;
         }
 
-        // RESTORE basico, sirve siempre y cuando la PC en la que se hace el RESTORE ya cuenta con lo archivos (.mdf y .ldf).
-        public int Restore(string ruta)
+        public bool ExistsDB() 
         {
-            string connection_string = this.context.Database.Connection.ConnectionString;
+            // Lee el texto crudo del App.config SIN tocar Entity Framework ni intentar abrir db_distribucion
+            string rawConn = ConfigurationManager.ConnectionStrings["MiDbContext"].ConnectionString;
 
-            using (SqlConnection conexion = new SqlConnection(connection_string))
+            var builder = new SqlConnectionStringBuilder(rawConn)
             {
-                StringBuilder query = new StringBuilder();
+                InitialCatalog = "master",
+            };
 
-                // Nos colocamos en la BD master 
-                query.AppendLine("USE master;");
-
-                // Seteamos la opcion de usuario unico.
-                query.AppendLine("ALTER DATABASE [db_distribucion] SET SINGLE_USER WITH ROLLBACK IMMEDIATE;");
-
-                // Restauramos la BD
-                query.AppendLine($"RESTORE DATABASE [db_distribucion] FROM DISK = N'{ruta}' WITH REPLACE;");
-
-                // Volvemos a permitir los multiples usr+uarios.
-                query.AppendLine("ALTER DATABASE [db_distribucion] SET MULTI_USER;");
-
-                SqlCommand cmd = new SqlCommand(query.ToString(), conexion);
+            using (SqlConnection conexion = new SqlConnection(builder.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand("SELECT DB_ID('db_distribucion');", conexion))
+            {
                 conexion.Open();
-                cmd.CommandType = CommandType.Text;
-                cmd.ExecuteNonQuery();
-                conexion.Close();
 
-                return 1;
+                object resultado = cmd.ExecuteScalar();
+
+                return (resultado != null && resultado != DBNull.Value);
             }
         }
-        
+
         /*
         public List<BackupItem> ObtenerHistorialArchivo(string rutaBak)
         {
@@ -316,96 +307,6 @@ namespace WindowsFormsApp1.CapaDatos
 
             // Ordenamos del más reciente al más antiguo para que el último aparezca primero
             return lista.OrderByDescending(x => x.Posicion).ToList();
-        }
-        */
-
-        /*
-         public void RestoreConReubicacion(string rutaBak, string nombreBaseDestino, int posicionFile = 1)
-         {
-            
-            // 1. Apuntamos la conexión a 'master' para no bloquear la base a restaurar
-            var builder = new SqlConnectionStringBuilder(this.context.Database.Connection.ConnectionString)
-            {
-                InitialCatalog = "master"
-            };
-
-            using (SqlConnection conexion = new SqlConnection(builder.ConnectionString))
-            {
-                conexion.Open();
-
-                // 2. Averiguamos las carpetas por defecto del servidor destino
-                string rutaDatosServidor = "";
-                string rutaLogsServidor = "";
-                string queryRutas = "SELECT SERVERPROPERTY('InstanceDefaultDataPath'), SERVERPROPERTY('InstanceDefaultLogPath');";
-
-                using (SqlCommand cmdRutas = new SqlCommand(queryRutas, conexion))
-                using (SqlDataReader reader = cmdRutas.ExecuteReader())
-                {
-                    if (reader.Read())
-                    {
-                        rutaDatosServidor = reader[0].ToString();
-                        rutaLogsServidor = reader[1].ToString();
-                    }
-                }
-
-                // 3. Leemos los nombres lógicos internos del archivo .bak
-                string logicalData = "";
-                string logicalLog = "";
-                string queryFileList = "RESTORE FILELISTONLY FROM DISK = @RutaBak;";
-
-                using (SqlCommand cmdFiles = new SqlCommand(queryFileList, conexion))
-                {
-                    cmdFiles.Parameters.Add("@RutaBak", SqlDbType.NVarChar, 500).Value = rutaBak;
-                    using (SqlDataReader reader = cmdFiles.ExecuteReader())
-                    {
-                        while (reader.Read())
-                        {
-                            string tipo = reader["Type"].ToString(); // 'D' = Data (.mdf), 'L' = Log (.ldf)
-                            string nombreLogico = reader["LogicalName"].ToString();
-
-                            if (tipo == "D") logicalData = nombreLogico;
-                            else if (tipo == "L") logicalLog = nombreLogico;
-                        }
-                    }
-                }
-
-                // 4. Armamos las nuevas rutas físicas combinando la carpeta del servidor + nombre de la BD
-                string nuevoMdf = Path.Combine(rutaDatosServidor, $"{nombreBaseDestino}.mdf");
-                string nuevoLdf = Path.Combine(rutaLogsServidor, $"{nombreBaseDestino}_log.ldf");
-                string dbSegura = $"[{nombreBaseDestino.Replace("]", "]]")}]";
-
-                // 5. Ejecutamos el Restore cerrando conexiones activas si la base ya existe
-                string queryRestore = $@"
-                    IF EXISTS (SELECT name FROM sys.databases WHERE name = @NombreBD)
-                    BEGIN
-                        ALTER DATABASE {dbSegura} SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
-                    END
-
-                    RESTORE DATABASE {dbSegura}
-                    FROM DISK = @RutaBak
-                    WITH FILE = @Posicion,
-                         MOVE @LogicalData TO @NuevoMdf,
-                         MOVE @LogicalLog  TO @NuevoLdf,
-                         REPLACE,
-                         RECOVERY,
-                         STATS = 10;
-
-                    ALTER DATABASE {dbSegura} SET MULTI_USER;";
-
-                using (SqlCommand cmdRestore = new SqlCommand(queryRestore, conexion))
-                {
-                    cmdRestore.CommandTimeout = 0;
-                    cmdRestore.Parameters.Add("@NombreBD", SqlDbType.NVarChar, 128).Value = nombreBaseDestino;
-                    cmdRestore.Parameters.Add("@RutaBak", SqlDbType.NVarChar, 500).Value = rutaBak;
-                    cmdRestore.Parameters.Add("@Posicion", SqlDbType.Int).Value = posicionFile;
-                    cmdRestore.Parameters.Add("@LogicalData", SqlDbType.NVarChar, 128).Value = logicalData;
-                    cmdRestore.Parameters.Add("@NuevoMdf", SqlDbType.NVarChar, 500).Value = nuevoMdf;
-                    cmdRestore.Parameters.Add("@LogicalLog", SqlDbType.NVarChar, 128).Value = logicalLog;
-                    cmdRestore.Parameters.Add("@NuevoLdf", SqlDbType.NVarChar, 500).Value = nuevoLdf;
-
-                    cmdRestore.ExecuteNonQuery();
-                }
-            }
         }
         */
     }

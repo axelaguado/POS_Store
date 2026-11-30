@@ -22,6 +22,9 @@ namespace WindowsFormsApp1.CapaDatos
         public MiDbContext() : base("name=MiDbContext")
         {
             this.Database.Log = s => System.Diagnostics.Debug.WriteLine(s);
+
+            // Esto lo hacemos para que el sistema no implemente la BD segun EF, sino que podemos usar nuestro archivo .sql y hacer correr la implementacion que hicimos con todas las restricciones correspondientes.
+            Database.SetInitializer<MiDbContext>(null);
         }
 
         // Seccion Persona.   
@@ -500,6 +503,7 @@ namespace WindowsFormsApp1.CapaDatos
             cajaConfig.Property(c => c.fecha_apertura).IsRequired();
             cajaConfig.Property(c => c.fecha_cierre);
             cajaConfig.Property(c => c.saldo_inicial).HasPrecision(10, 2).IsRequired();
+            cajaConfig.Property(c => c.saldo_esperado).HasPrecision(10, 2);
             cajaConfig.Property(c => c.saldo_cierre).HasPrecision(10, 2);
             cajaConfig.Property(c => c.estado_caja).IsRequired();
 

@@ -688,6 +688,7 @@ namespace WindowsFormsApp1.CapaPresentacion
         {
             cts.Cancel(); // Cancela la consulta anterior si aún está en proceso
             cts = new CancellationTokenSource(); // Crea un nuevo token de cancelación
+            var token = cts.Token;
 
             CN_Cliente cliente = new CN_Cliente(); 
             List<ClienteDTO> lista = new List<ClienteDTO>();
@@ -698,12 +699,18 @@ namespace WindowsFormsApp1.CapaPresentacion
                 {
                     if (int.TryParse(this.TBBuscar.Text, out _))
                     {
-                        this.LoadTableClientes(await cliente.GetClientes_Identificacion(cts.Token, Convert.ToInt32(this.TBBuscar.Text))); 
+                        this.LoadTableClientes(await cliente.GetClientes_Identificacion(token, Convert.ToInt32(this.TBBuscar.Text))); 
                     } 
                 }
-                catch (TaskCanceledException)
+                catch (Exception) when (token.IsCancellationRequested)
                 {
-                    // La consulta fue cancelada, no hacemos nada   
+                    // Atrapa TaskCanceledException, EntityCommandExecutionException, SqlException...
+                    // CUALQUIER error que haya ocurrido porque ESTE token específico fue cancelado.
+                }
+                catch (Exception ex)
+                {
+                    // Solo llega acá si hubo un error REAL cuando el token NO fue cancelado.
+                    MessageBox.Show($"Error al buscar: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         } 

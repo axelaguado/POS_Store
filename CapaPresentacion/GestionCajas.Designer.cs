@@ -28,10 +28,10 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
             this.panel1 = new System.Windows.Forms.Panel();
             this.DGVCajas = new System.Windows.Forms.DataGridView();
             this.CCaja = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -62,13 +62,13 @@
             this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
             this.panel6 = new System.Windows.Forms.Panel();
             this.BTNBuscarDniCuit = new System.Windows.Forms.Button();
-            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.TBBusqueda = new System.Windows.Forms.TextBox();
             this.label3 = new System.Windows.Forms.Label();
             this.panel8 = new System.Windows.Forms.Panel();
             this.label2 = new System.Windows.Forms.Label();
             this.dateTimePicker1 = new System.Windows.Forms.DateTimePicker();
             this.panel3 = new System.Windows.Forms.Panel();
-            this.button1 = new System.Windows.Forms.Button();
+            this.BTNFiltrarCajas = new System.Windows.Forms.Button();
             this.comboBox1 = new System.Windows.Forms.ComboBox();
             this.label1 = new System.Windows.Forms.Label();
             this.BTVolver = new System.Windows.Forms.Button();
@@ -99,10 +99,9 @@
             this.panel1.Controls.Add(this.tableLayoutPanel1);
             this.panel1.Controls.Add(this.BTVolver);
             this.panel1.Controls.Add(this.panel2);
-            this.panel1.Location = new System.Drawing.Point(20, 20);
-            this.panel1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.panel1.Location = new System.Drawing.Point(13, 13);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1162, 654);
+            this.panel1.Size = new System.Drawing.Size(775, 425);
             this.panel1.TabIndex = 0;
             // 
             // DGVCajas
@@ -118,14 +117,14 @@
             this.DGVCajas.BackgroundColor = System.Drawing.SystemColors.Control;
             this.DGVCajas.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.DGVCajas.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.DarkTurquoise;
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.DarkTurquoise;
-            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.DGVCajas.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = System.Drawing.Color.DarkTurquoise;
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle5.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.Color.DarkTurquoise;
+            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.DGVCajas.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
             this.DGVCajas.ColumnHeadersHeight = 30;
             this.DGVCajas.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.DGVCajas.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -138,26 +137,25 @@
             this.CVentas,
             this.CGanancia,
             this.CAccion});
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.PaleTurquoise;
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.DGVCajas.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle7.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle7.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle7.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.Color.PaleTurquoise;
+            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.DGVCajas.DefaultCellStyle = dataGridViewCellStyle7;
             this.DGVCajas.EnableHeadersVisualStyles = false;
-            this.DGVCajas.Location = new System.Drawing.Point(24, 231);
-            this.DGVCajas.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.DGVCajas.Location = new System.Drawing.Point(16, 150);
             this.DGVCajas.Name = "DGVCajas";
             this.DGVCajas.RowHeadersVisible = false;
             this.DGVCajas.RowHeadersWidth = 62;
-            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.PaleTurquoise;
-            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.ControlText;
-            this.DGVCajas.RowsDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle8.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle8.SelectionBackColor = System.Drawing.Color.PaleTurquoise;
+            dataGridViewCellStyle8.SelectionForeColor = System.Drawing.SystemColors.ControlText;
+            this.DGVCajas.RowsDefaultCellStyle = dataGridViewCellStyle8;
             this.DGVCajas.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.DGVCajas.Size = new System.Drawing.Size(1108, 354);
+            this.DGVCajas.Size = new System.Drawing.Size(739, 230);
             this.DGVCajas.TabIndex = 2;
             // 
             // CCaja
@@ -210,11 +208,11 @@
             // 
             // CAccion
             // 
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.BackColor = System.Drawing.Color.LightCoral;
-            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.LightCoral;
-            this.CAccion.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle6.BackColor = System.Drawing.Color.LightCoral;
+            dataGridViewCellStyle6.ForeColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.Color.LightCoral;
+            this.CAccion.DefaultCellStyle = dataGridViewCellStyle6;
             this.CAccion.HeaderText = "Accion";
             this.CAccion.MinimumWidth = 8;
             this.CAccion.Name = "CAccion";
@@ -229,13 +227,12 @@
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel1.Controls.Add(this.tableLayoutPanel3, 1, 0);
             this.tableLayoutPanel1.Controls.Add(this.tableLayoutPanel2, 0, 0);
-            this.tableLayoutPanel1.Location = new System.Drawing.Point(20, 75);
-            this.tableLayoutPanel1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.tableLayoutPanel1.Location = new System.Drawing.Point(13, 49);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
             this.tableLayoutPanel1.RowCount = 1;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 146F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(1118, 146);
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 95F));
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(745, 95);
             this.tableLayoutPanel1.TabIndex = 5;
             // 
             // tableLayoutPanel3
@@ -246,18 +243,17 @@
             this.tableLayoutPanel3.ColumnCount = 2;
             this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 30F));
+            this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
             this.tableLayoutPanel3.Controls.Add(this.panel5, 1, 0);
             this.tableLayoutPanel3.Controls.Add(this.panel4, 0, 1);
             this.tableLayoutPanel3.Controls.Add(this.panel7, 1, 1);
             this.tableLayoutPanel3.Controls.Add(this.panel9, 0, 0);
-            this.tableLayoutPanel3.Location = new System.Drawing.Point(563, 5);
-            this.tableLayoutPanel3.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.tableLayoutPanel3.Location = new System.Drawing.Point(375, 3);
             this.tableLayoutPanel3.Name = "tableLayoutPanel3";
             this.tableLayoutPanel3.RowCount = 2;
             this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel3.Size = new System.Drawing.Size(551, 136);
+            this.tableLayoutPanel3.Size = new System.Drawing.Size(367, 88);
             this.tableLayoutPanel3.TabIndex = 0;
             // 
             // panel5
@@ -268,10 +264,9 @@
             this.panel5.Controls.Add(this.LVGanancias);
             this.panel5.Controls.Add(this.label11);
             this.panel5.Controls.Add(this.label12);
-            this.panel5.Location = new System.Drawing.Point(279, 5);
-            this.panel5.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.panel5.Location = new System.Drawing.Point(186, 3);
             this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(268, 58);
+            this.panel5.Size = new System.Drawing.Size(178, 38);
             this.panel5.TabIndex = 4;
             // 
             // LVGanancias
@@ -279,10 +274,9 @@
             this.LVGanancias.AutoSize = true;
             this.LVGanancias.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LVGanancias.ForeColor = System.Drawing.SystemColors.Control;
-            this.LVGanancias.Location = new System.Drawing.Point(4, 34);
-            this.LVGanancias.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.LVGanancias.Location = new System.Drawing.Point(3, 22);
             this.LVGanancias.Name = "LVGanancias";
-            this.LVGanancias.Size = new System.Drawing.Size(124, 20);
+            this.LVGanancias.Size = new System.Drawing.Size(89, 13);
             this.LVGanancias.TabIndex = 4;
             this.LVGanancias.Text = "$2.470.985,43";
             // 
@@ -291,10 +285,9 @@
             this.label11.AutoSize = true;
             this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label11.ForeColor = System.Drawing.SystemColors.Control;
-            this.label11.Location = new System.Drawing.Point(122, 6);
-            this.label11.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label11.Location = new System.Drawing.Point(81, 4);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(68, 20);
+            this.label11.Size = new System.Drawing.Size(42, 13);
             this.label11.TabIndex = 3;
             this.label11.Text = "(brutas)";
             // 
@@ -303,10 +296,9 @@
             this.label12.AutoSize = true;
             this.label12.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label12.ForeColor = System.Drawing.SystemColors.Control;
-            this.label12.Location = new System.Drawing.Point(4, 3);
-            this.label12.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label12.Location = new System.Drawing.Point(3, 2);
             this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(115, 25);
+            this.label12.Size = new System.Drawing.Size(81, 16);
             this.label12.TabIndex = 2;
             this.label12.Text = "Ganancias";
             // 
@@ -317,10 +309,9 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panel4.Controls.Add(this.LVAbiertas);
             this.panel4.Controls.Add(this.LCaja);
-            this.panel4.Location = new System.Drawing.Point(4, 73);
-            this.panel4.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.panel4.Location = new System.Drawing.Point(3, 47);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(267, 58);
+            this.panel4.Size = new System.Drawing.Size(177, 38);
             this.panel4.TabIndex = 1;
             // 
             // LVAbiertas
@@ -329,10 +320,9 @@
             this.LVAbiertas.AutoSize = true;
             this.LVAbiertas.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LVAbiertas.ForeColor = System.Drawing.SystemColors.Control;
-            this.LVAbiertas.Location = new System.Drawing.Point(221, 12);
-            this.LVAbiertas.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.LVAbiertas.Location = new System.Drawing.Point(146, 8);
             this.LVAbiertas.Name = "LVAbiertas";
-            this.LVAbiertas.Size = new System.Drawing.Size(24, 25);
+            this.LVAbiertas.Size = new System.Drawing.Size(15, 16);
             this.LVAbiertas.TabIndex = 4;
             this.LVAbiertas.Text = "4";
             // 
@@ -341,10 +331,9 @@
             this.LCaja.AutoSize = true;
             this.LCaja.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LCaja.ForeColor = System.Drawing.SystemColors.Control;
-            this.LCaja.Location = new System.Drawing.Point(4, 12);
-            this.LCaja.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.LCaja.Location = new System.Drawing.Point(3, 8);
             this.LCaja.Name = "LCaja";
-            this.LCaja.Size = new System.Drawing.Size(92, 25);
+            this.LCaja.Size = new System.Drawing.Size(65, 16);
             this.LCaja.TabIndex = 2;
             this.LCaja.Text = "Abiertas";
             // 
@@ -355,10 +344,9 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panel7.Controls.Add(this.LVCerradas);
             this.panel7.Controls.Add(this.label4);
-            this.panel7.Location = new System.Drawing.Point(279, 73);
-            this.panel7.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.panel7.Location = new System.Drawing.Point(186, 47);
             this.panel7.Name = "panel7";
-            this.panel7.Size = new System.Drawing.Size(268, 58);
+            this.panel7.Size = new System.Drawing.Size(178, 38);
             this.panel7.TabIndex = 2;
             // 
             // LVCerradas
@@ -367,10 +355,9 @@
             this.LVCerradas.AutoSize = true;
             this.LVCerradas.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LVCerradas.ForeColor = System.Drawing.SystemColors.Control;
-            this.LVCerradas.Location = new System.Drawing.Point(232, 12);
-            this.LVCerradas.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.LVCerradas.Location = new System.Drawing.Point(154, 8);
             this.LVCerradas.Name = "LVCerradas";
-            this.LVCerradas.Size = new System.Drawing.Size(24, 25);
+            this.LVCerradas.Size = new System.Drawing.Size(15, 16);
             this.LVCerradas.TabIndex = 3;
             this.LVCerradas.Text = "3";
             // 
@@ -379,10 +366,9 @@
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label4.ForeColor = System.Drawing.SystemColors.Control;
-            this.label4.Location = new System.Drawing.Point(4, 12);
-            this.label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label4.Location = new System.Drawing.Point(3, 8);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(101, 25);
+            this.label4.Size = new System.Drawing.Size(71, 16);
             this.label4.TabIndex = 2;
             this.label4.Text = "Cerradas";
             // 
@@ -394,10 +380,9 @@
             this.panel9.Controls.Add(this.LVVentas);
             this.panel9.Controls.Add(this.label6);
             this.panel9.Controls.Add(this.label5);
-            this.panel9.Location = new System.Drawing.Point(4, 5);
-            this.panel9.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.panel9.Location = new System.Drawing.Point(3, 3);
             this.panel9.Name = "panel9";
-            this.panel9.Size = new System.Drawing.Size(267, 58);
+            this.panel9.Size = new System.Drawing.Size(177, 38);
             this.panel9.TabIndex = 3;
             // 
             // LVVentas
@@ -405,10 +390,9 @@
             this.LVVentas.AutoSize = true;
             this.LVVentas.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LVVentas.ForeColor = System.Drawing.SystemColors.Control;
-            this.LVVentas.Location = new System.Drawing.Point(4, 34);
-            this.LVVentas.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.LVVentas.Location = new System.Drawing.Point(3, 22);
             this.LVVentas.Name = "LVVentas";
-            this.LVVentas.Size = new System.Drawing.Size(124, 20);
+            this.LVVentas.Size = new System.Drawing.Size(89, 13);
             this.LVVentas.TabIndex = 4;
             this.LVVentas.Text = "$7.890.985,43";
             // 
@@ -417,10 +401,9 @@
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label6.ForeColor = System.Drawing.SystemColors.Control;
-            this.label6.Location = new System.Drawing.Point(82, 6);
-            this.label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label6.Location = new System.Drawing.Point(55, 4);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(115, 20);
+            this.label6.Size = new System.Drawing.Size(72, 13);
             this.label6.TabIndex = 3;
             this.label6.Text = "(cajas del dia)";
             // 
@@ -429,10 +412,9 @@
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label5.ForeColor = System.Drawing.SystemColors.Control;
-            this.label5.Location = new System.Drawing.Point(4, 3);
-            this.label5.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label5.Location = new System.Drawing.Point(3, 2);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(80, 25);
+            this.label5.Size = new System.Drawing.Size(55, 16);
             this.label5.TabIndex = 2;
             this.label5.Text = "Ventas";
             // 
@@ -446,13 +428,12 @@
             this.tableLayoutPanel2.Controls.Add(this.panel6, 0, 0);
             this.tableLayoutPanel2.Controls.Add(this.panel8, 0, 1);
             this.tableLayoutPanel2.Controls.Add(this.panel3, 1, 1);
-            this.tableLayoutPanel2.Location = new System.Drawing.Point(4, 5);
-            this.tableLayoutPanel2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.tableLayoutPanel2.Location = new System.Drawing.Point(3, 3);
             this.tableLayoutPanel2.Name = "tableLayoutPanel2";
             this.tableLayoutPanel2.RowCount = 2;
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel2.Size = new System.Drawing.Size(551, 136);
+            this.tableLayoutPanel2.Size = new System.Drawing.Size(366, 88);
             this.tableLayoutPanel2.TabIndex = 3;
             // 
             // panel6
@@ -462,12 +443,11 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.tableLayoutPanel2.SetColumnSpan(this.panel6, 2);
             this.panel6.Controls.Add(this.BTNBuscarDniCuit);
-            this.panel6.Controls.Add(this.textBox1);
+            this.panel6.Controls.Add(this.TBBusqueda);
             this.panel6.Controls.Add(this.label3);
-            this.panel6.Location = new System.Drawing.Point(4, 5);
-            this.panel6.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.panel6.Location = new System.Drawing.Point(3, 3);
             this.panel6.Name = "panel6";
-            this.panel6.Size = new System.Drawing.Size(543, 58);
+            this.panel6.Size = new System.Drawing.Size(360, 38);
             this.panel6.TabIndex = 5;
             // 
             // BTNBuscarDniCuit
@@ -477,33 +457,31 @@
             this.BTNBuscarDniCuit.FlatAppearance.BorderSize = 0;
             this.BTNBuscarDniCuit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTNBuscarDniCuit.Image = global::WindowsFormsApp1.Properties.Resources.lupa;
-            this.BTNBuscarDniCuit.Location = new System.Drawing.Point(473, 8);
-            this.BTNBuscarDniCuit.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.BTNBuscarDniCuit.Location = new System.Drawing.Point(313, 5);
             this.BTNBuscarDniCuit.Name = "BTNBuscarDniCuit";
-            this.BTNBuscarDniCuit.Size = new System.Drawing.Size(66, 35);
+            this.BTNBuscarDniCuit.Size = new System.Drawing.Size(44, 23);
             this.BTNBuscarDniCuit.TabIndex = 22;
             this.BTNBuscarDniCuit.UseVisualStyleBackColor = false;
             // 
-            // textBox1
+            // TBBusqueda
             // 
-            this.textBox1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.TBBusqueda.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.textBox1.ForeColor = System.Drawing.Color.DimGray;
-            this.textBox1.Location = new System.Drawing.Point(74, 11);
-            this.textBox1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(388, 26);
-            this.textBox1.TabIndex = 5;
-            this.textBox1.Text = "Buscar por empleado o por caja";
+            this.TBBusqueda.ForeColor = System.Drawing.Color.DimGray;
+            this.TBBusqueda.Location = new System.Drawing.Point(49, 7);
+            this.TBBusqueda.Name = "TBBusqueda";
+            this.TBBusqueda.Size = new System.Drawing.Size(258, 20);
+            this.TBBusqueda.TabIndex = 5;
+            this.TBBusqueda.Text = "Buscar por usuario..";
+            this.TBBusqueda.TextChanged += new System.EventHandler(this.TBBusqueda_TextChanged);
             // 
             // label3
             // 
             this.label3.AutoSize = true;
             this.label3.ForeColor = System.Drawing.SystemColors.Control;
-            this.label3.Location = new System.Drawing.Point(4, 15);
-            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label3.Location = new System.Drawing.Point(3, 10);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(63, 20);
+            this.label3.Size = new System.Drawing.Size(43, 13);
             this.label3.TabIndex = 4;
             this.label3.Text = "Buscar:";
             // 
@@ -514,20 +492,18 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panel8.Controls.Add(this.label2);
             this.panel8.Controls.Add(this.dateTimePicker1);
-            this.panel8.Location = new System.Drawing.Point(4, 73);
-            this.panel8.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.panel8.Location = new System.Drawing.Point(3, 47);
             this.panel8.Name = "panel8";
-            this.panel8.Size = new System.Drawing.Size(236, 58);
+            this.panel8.Size = new System.Drawing.Size(156, 38);
             this.panel8.TabIndex = 3;
             // 
             // label2
             // 
             this.label2.AutoSize = true;
             this.label2.ForeColor = System.Drawing.SystemColors.Control;
-            this.label2.Location = new System.Drawing.Point(4, 18);
-            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label2.Location = new System.Drawing.Point(3, 12);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(58, 20);
+            this.label2.Size = new System.Drawing.Size(40, 13);
             this.label2.TabIndex = 2;
             this.label2.Text = "Fecha:";
             // 
@@ -536,10 +512,9 @@
             this.dateTimePicker1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dateTimePicker1.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dateTimePicker1.Location = new System.Drawing.Point(74, 8);
-            this.dateTimePicker1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.dateTimePicker1.Location = new System.Drawing.Point(49, 5);
             this.dateTimePicker1.Name = "dateTimePicker1";
-            this.dateTimePicker1.Size = new System.Drawing.Size(156, 26);
+            this.dateTimePicker1.Size = new System.Drawing.Size(104, 20);
             this.dateTimePicker1.TabIndex = 3;
             // 
             // panel3
@@ -547,28 +522,27 @@
             this.panel3.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.panel3.Controls.Add(this.button1);
+            this.panel3.Controls.Add(this.BTNFiltrarCajas);
             this.panel3.Controls.Add(this.comboBox1);
             this.panel3.Controls.Add(this.label1);
-            this.panel3.Location = new System.Drawing.Point(248, 73);
-            this.panel3.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.panel3.Location = new System.Drawing.Point(165, 47);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(299, 58);
+            this.panel3.Size = new System.Drawing.Size(198, 38);
             this.panel3.TabIndex = 4;
             // 
-            // button1
+            // BTNFiltrarCajas
             // 
-            this.button1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.button1.BackColor = System.Drawing.Color.Silver;
-            this.button1.FlatAppearance.BorderSize = 0;
-            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button1.Location = new System.Drawing.Point(228, 5);
-            this.button1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(66, 37);
-            this.button1.TabIndex = 23;
-            this.button1.Text = "Filtrar";
-            this.button1.UseVisualStyleBackColor = false;
+            this.BTNFiltrarCajas.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.BTNFiltrarCajas.BackColor = System.Drawing.Color.Silver;
+            this.BTNFiltrarCajas.FlatAppearance.BorderSize = 0;
+            this.BTNFiltrarCajas.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTNFiltrarCajas.Location = new System.Drawing.Point(151, 3);
+            this.BTNFiltrarCajas.Name = "BTNFiltrarCajas";
+            this.BTNFiltrarCajas.Size = new System.Drawing.Size(44, 24);
+            this.BTNFiltrarCajas.TabIndex = 23;
+            this.BTNFiltrarCajas.Text = "Filtrar";
+            this.BTNFiltrarCajas.UseVisualStyleBackColor = false;
+            this.BTNFiltrarCajas.Click += new System.EventHandler(this.BTNFiltrarCajas_Click);
             // 
             // comboBox1
             // 
@@ -579,10 +553,9 @@
             "Todos",
             "Abiertas",
             "Cerradas"});
-            this.comboBox1.Location = new System.Drawing.Point(78, 8);
-            this.comboBox1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.comboBox1.Location = new System.Drawing.Point(52, 5);
             this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(140, 28);
+            this.comboBox1.Size = new System.Drawing.Size(94, 21);
             this.comboBox1.TabIndex = 1;
             this.comboBox1.Text = "Seleccionar";
             // 
@@ -590,10 +563,9 @@
             // 
             this.label1.AutoSize = true;
             this.label1.ForeColor = System.Drawing.SystemColors.Control;
-            this.label1.Location = new System.Drawing.Point(4, 17);
-            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label1.Location = new System.Drawing.Point(3, 11);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(64, 20);
+            this.label1.Size = new System.Drawing.Size(43, 13);
             this.label1.TabIndex = 0;
             this.label1.Text = "Estado:";
             // 
@@ -605,10 +577,9 @@
             this.BTVolver.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Cyan;
             this.BTVolver.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTVolver.ForeColor = System.Drawing.Color.Cyan;
-            this.BTVolver.Location = new System.Drawing.Point(24, 600);
-            this.BTVolver.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.BTVolver.Location = new System.Drawing.Point(16, 390);
             this.BTVolver.Name = "BTVolver";
-            this.BTVolver.Size = new System.Drawing.Size(112, 35);
+            this.BTVolver.Size = new System.Drawing.Size(75, 23);
             this.BTVolver.TabIndex = 4;
             this.BTVolver.Text = "<< Volver";
             this.BTVolver.UseVisualStyleBackColor = true;
@@ -621,31 +592,28 @@
             this.panel2.BackColor = System.Drawing.Color.DarkTurquoise;
             this.panel2.Controls.Add(this.LTitulo);
             this.panel2.Location = new System.Drawing.Point(0, 0);
-            this.panel2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(1162, 51);
+            this.panel2.Size = new System.Drawing.Size(775, 33);
             this.panel2.TabIndex = 0;
             // 
             // LTitulo
             // 
             this.LTitulo.AutoSize = true;
             this.LTitulo.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.LTitulo.Location = new System.Drawing.Point(4, 11);
-            this.LTitulo.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.LTitulo.Location = new System.Drawing.Point(3, 7);
             this.LTitulo.Name = "LTitulo";
-            this.LTitulo.Size = new System.Drawing.Size(200, 29);
+            this.LTitulo.Size = new System.Drawing.Size(132, 19);
             this.LTitulo.TabIndex = 3;
             this.LTitulo.Text = "Resumen de Caja";
             // 
             // GestionCajas
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.DimGray;
-            this.ClientSize = new System.Drawing.Size(1200, 692);
+            this.ClientSize = new System.Drawing.Size(800, 450);
             this.Controls.Add(this.panel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
-            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "GestionCajas";
             this.Text = "GestionCajas";
             this.panel1.ResumeLayout(false);
@@ -687,9 +655,9 @@
         private System.Windows.Forms.DateTimePicker dateTimePicker1;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Button BTNBuscarDniCuit;
-        private System.Windows.Forms.TextBox textBox1;
+        private System.Windows.Forms.TextBox TBBusqueda;
         private System.Windows.Forms.Panel panel8;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button BTNFiltrarCajas;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel2;
         private System.Windows.Forms.Panel panel6;
         private System.Windows.Forms.Panel panel3;

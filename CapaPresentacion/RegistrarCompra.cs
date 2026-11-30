@@ -175,6 +175,7 @@ namespace WindowsFormsApp1.CapaPresentacion
               
             cts.Cancel(); // Cancela la consulta anterior si aún está en proceso
             cts = new CancellationTokenSource(); // Crea un nuevo token de cancelación
+            var token = cts.Token;
 
             string text = this.CBProducto.Text;
 
@@ -184,7 +185,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             {
                 if (!string.IsNullOrWhiteSpace(this.CBProducto.Text))
                 {
-                    this.CargarCBProducto(await producto.Get_ProductosDTO(cts.Token, text), text);
+                    this.CargarCBProducto(await producto.Get_ProductosDTO(token, text), text);
                 }
                 else
                 {
@@ -194,9 +195,10 @@ namespace WindowsFormsApp1.CapaPresentacion
                     this.BTNBuscarSku.Enabled = true;
                 }
             }
-            catch (TaskCanceledException)
+            catch (Exception) when (token.IsCancellationRequested)
             {
-                // La consulta fue cancelada, no hacemos nada   
+                // Atrapa TaskCanceledException, EntityCommandExecutionException, SqlException...
+                // CUALQUIER error que haya ocurrido porque ESTE token específico fue cancelado.
             }
             catch (Exception ex)
             {

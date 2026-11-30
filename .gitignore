@@ -9,3 +9,6 @@
 
 # Paquetes NuGet locales (se restauran solos)
 packages/
+
+# Configuraciones del entorno local
+*.user

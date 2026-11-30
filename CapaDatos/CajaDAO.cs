@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using WindowsFormsApp1.CapaEntidad;
 using WindowsFormsApp1.CapaNegocio;
@@ -47,9 +48,12 @@ namespace WindowsFormsApp1.CapaDatos
                                 .FirstOrDefault(c => c.estado_caja == true && c.id_caja == id_caja);
         }
          
-        public List<Caja> GetCajas()
+        public async Task<List<Caja>> GetCajas(CancellationToken token, DateTime date, string username)
         {
-            return context.Cajas.Include(c => c.ventas)
+            date = date != null ? date.Date : DateTime.Now.Date;
+            DateTime hasta = date.AddDays(1).AddMilliseconds(-1);
+
+            return await context.Cajas.Include(c => c.ventas)
                                 .Include(c => c.usuario)
                                 .Include(c => c.usuario.empleado)
                                 .Include(c => c.usuario.empleado.persona.persona_fisica)
@@ -63,13 +67,37 @@ namespace WindowsFormsApp1.CapaDatos
                                 .Include(c => c.ventas.Select(v => v.pagos.Select(d => d.metodo)))
                                 .Include(c => c.movimientos)
                                 .Include(c => c.movimientos.Select(m => m.tipo_movimiento))
-                                .ToList();
+                                .Where(c => (c.fecha_apertura >= date && c.fecha_apertura <= hasta) && c.usuario.username.Contains(username))
+                                .ToListAsync(token);
+        }
+
+        public async Task<List<Caja>> GetCajas(CancellationToken token, DateTime date, bool estado_caja, string username)
+        {
+            date = date != null ? date.Date : DateTime.Now.Date;
+            DateTime hasta = date.AddDays(1).AddMilliseconds(-1);
+
+            return await context.Cajas.Include(c => c.ventas)
+                                .Include(c => c.usuario)
+                                .Include(c => c.usuario.empleado)
+                                .Include(c => c.usuario.empleado.persona.persona_fisica)
+                                .Include(c => c.ventas.Select(v => v.cliente))
+                                .Include(c => c.ventas.Select(v => v.cliente.persona))
+                                .Include(c => c.ventas.Select(v => v.cliente.persona.persona_juridica))
+                                .Include(c => c.ventas.Select(v => v.cliente.persona.persona_fisica))
+                                .Include(c => c.ventas.Select(v => v.detalles))
+                                .Include(c => c.ventas.Select(v => v.detalles.Select(d => d.producto)))
+                                .Include(c => c.ventas.Select(v => v.pagos))
+                                .Include(c => c.ventas.Select(v => v.pagos.Select(d => d.metodo)))
+                                .Include(c => c.movimientos)
+                                .Include(c => c.movimientos.Select(m => m.tipo_movimiento))
+                                .Where(c => c.estado_caja == estado_caja && c.usuario.username.Contains(username) && (c.fecha_apertura >= date && c.fecha_apertura <= hasta))
+                                .ToListAsync(token);
         }
 
         public Caja GetCajaActiva(int id_usuario) 
         {
             return context.Cajas.FirstOrDefault(c => c.estado_caja == true && c.id_usuario == id_usuario);
-        }
+        } 
 
         // -- UPDATE --
         public void update_caja(Caja datos_modificados)
