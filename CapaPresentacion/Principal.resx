@@ -193,4 +193,27 @@
   <metadata name="timer1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>17, 17</value>
   </metadata>
+  <data name="pictureBox2.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6
+        JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAATrzAAE68wEXCzLMAAADy0lE
+        QVR4Xu2bOcsUQRCGP009UjVQvBUVQSNFEY09QTTRRDAw8QeImhio4JGIIiYKamDkr1BBAw9EVLyPTDMD
+        DzzeB76BZanP7Z7umerdb154YJndrumqmZ3u6q4Z69SpUydHTRlnpIWDM8UasVMcExfFZXFtHD5fEsfF
+        DsFvaTNVDKVwerbYI66Iu+KL+Cn+DoDf8Nt7gra7xSwxFHcKV2y1OCWeiB/CcjIGbDwSp8VKUexdsUyc
+        F5+E5Ugqf8QHwTkWi2I0QxwWL4XV8dwQiOfikJgmXLVU3BI5bvVYvoubYpFw0WbxUFida5MHYpNoVQxV
+        74TVIQ/eiO2iFTGWfxZWRzzh4dt4ELaIkq58P9wJG0UjYpgr4T8/iPtiiciq6YKnvXXCErkh6HM2Mc57
+        DHV1oa8HRRYtFy+EdaJBfBO3xXXBVYmBNrTFhmV7EEyWmKckiQSEqad1ghDei/kCMYePAdEWG5btEE6K
+        pCSKxOajsIyHQOfnibqibUoA6Ds+1BYZmGU4FO8AAGsMtTRHPBaW0VBKCAA+4Eu09oqQBYz/wexsvZgr
+        cKbCyuI41vsb2tA2Nb1mRGD2Gi1WYyyDMfwSOMDskSsJb8Uu0S+O8V31O9rQFhuW7Rh4kEeJ9TiWpCxj
+        qfwW+0S/OMZ3VptUWJLDp2CtFV+FZSwVjwDgCz4Fi/9M6v9/IjwCgC9RzwGGDstQDjwCACyhBYs1estI
+        DrwCcEQEi40Ky0gOvAJwQQSJuTO7NZaRHHgFAJ+C8oJRDcBVEZwYTeq/AJr0D0F2cC0jOfAKQNQwyLr/
+        qE2EopbM2Z9ni9oylopHAPAFn4JF4kACYRlLxSMA0ckQypEOW3gE4IyIFpUZTSyFtx0AfNgmokWJSxM7
+        QW0HAB/wpZYodbGMptB2AI6K2lolUhcl+2kzAPSduqLaYu6csjFigZP7BerdBOFY7gCcEMlip/WZsE5Q
+        B2p87oje7TI+c4zvrDZ1eCqylc8wjRymzVHqhw6IbGLNnitlnaxESH2zV5BRm0fxgXXCkmDWt1A0Iqqx
+        XgvrxCXwSqwTjYqsKnW7qgno01bRiphaso1ldcQD7srWnK+0QVCkaHWoTdjCa/y2n0g8GBkdPIZIhjqe
+        9guEq6jGoiCJmhyro7lhssTEjHHevVi6V9wN1OTwMMo5o6vAJuXyTG8bG+ZSxbyeBIq9RSozcvw1sEFK
+        S1a3QlS5Q9EiiSIHZ3H1nKj7ysxZwYgzNK/MWKLjrMdVL02RV7BGz0ZF9dIUnznGd70vTQ2t06HCwZF3
+        slOnTqVqbOwfGtjrEhFM59sAAAAASUVORK5CYII=
+</value>
+  </data>
 </root>

@@ -84,6 +84,15 @@ namespace WindowsFormsApp1.CapaPresentacion
                         datosSession.username = encontrado.username;
 
                         Principal principal = new Principal(datosSession);
+
+                        // Lo hacemos desde aca por que principal no tiene a inicio como atributo y por lo tanto lo desconoce.
+                        principal.FormClosed += (s, args) =>
+                        {
+                            this.TBUsername.Clear();
+                            this.TBContraseña.Clear();
+                            this.Show();
+                        };
+
                         principal.Show();
 
                         this.Hide();

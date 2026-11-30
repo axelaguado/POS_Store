@@ -231,13 +231,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.AbrirFormHijo(new BackUp(this));
             this.LightOff(sender);
             this.BBackUp.BackColor = System.Drawing.Color.DarkTurquoise;
-
-            /*
-            using (var context = new MiDbContext()) 
-            {
-                string name_dbactive = context.Database.Connection.Database;
-            }
-            */
+             
         }
 
         public bool Autorizado() 
@@ -332,6 +326,22 @@ namespace WindowsFormsApp1.CapaPresentacion
             }
         
         }
-         
+
+        private void BCerrarSession_Click(object sender, EventArgs e)
+        {
+            DialogResult confirmacionCerrarSesion = MessageBox.Show(
+                    "¿Seguro que desea cerras la sesion actual?",
+                    "Atencion.",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning
+            );
+
+            if (confirmacionCerrarSesion == DialogResult.Yes) 
+            {
+                this.session = null;    
+                this.Close();
+            }
+
+        }
     }
  }

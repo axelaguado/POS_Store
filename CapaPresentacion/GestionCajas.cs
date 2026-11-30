@@ -4,27 +4,56 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using WindowsFormsApp1.CapaEntidad;
 using WindowsFormsApp1.CapaNegocio;
+using WindowsFormsApp1.DTO;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace WindowsFormsApp1.CapaPresentacion
 {
     public partial class GestionCajas : Form
     {
         public GestionVentas actual;
+        public CancellationTokenSource cts;
 
         public GestionCajas(GestionVentas _actual)
         {
             InitializeComponent();
-            this.SetUpDGVCajas();
+            this.cts = new CancellationTokenSource();   
             this.actual = _actual;
+            this.LoadInit();
+        }
+
+        public async void LoadInit() 
+        {
+            this.cts.Cancel();
+            this.cts = new CancellationTokenSource();
+            var token = this.cts.Token;
+
+            CN_Caja cn_caja = new CN_Caja();
+            List<Caja> cajas = new List<Caja>();    
+
+            try
+            {
+                cajas = await cn_caja.ObtenerCajas(token, DateTime.Now, string.Empty);
+                this.SetUpDGVCajas(cajas);
+                this.LoadPanelInfo(cajas);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("");
+            }
         }
 
         public void LoadPanelInfo(List<Caja> cajas) 
         {
+            if (cajas == null || cajas.Count == 0) return;
+
             List<Venta> ventas = cajas.SelectMany(c => c.ventas).ToList();
             List<Detalle_venta> detalles = ventas.SelectMany(v => v.detalles).ToList();
 
@@ -64,15 +93,12 @@ namespace WindowsFormsApp1.CapaPresentacion
 
             return tabla;
         }
-
-        public void SetUpDGVCajas()
-        {
+         
+        public void SetUpDGVCajas(List<Caja> cajas)
+        { 
             this.DGVCajas.DataSource = null;
             this.DGVCajas.Columns.Clear();
             this.DGVCajas.Rows.Clear();
-
-            List<Caja> cajas = this.ObtenerCajas();
-            this.LoadPanelInfo(cajas);
 
             this.DGVCajas.DataSource = LoadCajas(cajas);
 
@@ -86,27 +112,68 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.DGVCajas.Columns["CAccion"].HeaderCell.Style.BackColor = Color.LightCoral;
             this.DGVCajas.Columns["CAccion"].HeaderCell.Style.SelectionBackColor = Color.LightCoral; 
         }
-
-        public List<Caja> ObtenerCajas()
-        { 
-            CN_Caja caja = new CN_Caja();
-
-            try
-            {
-                return caja.ObtenerCajas();
-            }
-            catch (Exception ex) 
-            {
-                MessageBox.Show("Error: " + ex.Message, "Atencion.", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return null;
-            }
-        
-        }
-
+         
         private void BTVolver_Click(object sender, EventArgs e)
         {
             this.actual.principal.AbrirFormHijo(this.actual);
         }
- 
+
+        public async Task FIltrarCajas() 
+        {
+            this.cts.Cancel();
+            this.cts = new CancellationTokenSource();
+            var token = this.cts.Token;
+
+            CN_Caja cn_caja = new CN_Caja();
+
+            try
+            {
+                string username = this.TBBusqueda.Text == "Buscar por usuario.." ? string.Empty : this.TBBusqueda.Text;
+                DateTime date = this.dateTimePicker1.Value.Date;
+                bool estado_caja = true;
+
+
+                if (this.comboBox1.SelectedIndex > 0)
+                {
+                    if (this.comboBox1.SelectedIndex == 1) estado_caja = true;
+                    if (this.comboBox1.SelectedIndex == 2) estado_caja = false;
+
+                    this.SetUpDGVCajas(await cn_caja.ObtenerCajas(token, date, estado_caja, username));
+                    return;
+                }
+
+                this.SetUpDGVCajas(await cn_caja.ObtenerCajas(token, date, username));
+
+            }
+            catch (Exception) when (token.IsCancellationRequested)
+            {
+                // Atrapa TaskCanceledException, EntityCommandExecutionException, SqlException...
+                // CUALQUIER error que haya ocurrido porque ESTE token específico fue cancelado.
+            }
+            catch (Exception ex)
+            {
+                // Solo llega acá si hubo un error REAL cuando el token NO fue cancelado.
+                MessageBox.Show($"Error al buscar: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private async void TBBusqueda_TextChanged(object sender, EventArgs e)
+        {
+             await this.FIltrarCajas();   
+        }
+
+        private async void BTNFiltrarCajas_Click(object sender, EventArgs e)
+        {
+            await this.FIltrarCajas();
+        }
+
+        private void TBBusqueda_MouseClick(object sender, MouseEventArgs e)
+        {
+            if (this.TBBusqueda.Text.Equals("Buscar por identificacion ..."))
+            {
+                this.TBBusqueda.Text = "";
+            }
+        }
+
     }
 }

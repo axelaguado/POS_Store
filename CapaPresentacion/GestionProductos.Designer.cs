@@ -117,10 +117,9 @@
             this.panel1.BackColor = System.Drawing.Color.DarkSlateGray;
             this.panel1.Controls.Add(this.panel9);
             this.panel1.Controls.Add(this.panel7);
-            this.panel1.Location = new System.Drawing.Point(18, 18);
-            this.panel1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.panel1.Location = new System.Drawing.Point(12, 12);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1288, 878);
+            this.panel1.Size = new System.Drawing.Size(842, 571);
             this.panel1.TabIndex = 0;
             // 
             // panel9
@@ -129,20 +128,18 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panel9.BackColor = System.Drawing.Color.DarkTurquoise;
             this.panel9.Controls.Add(this.label1);
-            this.panel9.Location = new System.Drawing.Point(20, 17);
-            this.panel9.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.panel9.Location = new System.Drawing.Point(13, 11);
             this.panel9.Name = "panel9";
-            this.panel9.Size = new System.Drawing.Size(1248, 51);
+            this.panel9.Size = new System.Drawing.Size(815, 33);
             this.panel9.TabIndex = 2;
             // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(4, 14);
-            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label1.Location = new System.Drawing.Point(3, 9);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(226, 28);
+            this.label1.Size = new System.Drawing.Size(146, 18);
             this.label1.TabIndex = 0;
             this.label1.Text = "Gestion de Productos";
             // 
@@ -152,10 +149,9 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panel7.Controls.Add(this.tableLayoutPanel1);
-            this.panel7.Location = new System.Drawing.Point(20, 17);
-            this.panel7.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.panel7.Location = new System.Drawing.Point(13, 11);
             this.panel7.Name = "panel7";
-            this.panel7.Size = new System.Drawing.Size(1248, 848);
+            this.panel7.Size = new System.Drawing.Size(815, 551);
             this.panel7.TabIndex = 2;
             // 
             // tableLayoutPanel1
@@ -170,15 +166,14 @@
             this.tableLayoutPanel1.Controls.Add(this.panel3, 1, 0);
             this.tableLayoutPanel1.Controls.Add(this.panel2, 0, 2);
             this.tableLayoutPanel1.Controls.Add(this.panel6, 0, 0);
-            this.tableLayoutPanel1.Location = new System.Drawing.Point(4, 71);
-            this.tableLayoutPanel1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.tableLayoutPanel1.Location = new System.Drawing.Point(3, 46);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
             this.tableLayoutPanel1.RowCount = 3;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 31F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(1239, 772);
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(809, 502);
             this.tableLayoutPanel1.TabIndex = 0;
             // 
             // panel3
@@ -191,11 +186,10 @@
             this.panel3.Controls.Add(this.textBox1);
             this.panel3.Controls.Add(this.BTNBuscar);
             this.panel3.Controls.Add(this.panel4);
-            this.panel3.Location = new System.Drawing.Point(417, 5);
-            this.panel3.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.panel3.Location = new System.Drawing.Point(272, 3);
             this.panel3.Name = "panel3";
             this.tableLayoutPanel1.SetRowSpan(this.panel3, 3);
-            this.panel3.Size = new System.Drawing.Size(818, 762);
+            this.panel3.Size = new System.Drawing.Size(534, 496);
             this.panel3.TabIndex = 1;
             // 
             // dataGridView1
@@ -234,8 +228,7 @@
             this.CEstado});
             this.dataGridView1.EnableHeadersVisualStyles = false;
             this.dataGridView1.GridColor = System.Drawing.SystemColors.ActiveBorder;
-            this.dataGridView1.Location = new System.Drawing.Point(10, 126);
-            this.dataGridView1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.dataGridView1.Location = new System.Drawing.Point(7, 82);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersVisible = false;
             this.dataGridView1.RowHeadersWidth = 62;
@@ -245,7 +238,7 @@
             dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.Black;
             this.dataGridView1.RowsDefaultCellStyle = dataGridViewCellStyle2;
             this.dataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dataGridView1.Size = new System.Drawing.Size(800, 631);
+            this.dataGridView1.Size = new System.Drawing.Size(522, 411);
             this.dataGridView1.TabIndex = 3;
             this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellClick);
             this.dataGridView1.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dataGridView1_CellFormatting);
@@ -255,70 +248,69 @@
             this.CMarca.HeaderText = "Marca";
             this.CMarca.MinimumWidth = 8;
             this.CMarca.Name = "CMarca";
-            this.CMarca.Width = 91;
+            this.CMarca.Width = 61;
             // 
             // CProducto
             // 
             this.CProducto.HeaderText = "Producto";
             this.CProducto.MinimumWidth = 8;
             this.CProducto.Name = "CProducto";
-            this.CProducto.Width = 111;
+            this.CProducto.Width = 74;
             // 
             // CCategoria
             // 
             this.CCategoria.HeaderText = "Categoria";
             this.CCategoria.MinimumWidth = 8;
             this.CCategoria.Name = "CCategoria";
-            this.CCategoria.Width = 116;
+            this.CCategoria.Width = 76;
             // 
             // CContenido
             // 
             this.CContenido.HeaderText = "Contenido";
             this.CContenido.MinimumWidth = 8;
             this.CContenido.Name = "CContenido";
-            this.CContenido.Width = 119;
+            this.CContenido.Width = 79;
             // 
             // CStock
             // 
             this.CStock.HeaderText = "Stock";
             this.CStock.MinimumWidth = 8;
             this.CStock.Name = "CStock";
-            this.CStock.Width = 86;
+            this.CStock.Width = 59;
             // 
             // CPrecioC
             // 
             this.CPrecioC.HeaderText = "Precio Costo";
             this.CPrecioC.MinimumWidth = 8;
             this.CPrecioC.Name = "CPrecioC";
-            this.CPrecioC.Width = 141;
+            this.CPrecioC.Width = 84;
             // 
             // CMargenPrecioVenta
             // 
             this.CMargenPrecioVenta.HeaderText = "Margen / Precio Venta";
             this.CMargenPrecioVenta.MinimumWidth = 8;
             this.CMargenPrecioVenta.Name = "CMargenPrecioVenta";
-            this.CMargenPrecioVenta.Width = 211;
+            this.CMargenPrecioVenta.Width = 102;
             // 
             // CPrecioV
             // 
             this.CPrecioV.HeaderText = "Precio Venta";
             this.CPrecioV.MinimumWidth = 8;
             this.CPrecioV.Name = "CPrecioV";
-            this.CPrecioV.Width = 140;
+            this.CPrecioV.Width = 85;
             // 
             // CEstado
             // 
             this.CEstado.HeaderText = "Estado";
             this.CEstado.MinimumWidth = 8;
             this.CEstado.Name = "CEstado";
-            this.CEstado.Width = 66;
+            this.CEstado.Width = 45;
             // 
             // textBox1
             // 
-            this.textBox1.Location = new System.Drawing.Point(10, 72);
-            this.textBox1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.textBox1.Location = new System.Drawing.Point(7, 47);
             this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(469, 26);
+            this.textBox1.Size = new System.Drawing.Size(314, 20);
             this.textBox1.TabIndex = 2;
             this.textBox1.MouseClick += new System.Windows.Forms.MouseEventHandler(this.TBBuscar_MouseClick);
             this.textBox1.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
@@ -328,10 +320,9 @@
             this.BTNBuscar.BackColor = System.Drawing.Color.DarkTurquoise;
             this.BTNBuscar.FlatAppearance.BorderSize = 0;
             this.BTNBuscar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTNBuscar.Location = new System.Drawing.Point(490, 69);
-            this.BTNBuscar.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.BTNBuscar.Location = new System.Drawing.Point(327, 45);
             this.BTNBuscar.Name = "BTNBuscar";
-            this.BTNBuscar.Size = new System.Drawing.Size(112, 35);
+            this.BTNBuscar.Size = new System.Drawing.Size(75, 23);
             this.BTNBuscar.TabIndex = 1;
             this.BTNBuscar.Text = "Buscar";
             this.BTNBuscar.UseVisualStyleBackColor = false;
@@ -342,20 +333,18 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panel4.BackColor = System.Drawing.Color.DarkTurquoise;
             this.panel4.Controls.Add(this.LProductos);
-            this.panel4.Location = new System.Drawing.Point(2, 0);
-            this.panel4.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.panel4.Location = new System.Drawing.Point(1, 0);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(816, 51);
+            this.panel4.Size = new System.Drawing.Size(533, 33);
             this.panel4.TabIndex = 0;
             // 
             // LProductos
             // 
             this.LProductos.AutoSize = true;
             this.LProductos.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.LProductos.Location = new System.Drawing.Point(4, 14);
-            this.LProductos.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.LProductos.Location = new System.Drawing.Point(3, 9);
             this.LProductos.Name = "LProductos";
-            this.LProductos.Size = new System.Drawing.Size(190, 28);
+            this.LProductos.Size = new System.Drawing.Size(122, 18);
             this.LProductos.TabIndex = 1;
             this.LProductos.Text = "Listado Productos";
             // 
@@ -369,10 +358,9 @@
             this.panel2.Controls.Add(this.LNuevaCategoria);
             this.panel2.Controls.Add(this.TBCategoriaProducto);
             this.panel2.Controls.Add(this.panel8);
-            this.panel2.Location = new System.Drawing.Point(4, 519);
-            this.panel2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.panel2.Location = new System.Drawing.Point(3, 337);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(405, 248);
+            this.panel2.Size = new System.Drawing.Size(263, 162);
             this.panel2.TabIndex = 0;
             // 
             // DGVCategorias
@@ -403,8 +391,7 @@
             this.dataGridViewTextBoxColumn1,
             this.dataGridViewTextBoxColumn2});
             this.DGVCategorias.EnableHeadersVisualStyles = false;
-            this.DGVCategorias.Location = new System.Drawing.Point(9, 125);
-            this.DGVCategorias.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.DGVCategorias.Location = new System.Drawing.Point(6, 81);
             this.DGVCategorias.Name = "DGVCategorias";
             dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Control;
@@ -422,7 +409,7 @@
             dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.ControlText;
             this.DGVCategorias.RowsDefaultCellStyle = dataGridViewCellStyle5;
             this.DGVCategorias.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.DGVCategorias.Size = new System.Drawing.Size(391, 119);
+            this.DGVCategorias.Size = new System.Drawing.Size(254, 78);
             this.DGVCategorias.TabIndex = 4;
             this.DGVCategorias.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DGVCategorias_CellContentClick);
             this.DGVCategorias.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dataGridView1_CellFormatting);
@@ -444,10 +431,9 @@
             this.BTNInsertar.BackColor = System.Drawing.Color.DarkTurquoise;
             this.BTNInsertar.FlatAppearance.BorderSize = 0;
             this.BTNInsertar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTNInsertar.Location = new System.Drawing.Point(267, 72);
-            this.BTNInsertar.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.BTNInsertar.Location = new System.Drawing.Point(178, 47);
             this.BTNInsertar.Name = "BTNInsertar";
-            this.BTNInsertar.Size = new System.Drawing.Size(93, 35);
+            this.BTNInsertar.Size = new System.Drawing.Size(62, 23);
             this.BTNInsertar.TabIndex = 1;
             this.BTNInsertar.Text = "Insertar";
             this.BTNInsertar.UseVisualStyleBackColor = false;
@@ -457,10 +443,9 @@
             // 
             this.LNuevaCategoria.AutoSize = true;
             this.LNuevaCategoria.ForeColor = System.Drawing.SystemColors.Control;
-            this.LNuevaCategoria.Location = new System.Drawing.Point(4, 51);
-            this.LNuevaCategoria.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.LNuevaCategoria.Location = new System.Drawing.Point(3, 33);
             this.LNuevaCategoria.Name = "LNuevaCategoria";
-            this.LNuevaCategoria.Size = new System.Drawing.Size(211, 20);
+            this.LNuevaCategoria.Size = new System.Drawing.Size(143, 13);
             this.LNuevaCategoria.TabIndex = 2;
             this.LNuevaCategoria.Text = "Inserte una nueva categoria:";
             // 
@@ -468,10 +453,9 @@
             // 
             this.errorProvider1.SetIconAlignment(this.TBCategoriaProducto, System.Windows.Forms.ErrorIconAlignment.MiddleLeft);
             this.errorProvider1.SetIconPadding(this.TBCategoriaProducto, 1);
-            this.TBCategoriaProducto.Location = new System.Drawing.Point(9, 75);
-            this.TBCategoriaProducto.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.TBCategoriaProducto.Location = new System.Drawing.Point(6, 49);
             this.TBCategoriaProducto.Name = "TBCategoriaProducto";
-            this.TBCategoriaProducto.Size = new System.Drawing.Size(247, 26);
+            this.TBCategoriaProducto.Size = new System.Drawing.Size(166, 20);
             this.TBCategoriaProducto.TabIndex = 0;
             this.TBCategoriaProducto.TextChanged += new System.EventHandler(this.TBNombre_TextChanged);
             this.TBCategoriaProducto.Validating += new System.ComponentModel.CancelEventHandler(this.TBCategoriaProducto_Validating);
@@ -483,19 +467,17 @@
             this.panel8.BackColor = System.Drawing.Color.DarkTurquoise;
             this.panel8.Controls.Add(this.LCategorias);
             this.panel8.Location = new System.Drawing.Point(0, 0);
-            this.panel8.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.panel8.Name = "panel8";
-            this.panel8.Size = new System.Drawing.Size(405, 46);
+            this.panel8.Size = new System.Drawing.Size(263, 30);
             this.panel8.TabIndex = 3;
             // 
             // LCategorias
             // 
             this.LCategorias.AutoSize = true;
             this.LCategorias.Font = new System.Drawing.Font("Tahoma", 9.25F);
-            this.LCategorias.Location = new System.Drawing.Point(4, 11);
-            this.LCategorias.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.LCategorias.Location = new System.Drawing.Point(3, 7);
             this.LCategorias.Name = "LCategorias";
-            this.LCategorias.Size = new System.Drawing.Size(97, 23);
+            this.LCategorias.Size = new System.Drawing.Size(68, 16);
             this.LCategorias.TabIndex = 1;
             this.LCategorias.Text = "Categorias";
             // 
@@ -530,11 +512,10 @@
             this.panel6.Controls.Add(this.TBMarcaProducto);
             this.panel6.Controls.Add(this.LDescripcion);
             this.panel6.Controls.Add(this.LContenido);
-            this.panel6.Location = new System.Drawing.Point(4, 5);
-            this.panel6.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.panel6.Location = new System.Drawing.Point(3, 3);
             this.panel6.Name = "panel6";
             this.tableLayoutPanel1.SetRowSpan(this.panel6, 2);
-            this.panel6.Size = new System.Drawing.Size(405, 504);
+            this.panel6.Size = new System.Drawing.Size(263, 328);
             this.panel6.TabIndex = 2;
             // 
             // panel5
@@ -544,19 +525,17 @@
             this.panel5.BackColor = System.Drawing.Color.DarkTurquoise;
             this.panel5.Controls.Add(this.LRegistrar);
             this.panel5.Location = new System.Drawing.Point(0, 0);
-            this.panel5.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(405, 51);
+            this.panel5.Size = new System.Drawing.Size(263, 33);
             this.panel5.TabIndex = 1;
             // 
             // LRegistrar
             // 
             this.LRegistrar.AutoSize = true;
             this.LRegistrar.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.LRegistrar.Location = new System.Drawing.Point(4, 14);
-            this.LRegistrar.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.LRegistrar.Location = new System.Drawing.Point(3, 9);
             this.LRegistrar.Name = "LRegistrar";
-            this.LRegistrar.Size = new System.Drawing.Size(199, 28);
+            this.LRegistrar.Size = new System.Drawing.Size(127, 18);
             this.LRegistrar.TabIndex = 0;
             this.LRegistrar.Text = "Registrar Producto";
             // 
@@ -566,10 +545,9 @@
             this.BTAgregar.BackColor = System.Drawing.Color.DarkTurquoise;
             this.BTAgregar.FlatAppearance.BorderSize = 0;
             this.BTAgregar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTAgregar.Location = new System.Drawing.Point(207, 382);
-            this.BTAgregar.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.BTAgregar.Location = new System.Drawing.Point(138, 248);
             this.BTAgregar.Name = "BTAgregar";
-            this.BTAgregar.Size = new System.Drawing.Size(138, 35);
+            this.BTAgregar.Size = new System.Drawing.Size(92, 23);
             this.BTAgregar.TabIndex = 10;
             this.BTAgregar.Text = "Agregar";
             this.BTAgregar.UseVisualStyleBackColor = false;
@@ -580,10 +558,9 @@
             this.BTNReestablecer.BackColor = System.Drawing.Color.DarkTurquoise;
             this.BTNReestablecer.FlatAppearance.BorderSize = 0;
             this.BTNReestablecer.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTNReestablecer.Location = new System.Drawing.Point(36, 382);
-            this.BTNReestablecer.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.BTNReestablecer.Location = new System.Drawing.Point(24, 248);
             this.BTNReestablecer.Name = "BTNReestablecer";
-            this.BTNReestablecer.Size = new System.Drawing.Size(130, 35);
+            this.BTNReestablecer.Size = new System.Drawing.Size(87, 23);
             this.BTNReestablecer.TabIndex = 24;
             this.BTNReestablecer.Text = "Reestablecer";
             this.BTNReestablecer.UseVisualStyleBackColor = false;
@@ -594,10 +571,9 @@
             this.BTNCalcularMargen.BackColor = System.Drawing.Color.DarkTurquoise;
             this.BTNCalcularMargen.Cursor = System.Windows.Forms.Cursors.Hand;
             this.BTNCalcularMargen.Image = global::WindowsFormsApp1.Properties.Resources.calculator;
-            this.BTNCalcularMargen.Location = new System.Drawing.Point(207, 262);
-            this.BTNCalcularMargen.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.BTNCalcularMargen.Location = new System.Drawing.Point(138, 170);
             this.BTNCalcularMargen.Name = "BTNCalcularMargen";
-            this.BTNCalcularMargen.Size = new System.Drawing.Size(24, 31);
+            this.BTNCalcularMargen.Size = new System.Drawing.Size(16, 20);
             this.BTNCalcularMargen.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.BTNCalcularMargen.TabIndex = 25;
             this.BTNCalcularMargen.TabStop = false;
@@ -610,10 +586,9 @@
             this.BTNLimpiar.BackColor = System.Drawing.Color.DarkTurquoise;
             this.BTNLimpiar.FlatAppearance.BorderSize = 0;
             this.BTNLimpiar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTNLimpiar.Location = new System.Drawing.Point(54, 382);
-            this.BTNLimpiar.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.BTNLimpiar.Location = new System.Drawing.Point(36, 248);
             this.BTNLimpiar.Name = "BTNLimpiar";
-            this.BTNLimpiar.Size = new System.Drawing.Size(112, 35);
+            this.BTNLimpiar.Size = new System.Drawing.Size(75, 23);
             this.BTNLimpiar.TabIndex = 22;
             this.BTNLimpiar.Text = "Limpiar";
             this.BTNLimpiar.UseVisualStyleBackColor = false;
@@ -624,10 +599,9 @@
             this.BTNActualizar.BackColor = System.Drawing.Color.DarkTurquoise;
             this.BTNActualizar.FlatAppearance.BorderSize = 0;
             this.BTNActualizar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTNActualizar.Location = new System.Drawing.Point(207, 382);
-            this.BTNActualizar.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.BTNActualizar.Location = new System.Drawing.Point(138, 248);
             this.BTNActualizar.Name = "BTNActualizar";
-            this.BTNActualizar.Size = new System.Drawing.Size(138, 35);
+            this.BTNActualizar.Size = new System.Drawing.Size(92, 23);
             this.BTNActualizar.TabIndex = 23;
             this.BTNActualizar.Text = "Actualizar";
             this.BTNActualizar.UseVisualStyleBackColor = false;
@@ -637,29 +611,26 @@
             // 
             this.LNroCod.AutoSize = true;
             this.LNroCod.ForeColor = System.Drawing.SystemColors.Control;
-            this.LNroCod.Location = new System.Drawing.Point(4, 298);
-            this.LNroCod.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.LNroCod.Location = new System.Drawing.Point(3, 194);
             this.LNroCod.Name = "LNroCod";
-            this.LNroCod.Size = new System.Drawing.Size(63, 20);
+            this.LNroCod.Size = new System.Drawing.Size(43, 13);
             this.LNroCod.TabIndex = 24;
             this.LNroCod.Text = "Codigo:";
             // 
             // TBSkuProducto
             // 
-            this.TBSkuProducto.Location = new System.Drawing.Point(9, 325);
-            this.TBSkuProducto.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.TBSkuProducto.Location = new System.Drawing.Point(6, 211);
             this.TBSkuProducto.Name = "TBSkuProducto";
-            this.TBSkuProducto.Size = new System.Drawing.Size(156, 26);
+            this.TBSkuProducto.Size = new System.Drawing.Size(105, 20);
             this.TBSkuProducto.TabIndex = 23;
             this.TBSkuProducto.Validating += new System.ComponentModel.CancelEventHandler(this.TBSkuProducto_Validating);
             // 
             // CBCategoriaProducto
             // 
             this.CBCategoriaProducto.FormattingEnabled = true;
-            this.CBCategoriaProducto.Location = new System.Drawing.Point(207, 323);
-            this.CBCategoriaProducto.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.CBCategoriaProducto.Location = new System.Drawing.Point(138, 210);
             this.CBCategoriaProducto.Name = "CBCategoriaProducto";
-            this.CBCategoriaProducto.Size = new System.Drawing.Size(156, 28);
+            this.CBCategoriaProducto.Size = new System.Drawing.Size(105, 21);
             this.CBCategoriaProducto.TabIndex = 21;
             this.CBCategoriaProducto.Validating += new System.ComponentModel.CancelEventHandler(this.CBCategoriaProducto_Validating);
             // 
@@ -667,10 +638,9 @@
             // 
             this.LMargen.AutoSize = true;
             this.LMargen.ForeColor = System.Drawing.SystemColors.Control;
-            this.LMargen.Location = new System.Drawing.Point(202, 237);
-            this.LMargen.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.LMargen.Location = new System.Drawing.Point(135, 154);
             this.LMargen.Name = "LMargen";
-            this.LMargen.Size = new System.Drawing.Size(104, 20);
+            this.LMargen.Size = new System.Drawing.Size(71, 13);
             this.LMargen.TabIndex = 20;
             this.LMargen.Text = "Precio Venta:";
             // 
@@ -678,10 +648,9 @@
             // 
             this.LStockMinimo.AutoSize = true;
             this.LStockMinimo.ForeColor = System.Drawing.SystemColors.Control;
-            this.LStockMinimo.Location = new System.Drawing.Point(202, 178);
-            this.LStockMinimo.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.LStockMinimo.Location = new System.Drawing.Point(135, 116);
             this.LStockMinimo.Name = "LStockMinimo";
-            this.LStockMinimo.Size = new System.Drawing.Size(108, 20);
+            this.LStockMinimo.Size = new System.Drawing.Size(74, 13);
             this.LStockMinimo.TabIndex = 19;
             this.LStockMinimo.Text = "Stock Minimo:";
             // 
@@ -689,10 +658,9 @@
             // 
             this.LStock.AutoSize = true;
             this.LStock.ForeColor = System.Drawing.SystemColors.Control;
-            this.LStock.Location = new System.Drawing.Point(4, 178);
-            this.LStock.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.LStock.Location = new System.Drawing.Point(3, 116);
             this.LStock.Name = "LStock";
-            this.LStock.Size = new System.Drawing.Size(54, 20);
+            this.LStock.Size = new System.Drawing.Size(38, 13);
             this.LStock.TabIndex = 18;
             this.LStock.Text = "Stock:";
             // 
@@ -700,56 +668,50 @@
             // 
             this.LCateg.AutoSize = true;
             this.LCateg.ForeColor = System.Drawing.SystemColors.Control;
-            this.LCateg.Location = new System.Drawing.Point(207, 298);
-            this.LCateg.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.LCateg.Location = new System.Drawing.Point(138, 194);
             this.LCateg.Name = "LCateg";
-            this.LCateg.Size = new System.Drawing.Size(82, 20);
+            this.LCateg.Size = new System.Drawing.Size(55, 13);
             this.LCateg.TabIndex = 17;
             this.LCateg.Text = "Categoria:";
             // 
             // TBPrecioVenta
             // 
-            this.TBPrecioVenta.Location = new System.Drawing.Point(236, 262);
-            this.TBPrecioVenta.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.TBPrecioVenta.Location = new System.Drawing.Point(157, 170);
             this.TBPrecioVenta.Name = "TBPrecioVenta";
-            this.TBPrecioVenta.Size = new System.Drawing.Size(127, 26);
+            this.TBPrecioVenta.Size = new System.Drawing.Size(86, 20);
             this.TBPrecioVenta.TabIndex = 16;
             this.TBPrecioVenta.TextChanged += new System.EventHandler(this.TB_TextChanged);
             // 
             // TBPrecioCosto
             // 
-            this.TBPrecioCosto.Location = new System.Drawing.Point(9, 262);
-            this.TBPrecioCosto.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.TBPrecioCosto.Location = new System.Drawing.Point(6, 170);
             this.TBPrecioCosto.Name = "TBPrecioCosto";
-            this.TBPrecioCosto.Size = new System.Drawing.Size(156, 26);
+            this.TBPrecioCosto.Size = new System.Drawing.Size(105, 20);
             this.TBPrecioCosto.TabIndex = 15;
             this.TBPrecioCosto.TextChanged += new System.EventHandler(this.TB_TextChanged);
             this.TBPrecioCosto.Validating += new System.ComponentModel.CancelEventHandler(this.TBPrecioCosto_Validating);
             // 
             // TBStockMinimo
             // 
-            this.TBStockMinimo.Location = new System.Drawing.Point(207, 200);
-            this.TBStockMinimo.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.TBStockMinimo.Location = new System.Drawing.Point(138, 130);
             this.TBStockMinimo.Name = "TBStockMinimo";
-            this.TBStockMinimo.Size = new System.Drawing.Size(156, 26);
+            this.TBStockMinimo.Size = new System.Drawing.Size(105, 20);
             this.TBStockMinimo.TabIndex = 14;
             this.TBStockMinimo.Validating += new System.ComponentModel.CancelEventHandler(this.TBStockMinimo_Validating);
             // 
             // TBStockProducto
             // 
-            this.TBStockProducto.Location = new System.Drawing.Point(9, 200);
-            this.TBStockProducto.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.TBStockProducto.Location = new System.Drawing.Point(6, 130);
             this.TBStockProducto.Name = "TBStockProducto";
-            this.TBStockProducto.Size = new System.Drawing.Size(156, 26);
+            this.TBStockProducto.Size = new System.Drawing.Size(105, 20);
             this.TBStockProducto.TabIndex = 11;
             this.TBStockProducto.Validating += new System.ComponentModel.CancelEventHandler(this.TBStockProducto_Validating);
             // 
             // TBNombreProducto
             // 
-            this.TBNombreProducto.Location = new System.Drawing.Point(207, 77);
-            this.TBNombreProducto.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.TBNombreProducto.Location = new System.Drawing.Point(138, 50);
             this.TBNombreProducto.Name = "TBNombreProducto";
-            this.TBNombreProducto.Size = new System.Drawing.Size(156, 26);
+            this.TBNombreProducto.Size = new System.Drawing.Size(105, 20);
             this.TBNombreProducto.TabIndex = 13;
             this.TBNombreProducto.Validating += new System.ComponentModel.CancelEventHandler(this.TBNombreProducto_Validating);
             // 
@@ -757,19 +719,17 @@
             // 
             this.LNombreArticulo.AutoSize = true;
             this.LNombreArticulo.ForeColor = System.Drawing.SystemColors.Control;
-            this.LNombreArticulo.Location = new System.Drawing.Point(202, 55);
-            this.LNombreArticulo.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.LNombreArticulo.Location = new System.Drawing.Point(135, 36);
             this.LNombreArticulo.Name = "LNombreArticulo";
-            this.LNombreArticulo.Size = new System.Drawing.Size(69, 20);
+            this.LNombreArticulo.Size = new System.Drawing.Size(47, 13);
             this.LNombreArticulo.TabIndex = 12;
             this.LNombreArticulo.Text = "Nombre:";
             // 
             // TBContenidoProducto
             // 
-            this.TBContenidoProducto.Location = new System.Drawing.Point(207, 138);
-            this.TBContenidoProducto.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.TBContenidoProducto.Location = new System.Drawing.Point(138, 90);
             this.TBContenidoProducto.Name = "TBContenidoProducto";
-            this.TBContenidoProducto.Size = new System.Drawing.Size(156, 26);
+            this.TBContenidoProducto.Size = new System.Drawing.Size(105, 20);
             this.TBContenidoProducto.TabIndex = 8;
             this.TBContenidoProducto.Validating += new System.ComponentModel.CancelEventHandler(this.TBContenidoProducto_Validating);
             // 
@@ -777,10 +737,9 @@
             // 
             this.LMarcaArticulo.AutoSize = true;
             this.LMarcaArticulo.ForeColor = System.Drawing.SystemColors.Control;
-            this.LMarcaArticulo.Location = new System.Drawing.Point(4, 55);
-            this.LMarcaArticulo.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.LMarcaArticulo.Location = new System.Drawing.Point(3, 36);
             this.LMarcaArticulo.Name = "LMarcaArticulo";
-            this.LMarcaArticulo.Size = new System.Drawing.Size(57, 20);
+            this.LMarcaArticulo.Size = new System.Drawing.Size(40, 13);
             this.LMarcaArticulo.TabIndex = 0;
             this.LMarcaArticulo.Text = "Marca:";
             // 
@@ -788,28 +747,25 @@
             // 
             this.LPrecio.AutoSize = true;
             this.LPrecio.ForeColor = System.Drawing.SystemColors.Control;
-            this.LPrecio.Location = new System.Drawing.Point(4, 237);
-            this.LPrecio.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.LPrecio.Location = new System.Drawing.Point(3, 154);
             this.LPrecio.Name = "LPrecio";
-            this.LPrecio.Size = new System.Drawing.Size(103, 20);
+            this.LPrecio.Size = new System.Drawing.Size(70, 13);
             this.LPrecio.TabIndex = 3;
             this.LPrecio.Text = "Precio Costo:";
             // 
             // TBDescripcionProducto
             // 
-            this.TBDescripcionProducto.Location = new System.Drawing.Point(9, 138);
-            this.TBDescripcionProducto.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.TBDescripcionProducto.Location = new System.Drawing.Point(6, 90);
             this.TBDescripcionProducto.Name = "TBDescripcionProducto";
-            this.TBDescripcionProducto.Size = new System.Drawing.Size(156, 26);
+            this.TBDescripcionProducto.Size = new System.Drawing.Size(105, 20);
             this.TBDescripcionProducto.TabIndex = 6;
             this.TBDescripcionProducto.Validating += new System.ComponentModel.CancelEventHandler(this.TBDescripcionProducto_Validating);
             // 
             // TBMarcaProducto
             // 
-            this.TBMarcaProducto.Location = new System.Drawing.Point(9, 77);
-            this.TBMarcaProducto.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.TBMarcaProducto.Location = new System.Drawing.Point(6, 50);
             this.TBMarcaProducto.Name = "TBMarcaProducto";
-            this.TBMarcaProducto.Size = new System.Drawing.Size(156, 26);
+            this.TBMarcaProducto.Size = new System.Drawing.Size(105, 20);
             this.TBMarcaProducto.TabIndex = 5;
             this.TBMarcaProducto.Validating += new System.ComponentModel.CancelEventHandler(this.TBMarcaProducto_Validating);
             // 
@@ -817,10 +773,9 @@
             // 
             this.LDescripcion.AutoSize = true;
             this.LDescripcion.ForeColor = System.Drawing.SystemColors.Control;
-            this.LDescripcion.Location = new System.Drawing.Point(4, 112);
-            this.LDescripcion.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.LDescripcion.Location = new System.Drawing.Point(3, 73);
             this.LDescripcion.Name = "LDescripcion";
-            this.LDescripcion.Size = new System.Drawing.Size(96, 20);
+            this.LDescripcion.Size = new System.Drawing.Size(66, 13);
             this.LDescripcion.TabIndex = 2;
             this.LDescripcion.Text = "Descripcion:";
             // 
@@ -828,10 +783,9 @@
             // 
             this.LContenido.AutoSize = true;
             this.LContenido.ForeColor = System.Drawing.SystemColors.Control;
-            this.LContenido.Location = new System.Drawing.Point(202, 112);
-            this.LContenido.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.LContenido.Location = new System.Drawing.Point(135, 73);
             this.LContenido.Name = "LContenido";
-            this.LContenido.Size = new System.Drawing.Size(86, 20);
+            this.LContenido.Size = new System.Drawing.Size(58, 13);
             this.LContenido.TabIndex = 1;
             this.LContenido.Text = "Contenido:";
             // 
@@ -841,15 +795,14 @@
             // 
             // GestionProductos
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
             this.AutoScrollMinSize = new System.Drawing.Size(800, 600);
             this.BackColor = System.Drawing.Color.DimGray;
-            this.ClientSize = new System.Drawing.Size(1324, 902);
+            this.ClientSize = new System.Drawing.Size(883, 512);
             this.Controls.Add(this.panel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
-            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "GestionProductos";
             this.Text = "Form2";
             this.panel1.ResumeLayout(false);

@@ -659,8 +659,13 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.chart1.ChartAreas[0].AxisY.LabelStyle.ForeColor = Color.White;
 
             // Determinamos que el eje Y va mostrar el double segun la CultureInfo determinada en la maquina donde se ejecuta la aplicacion --> $ en ARG
+            this.chart1.ChartAreas[0].AxisY.Interval = 0;
+            this.chart1.ChartAreas[0].AxisY.IntervalAutoMode = System.Windows.Forms.DataVisualization.Charting.IntervalAutoMode.VariableCount;
             this.chart1.ChartAreas[0].AxisY.LabelStyle.Format = "C0";
-            this.chart1.ChartAreas[0].AxisY.Interval = 10000;
+
+            this.chart1.ChartAreas[0].AxisY.Minimum = double.NaN;
+            this.chart1.ChartAreas[0].AxisY.Maximum = double.NaN;
+            this.chart1.ChartAreas[0].RecalculateAxesScale();
 
             // Configuramos como se ve el ChartArea
             this.chart1.ChartAreas[0].BackColor = Color.PaleTurquoise;
@@ -671,6 +676,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.chart1.Series[serie_name].ChartType = SeriesChartType.Column;
 
             // Hacemos esto para que no se descordine el tamaño de las columnas en funcion de la cantidad de puntos de la serie.
+            /*
             if (this.principal.WindowState == FormWindowState.Maximized)
             {
                 this.chart1.Series[serie_name].CustomProperties = "PixelPointWidth=30";
@@ -679,6 +685,9 @@ namespace WindowsFormsApp1.CapaPresentacion
             {
                 this.chart1.Series[serie_name].CustomProperties = "PixelPointWidth=8";
             }
+            */
+
+            this.chart1.Series[serie_name].CustomProperties = "PixelPointWidth=8";
         }
 
         // ----- Manejo de la seccion DGV con respecto de Ventas por: -----
@@ -2152,8 +2161,17 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.chart3.ChartAreas[0].AxisY.LabelStyle.ForeColor = Color.White;
 
             // Determinamos que el eje Y va mostrar el double segun la CultureInfo determinada en la maquina donde se ejecuta la aplicacion --> $ en ARG
+            // this.chart3.ChartAreas[0].AxisY.LabelStyle.Format = "C0";
+            // this.chart3.ChartAreas[0].AxisY.Interval = double.NaN;
+
+            // Determinamos que el eje Y va mostrar el double segun la CultureInfo determinada en la maquina donde se ejecuta la aplicacion --> $ en ARG
+            this.chart3.ChartAreas[0].AxisY.Interval = 0;
+            this.chart3.ChartAreas[0].AxisY.IntervalAutoMode = System.Windows.Forms.DataVisualization.Charting.IntervalAutoMode.VariableCount;
             this.chart3.ChartAreas[0].AxisY.LabelStyle.Format = "C0";
-            this.chart3.ChartAreas[0].AxisY.Interval = double.NaN;
+
+            this.chart3.ChartAreas[0].AxisY.Minimum = double.NaN;
+            this.chart3.ChartAreas[0].AxisY.Maximum = double.NaN;
+            this.chart3.ChartAreas[0].RecalculateAxesScale();
 
             // Configuramos como se ve el ChartArea
             this.chart3.ChartAreas[0].BackColor = Color.PaleTurquoise;
@@ -2670,8 +2688,17 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.chart4.ChartAreas[0].AxisY.LabelStyle.ForeColor = Color.White;
 
             // Determinamos que el eje Y va mostrar el double segun la CultureInfo determinada en la maquina donde se ejecuta la aplicacion --> $ en ARG
+            // this.chart4.ChartAreas[0].AxisY.LabelStyle.Format = "C0";
+            // this.chart4.ChartAreas[0].AxisY.Interval = double.NaN;
+
+            // Determinamos que el eje Y va mostrar el double segun la CultureInfo determinada en la maquina donde se ejecuta la aplicacion --> $ en ARG
+            this.chart4.ChartAreas[0].AxisY.Interval = 0;
+            this.chart4.ChartAreas[0].AxisY.IntervalAutoMode = System.Windows.Forms.DataVisualization.Charting.IntervalAutoMode.VariableCount;
             this.chart4.ChartAreas[0].AxisY.LabelStyle.Format = "C0";
-            this.chart4.ChartAreas[0].AxisY.Interval = double.NaN;
+
+            this.chart4.ChartAreas[0].AxisY.Minimum = double.NaN;
+            this.chart4.ChartAreas[0].AxisY.Maximum = double.NaN;
+            this.chart4.ChartAreas[0].RecalculateAxesScale();
 
             // Configuramos como se ve el ChartArea
             this.chart4.ChartAreas[0].BackColor = Color.PaleTurquoise;

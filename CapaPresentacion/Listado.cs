@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.Entity.Core;
 using System.Drawing;
 using System.Linq;
 using System.Net;
@@ -187,12 +188,12 @@ namespace WindowsFormsApp1.CapaPresentacion
             // Obtener el índice de la fila seleccionada
             int filaIndex = e.RowIndex;
 
+            // Buscamos el usuario de la fila seleccionada para cargar sus datos
             // Cargo siempre el username como metodo de busqueda.
-            string username = (string)dgt.Rows[filaIndex].Cells["Usuario"].Value;
             CN_Usuario usuarios = new CN_Usuario();
+
+            string username = (string)dgt.Rows[filaIndex].Cells["Usuario"].Value;
             Usuario user_editar = usuarios.buscar_usuario_username(username);
-            // List<Usuario> listado = usuarios.listarUsuarios(); 
-            // Usuario user_editar = listado.FirstOrDefault(u => u.username == username);
 
             // Dependiendo de la columna, ejecutar acciones
             if (nombreColumna == "CEditar")
@@ -206,9 +207,6 @@ namespace WindowsFormsApp1.CapaPresentacion
 
                 if (confirmacionEditar == DialogResult.Yes)
                 {
-                    // Buscamos el usuario de la fila seleccionada para cargar sus datos
-                    // ? Falopa total hacer ese listado, deberia llamar al metodo en la CN que traiga el elemento y no la lista.
-
                     string permiso = this.principal.GetSessionTypeUser();
 
                     if (user_editar != null)
@@ -292,6 +290,7 @@ namespace WindowsFormsApp1.CapaPresentacion
         {
             cts.Cancel(); // Cancela la consulta anterior si aún está en proceso
             cts = new CancellationTokenSource(); // Crea un nuevo token de cancelación
+            var token = cts.Token; 
 
             CN_Usuario usuario = new CN_Usuario();
             List<UsuarioDTO> lista = new List<UsuarioDTO>();
@@ -304,18 +303,24 @@ namespace WindowsFormsApp1.CapaPresentacion
                     {
                         int dni = Convert.ToInt32(TBBuscar.Text);
 
-                        this.LoadTableUser(await usuario.listarUsuariosDni(dni, cts.Token)); 
+                        this.LoadTableUser(await usuario.listarUsuariosDni(dni, token)); 
                     }
 
 
                     if (!int.TryParse(this.TBBuscar.Text, out _) && !this.TBBuscar.Text.Equals((" Buscar por dni o nombre ...")))
                     {
-                        this.LoadTableUser(await usuario.listarUsuariosNombre(this.TBBuscar.Text, cts.Token)); 
+                        this.LoadTableUser(await usuario.listarUsuariosNombre(this.TBBuscar.Text, token)); 
                     }
                 }
-                catch (TaskCanceledException)
+                catch (Exception) when (token.IsCancellationRequested)
                 {
-                    // La consulta fue cancelada, no hacemos nada   
+                    // Atrapa TaskCanceledException, EntityCommandExecutionException, SqlException...
+                    // CUALQUIER error que haya ocurrido porque ESTE token específico fue cancelado.
+                }
+                catch (Exception ex)
+                {
+                    // Solo llega acá si hubo un error REAL cuando el token NO fue cancelado.
+                    MessageBox.Show($"Error al buscar: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }

@@ -154,7 +154,7 @@ namespace WindowsFormsApp1.CapaNegocio
                     Usuario datos_actuales = u.buscar_usuario_id(user_edit.id_usuario); 
 
                     // Verificamos porque si en el user_edit no se creo una nueva contrañesa, significa que tiene la antigua y no es necesario hashearla ya que no se va actualizar.
-                    if (!this.VerificarPassword(user_edit.contraseña, datos_actuales.contraseña))
+                    if (user_edit.contraseña != datos_actuales.contraseña)
                     {
                         user_edit.contraseña = this.hashPassword(user_edit.contraseña);
                     }

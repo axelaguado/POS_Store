@@ -271,6 +271,7 @@ namespace WindowsFormsApp1.CapaPresentacion
         {
             cts.Cancel(); // Cancela la consulta anterior si aún está en proceso
             cts = new CancellationTokenSource(); // Crea un nuevo token de cancelación
+            var token = cts.Token;
 
             CN_Compra compra = new CN_Compra();
             List<Compra> compras = new List<Compra>();
@@ -281,12 +282,18 @@ namespace WindowsFormsApp1.CapaPresentacion
 
                 try
                 {
-                    this.loadComprasConfirmadas(await compra.BusquedaAsync_compraConfirmada(cts.Token, buscado));
-                    this.loadComprasPendientes(await compra.BusquedaAsync_compraPendiente(cts.Token, buscado));
+                    this.loadComprasConfirmadas(await compra.BusquedaAsync_compraConfirmada(token, buscado));
+                    this.loadComprasPendientes(await compra.BusquedaAsync_compraPendiente(token, buscado));
                 }
-                catch (TaskCanceledException)
+                catch (Exception) when (token.IsCancellationRequested)
                 {
-                    // La consulta fue cancelada, no hacemos nada   
+                    // Atrapa TaskCanceledException, EntityCommandExecutionException, SqlException...
+                    // CUALQUIER error que haya ocurrido porque ESTE token específico fue cancelado.
+                }
+                catch (Exception ex)
+                {
+                    // Solo llega acá si hubo un error REAL cuando el token NO fue cancelado.
+                    MessageBox.Show($"Error al buscar: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
             else 
