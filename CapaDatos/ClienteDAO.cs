@@ -100,10 +100,65 @@ namespace WindowsFormsApp1.CapaDatos
                                          }).ToList();
         }
 
-        public async Task<List<ClienteDTO>> Get_ClientesIdentificacion(CancellationToken token, long identificacion)
-        { 
-            return await _context.Clientes.Where(cl => ((cl.persona.persona_fisica != null) && (cl.persona.persona_fisica.dni_persona.ToString().StartsWith(identificacion.ToString()))) || ((cl.persona.persona_juridica != null) && (cl.persona.persona_juridica.cuit.ToString().StartsWith(identificacion.ToString()))))
-                                          .OrderBy(cl => cl.id_cliente)
+        public List<ClienteDTO> Get_ClientesActive()
+        {
+            return _context.Clientes.Where(c => c.estado_cliente == true).OrderBy(p => p.id_persona)
+                                        .Select(cl => new ClienteDTO
+                                        {
+                                            identificacion = cl.persona.persona_fisica != null ? cl.persona.persona_fisica.dni_persona : cl.persona.persona_juridica.cuit,
+                                            cliente = cl.persona.persona_fisica != null ? (cl.persona.persona_fisica.apellido_persona + ", " + cl.persona.persona_fisica.nombre_persona) : cl.persona.persona_juridica.razon_social,
+                                            telefono = cl.persona.contactos.Select(c => c.telefono).FirstOrDefault(),
+                                            email = cl.persona.contactos.Select(c => c.email).FirstOrDefault(),
+                                            codPostal = cl.persona.direcciones.Select(c => c.cod_postal).FirstOrDefault(),
+                                            calle = cl.persona.direcciones.Select(d => d.calle).FirstOrDefault(),
+                                            altura = cl.persona.direcciones.Select(d => d.altura).FirstOrDefault(),
+                                            piso = cl.persona.direcciones.Select(d => d.piso).FirstOrDefault(),
+                                            depto = cl.persona.direcciones.Select(d => d.depto).FirstOrDefault(),
+                                            estado = cl.estado_cliente
+                                        }).ToList();
+        }
+
+        public List<ClienteDTO> Get_ClientesInactive()
+        {
+            return _context.Clientes.Where(c => c.estado_cliente == false).OrderBy(p => p.id_persona)
+                                        .Select(cl => new ClienteDTO
+                                        {
+                                            identificacion = cl.persona.persona_fisica != null ? cl.persona.persona_fisica.dni_persona : cl.persona.persona_juridica.cuit,
+                                            cliente = cl.persona.persona_fisica != null ? (cl.persona.persona_fisica.apellido_persona + ", " + cl.persona.persona_fisica.nombre_persona) : cl.persona.persona_juridica.razon_social,
+                                            telefono = cl.persona.contactos.Select(c => c.telefono).FirstOrDefault(),
+                                            email = cl.persona.contactos.Select(c => c.email).FirstOrDefault(),
+                                            codPostal = cl.persona.direcciones.Select(c => c.cod_postal).FirstOrDefault(),
+                                            calle = cl.persona.direcciones.Select(d => d.calle).FirstOrDefault(),
+                                            altura = cl.persona.direcciones.Select(d => d.altura).FirstOrDefault(),
+                                            piso = cl.persona.direcciones.Select(d => d.piso).FirstOrDefault(),
+                                            depto = cl.persona.direcciones.Select(d => d.depto).FirstOrDefault(),
+                                            estado = cl.estado_cliente
+                                        }).ToList();
+        }
+
+        public async Task<List<ClienteDTO>> Get_ClientesIdentificacion(CancellationToken token, long identificacion, string tipo_persona, bool? estado = null)
+        {
+            var query = this._context.Clientes.AsNoTracking().AsQueryable();
+
+            // 2. Filtro por tipo de persona
+            if (!string.IsNullOrEmpty(tipo_persona))
+            {
+                if (tipo_persona == "Persona Fisica") query = query.Where(cl => cl.persona.persona_fisica != null);
+
+                if (tipo_persona == "Persona Juridica") query = query.Where(cl => cl.persona.persona_juridica != null);
+            }
+
+            if (estado != null)
+            {
+                query = query.Where(cl => cl.estado_cliente == estado);
+            }
+
+            if (identificacion > 0) 
+            {
+                query = query.Where(cl => ((cl.persona.persona_fisica != null) && (cl.persona.persona_fisica.dni_persona.ToString().StartsWith(identificacion.ToString()))) || ((cl.persona.persona_juridica != null) && (cl.persona.persona_juridica.cuit.ToString().StartsWith(identificacion.ToString()))));
+            }
+
+            return await query.OrderBy(cl => cl.id_cliente)
                                           .Select(cl => new ClienteDTO
                                           {
                                                 identificacion = cl.persona.persona_fisica != null ? cl.persona.persona_fisica.dni_persona : cl.persona.persona_juridica.cuit,
@@ -118,7 +173,47 @@ namespace WindowsFormsApp1.CapaDatos
                                                 estado = cl.estado_cliente
                                           }).ToListAsync(token);   
         }
-         
+
+
+        public async Task<List<ClienteDTO>> Get_ClientesNombreRazonSocial(CancellationToken token, string nombre, string tipo_persona, bool? estado = null)
+        {
+            var query = this._context.Clientes.AsNoTracking().AsQueryable();
+
+            // 2. Filtro por tipo de persona
+            if (!string.IsNullOrEmpty(tipo_persona))
+            {
+                if (tipo_persona == "Persona Fisica") query = query.Where(cl => cl.persona.persona_fisica != null);
+
+                if (tipo_persona == "Persona Juridica") query = query.Where(cl => cl.persona.persona_juridica != null);
+            }
+
+            if (estado != null) 
+            {
+                query = query.Where(cl => cl.estado_cliente == estado);
+            }
+
+            if (!string.IsNullOrEmpty(nombre)) 
+            {
+                query = query.Where(cl => ((cl.persona.persona_fisica != null) && (cl.persona.persona_fisica.nombre_persona.StartsWith(nombre) || cl.persona.persona_fisica.apellido_persona.StartsWith(nombre))) || ((cl.persona.persona_juridica != null) && (cl.persona.persona_juridica.razon_social.StartsWith(nombre))));
+            }
+
+            return await query.OrderBy(cl => cl.id_cliente)
+                                .Select(cl => new ClienteDTO
+                                {
+                                    identificacion = cl.persona.persona_fisica != null ? cl.persona.persona_fisica.dni_persona : cl.persona.persona_juridica.cuit,
+                                    cliente = cl.persona.persona_fisica != null ? (cl.persona.persona_fisica.apellido_persona + ", " + cl.persona.persona_fisica.nombre_persona) : cl.persona.persona_juridica.razon_social,
+                                    telefono = cl.persona.contactos.Select(c => c.telefono).FirstOrDefault(),
+                                    email = cl.persona.contactos.Select(c => c.email).FirstOrDefault(),
+                                    codPostal = cl.persona.direcciones.Select(c => c.cod_postal).FirstOrDefault(),
+                                    calle = cl.persona.direcciones.Select(d => d.calle).FirstOrDefault(),
+                                    altura = cl.persona.direcciones.Select(d => d.altura).FirstOrDefault(),
+                                    piso = cl.persona.direcciones.Select(d => d.piso).FirstOrDefault(),
+                                    depto = cl.persona.direcciones.Select(d => d.depto).FirstOrDefault(),
+                                    estado = cl.estado_cliente
+                                })
+                                .ToListAsync(token); 
+        }
+
         // -- UPDATE --
         public Cliente update_cliente(Cliente datos_modificados)
         {
