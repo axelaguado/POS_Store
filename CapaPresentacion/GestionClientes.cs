@@ -244,7 +244,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.dataGridView1.Columns.Clear();
             this.dataGridView1.Rows.Clear();
 
-            if (!this.principal.Autorizado())
+            if (!this.principal.TipoUsuarioAutorizado())
             {
                 _lista = cliente.GetClientesActivos();
             }
@@ -259,7 +259,7 @@ namespace WindowsFormsApp1.CapaPresentacion
 
             this.AddColumnEdit();
 
-            if (this.principal.Autorizado())
+            if (this.principal.TipoUsuarioAutorizado())
             {
                 this.AddColumnState();
             }
@@ -277,7 +277,7 @@ namespace WindowsFormsApp1.CapaPresentacion
 
             this.AddColumnEdit();
 
-            if (this.principal.Autorizado()) 
+            if (this.principal.TipoUsuarioAutorizado()) 
             { 
                 this.AddColumnState();
             }
@@ -712,7 +712,7 @@ namespace WindowsFormsApp1.CapaPresentacion
 
         private void SetUpDGVPermisos() 
         {
-            if (!this.principal.Autorizado())
+            if (!this.principal.TipoUsuarioAutorizado())
             {
                 // this.dataGridView1.Columns["CEstado"].Visible = false;
                 this.LEstadoFiltrar.Visible = false;

@@ -38,46 +38,59 @@
             this.PBRestaurar = new System.Windows.Forms.PictureBox();
             this.PBCerrarPrincipal = new System.Windows.Forms.PictureBox();
             this.PMenu = new System.Windows.Forms.Panel();
-            this.BGestionProveedor = new System.Windows.Forms.Button();
-            this.panel10 = new System.Windows.Forms.Panel();
-            this.BTGastos = new System.Windows.Forms.Button();
-            this.BTGestionCompras = new System.Windows.Forms.Button();
-            this.panel9 = new System.Windows.Forms.Panel();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.panel3 = new System.Windows.Forms.Panel();
-            this.panel4 = new System.Windows.Forms.Panel();
-            this.panel5 = new System.Windows.Forms.Panel();
-            this.panel6 = new System.Windows.Forms.Panel();
-            this.panel7 = new System.Windows.Forms.Panel();
-            this.panel8 = new System.Windows.Forms.Panel();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.BCerrarSession = new System.Windows.Forms.Button();
-            this.BBackUp = new System.Windows.Forms.Button();
-            this.BReportes = new System.Windows.Forms.Button();
-            this.BVentas = new System.Windows.Forms.Button();
-            this.BGestionProductos = new System.Windows.Forms.Button();
-            this.BGestionClientes = new System.Windows.Forms.Button();
+            this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
+            this.PMenuGestionUsuarios = new System.Windows.Forms.Panel();
             this.BGestionUsuarios = new System.Windows.Forms.Button();
+            this.PMenuGestionClientes = new System.Windows.Forms.Panel();
+            this.BGestionClientes = new System.Windows.Forms.Button();
+            this.PMenuGestionProveedor = new System.Windows.Forms.Panel();
+            this.BGestionProveedor = new System.Windows.Forms.Button();
+            this.PMenuGestionProductos = new System.Windows.Forms.Panel();
+            this.BGestionProductos = new System.Windows.Forms.Button();
+            this.PMenuGestionCompras = new System.Windows.Forms.Panel();
+            this.BTGestionCompras = new System.Windows.Forms.Button();
+            this.PMenuGastos = new System.Windows.Forms.Panel();
+            this.BTGastos = new System.Windows.Forms.Button();
+            this.PMenuVentas = new System.Windows.Forms.Panel();
+            this.BVentas = new System.Windows.Forms.Button();
+            this.PMenuReportes = new System.Windows.Forms.Panel();
+            this.BReportes = new System.Windows.Forms.Button();
+            this.PMenuBackup = new System.Windows.Forms.Panel();
+            this.BBackUp = new System.Windows.Forms.Button();
+            this.PMenuCerrarSesion = new System.Windows.Forms.Panel();
+            this.BCerrarSession = new System.Windows.Forms.Button();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.PContenidos = new System.Windows.Forms.Panel();
-            this.timer1 = new System.Windows.Forms.Timer(this.components);
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.tableLayoutPanel3 = new System.Windows.Forms.TableLayoutPanel();
             this.panel11 = new System.Windows.Forms.Panel();
-            this.panel12 = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
+            this.panel12 = new System.Windows.Forms.Panel();
             this.label2 = new System.Windows.Forms.Label();
             this.tableLayoutPanel4 = new System.Windows.Forms.TableLayoutPanel();
             this.panel13 = new System.Windows.Forms.Panel();
             this.label3 = new System.Windows.Forms.Label();
+            this.panel14 = new System.Windows.Forms.Panel();
+            this.timer1 = new System.Windows.Forms.Timer(this.components);
             this.PHeaderPrincipal.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.PBMaximizar)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.PBMinimizar)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.PBRestaurar)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.PBCerrarPrincipal)).BeginInit();
             this.PMenu.SuspendLayout();
+            this.flowLayoutPanel1.SuspendLayout();
+            this.PMenuGestionUsuarios.SuspendLayout();
+            this.PMenuGestionClientes.SuspendLayout();
+            this.PMenuGestionProveedor.SuspendLayout();
+            this.PMenuGestionProductos.SuspendLayout();
+            this.PMenuGestionCompras.SuspendLayout();
+            this.PMenuGastos.SuspendLayout();
+            this.PMenuVentas.SuspendLayout();
+            this.PMenuReportes.SuspendLayout();
+            this.PMenuBackup.SuspendLayout();
+            this.PMenuCerrarSesion.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.PContenidos.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
@@ -114,7 +127,7 @@
             this.LReloj.ForeColor = System.Drawing.SystemColors.ControlText;
             this.LReloj.Location = new System.Drawing.Point(428, 9);
             this.LReloj.Name = "LReloj";
-            this.LReloj.Size = new System.Drawing.Size(43, 16);
+            this.LReloj.Size = new System.Drawing.Size(67, 25);
             this.LReloj.TabIndex = 15;
             this.LReloj.Text = "00:00";
             // 
@@ -125,7 +138,7 @@
             this.BBienvenida.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BBienvenida.Location = new System.Drawing.Point(3, 5);
             this.BBienvenida.Name = "BBienvenida";
-            this.BBienvenida.Size = new System.Drawing.Size(83, 23);
+            this.BBienvenida.Size = new System.Drawing.Size(83, 30);
             this.BBienvenida.TabIndex = 5;
             this.BBienvenida.Text = "button1";
             this.BBienvenida.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -187,26 +200,8 @@
             // PMenu
             // 
             this.PMenu.BackColor = System.Drawing.Color.DarkSlateGray;
-            this.PMenu.Controls.Add(this.BGestionProveedor);
-            this.PMenu.Controls.Add(this.panel10);
-            this.PMenu.Controls.Add(this.BTGastos);
-            this.PMenu.Controls.Add(this.BTGestionCompras);
-            this.PMenu.Controls.Add(this.panel9);
-            this.PMenu.Controls.Add(this.panel2);
-            this.PMenu.Controls.Add(this.panel3);
-            this.PMenu.Controls.Add(this.panel4);
-            this.PMenu.Controls.Add(this.panel5);
-            this.PMenu.Controls.Add(this.panel6);
-            this.PMenu.Controls.Add(this.panel7);
-            this.PMenu.Controls.Add(this.panel8);
-            this.PMenu.Controls.Add(this.panel1);
-            this.PMenu.Controls.Add(this.BCerrarSession);
-            this.PMenu.Controls.Add(this.BBackUp);
-            this.PMenu.Controls.Add(this.BReportes);
-            this.PMenu.Controls.Add(this.BVentas);
-            this.PMenu.Controls.Add(this.BGestionProductos);
-            this.PMenu.Controls.Add(this.BGestionClientes);
-            this.PMenu.Controls.Add(this.BGestionUsuarios);
+            this.PMenu.Controls.Add(this.flowLayoutPanel1);
+            this.PMenu.Controls.Add(this.PMenuCerrarSesion);
             this.PMenu.Controls.Add(this.pictureBox1);
             this.PMenu.Dock = System.Windows.Forms.DockStyle.Left;
             this.PMenu.Location = new System.Drawing.Point(0, 32);
@@ -215,247 +210,307 @@
             this.PMenu.Size = new System.Drawing.Size(208, 536);
             this.PMenu.TabIndex = 1;
             // 
-            // BGestionProveedor
+            // flowLayoutPanel1
             // 
-            this.BGestionProveedor.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.BGestionProveedor.FlatAppearance.BorderSize = 0;
-            this.BGestionProveedor.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DarkTurquoise;
-            this.BGestionProveedor.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BGestionProveedor.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BGestionProveedor.ForeColor = System.Drawing.SystemColors.Control;
-            this.BGestionProveedor.Location = new System.Drawing.Point(12, 166);
-            this.BGestionProveedor.Name = "BGestionProveedor";
-            this.BGestionProveedor.Size = new System.Drawing.Size(196, 32);
-            this.BGestionProveedor.TabIndex = 14;
-            this.BGestionProveedor.Text = "Gestion de Proveedores";
-            this.BGestionProveedor.UseVisualStyleBackColor = true;
-            this.BGestionProveedor.Click += new System.EventHandler(this.BGestionProveedor_Click);
+            this.flowLayoutPanel1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.flowLayoutPanel1.BackColor = System.Drawing.Color.DarkSlateGray;
+            this.flowLayoutPanel1.Controls.Add(this.PMenuGestionUsuarios);
+            this.flowLayoutPanel1.Controls.Add(this.PMenuGestionClientes);
+            this.flowLayoutPanel1.Controls.Add(this.PMenuGestionProveedor);
+            this.flowLayoutPanel1.Controls.Add(this.PMenuGestionProductos);
+            this.flowLayoutPanel1.Controls.Add(this.PMenuGestionCompras);
+            this.flowLayoutPanel1.Controls.Add(this.PMenuGastos);
+            this.flowLayoutPanel1.Controls.Add(this.PMenuVentas);
+            this.flowLayoutPanel1.Controls.Add(this.PMenuReportes);
+            this.flowLayoutPanel1.Controls.Add(this.PMenuBackup);
+            this.flowLayoutPanel1.Location = new System.Drawing.Point(0, 75);
+            this.flowLayoutPanel1.Margin = new System.Windows.Forms.Padding(0);
+            this.flowLayoutPanel1.Name = "flowLayoutPanel1";
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(208, 386);
+            this.flowLayoutPanel1.TabIndex = 15;
             // 
-            // panel10
+            // PMenuGestionUsuarios
             // 
-            this.panel10.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.panel10.BackColor = System.Drawing.Color.DarkTurquoise;
-            this.panel10.Location = new System.Drawing.Point(0, 495);
-            this.panel10.Name = "panel10";
-            this.panel10.Size = new System.Drawing.Size(12, 32);
-            this.panel10.TabIndex = 13;
-            // 
-            // BTGastos
-            // 
-            this.BTGastos.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.BTGastos.FlatAppearance.BorderSize = 0;
-            this.BTGastos.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DarkTurquoise;
-            this.BTGastos.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTGastos.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BTGastos.ForeColor = System.Drawing.SystemColors.Control;
-            this.BTGastos.Location = new System.Drawing.Point(12, 307);
-            this.BTGastos.Name = "BTGastos";
-            this.BTGastos.Size = new System.Drawing.Size(196, 32);
-            this.BTGastos.TabIndex = 12;
-            this.BTGastos.Text = "Gastos";
-            this.BTGastos.UseVisualStyleBackColor = true;
-            this.BTGastos.Click += new System.EventHandler(this.BTGastos_Click);
-            // 
-            // BTGestionCompras
-            // 
-            this.BTGestionCompras.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.BTGestionCompras.FlatAppearance.BorderSize = 0;
-            this.BTGestionCompras.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DarkTurquoise;
-            this.BTGestionCompras.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTGestionCompras.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BTGestionCompras.ForeColor = System.Drawing.SystemColors.Control;
-            this.BTGestionCompras.Location = new System.Drawing.Point(12, 260);
-            this.BTGestionCompras.Name = "BTGestionCompras";
-            this.BTGestionCompras.Size = new System.Drawing.Size(196, 32);
-            this.BTGestionCompras.TabIndex = 11;
-            this.BTGestionCompras.Text = "Gestion de Compras";
-            this.BTGestionCompras.UseVisualStyleBackColor = true;
-            this.BTGestionCompras.Click += new System.EventHandler(this.BTGestionCompras_Click);
-            // 
-            // panel9
-            // 
-            this.panel9.BackColor = System.Drawing.Color.DarkTurquoise;
-            this.panel9.Location = new System.Drawing.Point(0, 307);
-            this.panel9.Name = "panel9";
-            this.panel9.Size = new System.Drawing.Size(12, 32);
-            this.panel9.TabIndex = 10;
-            // 
-            // panel2
-            // 
-            this.panel2.BackColor = System.Drawing.Color.DarkTurquoise;
-            this.panel2.Location = new System.Drawing.Point(0, 260);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(12, 32);
-            this.panel2.TabIndex = 9;
-            // 
-            // panel3
-            // 
-            this.panel3.BackColor = System.Drawing.Color.DarkTurquoise;
-            this.panel3.Location = new System.Drawing.Point(0, 448);
-            this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(12, 32);
-            this.panel3.TabIndex = 1;
-            // 
-            // panel4
-            // 
-            this.panel4.BackColor = System.Drawing.Color.DarkTurquoise;
-            this.panel4.Location = new System.Drawing.Point(0, 401);
-            this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(12, 32);
-            this.panel4.TabIndex = 1;
-            // 
-            // panel5
-            // 
-            this.panel5.BackColor = System.Drawing.Color.DarkTurquoise;
-            this.panel5.Location = new System.Drawing.Point(0, 354);
-            this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(12, 32);
-            this.panel5.TabIndex = 1;
-            // 
-            // panel6
-            // 
-            this.panel6.BackColor = System.Drawing.Color.DarkTurquoise;
-            this.panel6.Location = new System.Drawing.Point(0, 213);
-            this.panel6.Name = "panel6";
-            this.panel6.Size = new System.Drawing.Size(12, 32);
-            this.panel6.TabIndex = 1;
-            // 
-            // panel7
-            // 
-            this.panel7.BackColor = System.Drawing.Color.DarkTurquoise;
-            this.panel7.Location = new System.Drawing.Point(0, 166);
-            this.panel7.Name = "panel7";
-            this.panel7.Size = new System.Drawing.Size(12, 32);
-            this.panel7.TabIndex = 1;
-            // 
-            // panel8
-            // 
-            this.panel8.BackColor = System.Drawing.Color.DarkTurquoise;
-            this.panel8.Location = new System.Drawing.Point(0, 119);
-            this.panel8.Name = "panel8";
-            this.panel8.Size = new System.Drawing.Size(12, 32);
-            this.panel8.TabIndex = 1;
-            // 
-            // panel1
-            // 
-            this.panel1.BackColor = System.Drawing.Color.DarkTurquoise;
-            this.panel1.Location = new System.Drawing.Point(0, 72);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(12, 32);
-            this.panel1.TabIndex = 0;
-            // 
-            // BCerrarSession
-            // 
-            this.BCerrarSession.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.BCerrarSession.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.BCerrarSession.FlatAppearance.BorderSize = 0;
-            this.BCerrarSession.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DarkTurquoise;
-            this.BCerrarSession.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BCerrarSession.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BCerrarSession.ForeColor = System.Drawing.SystemColors.Control;
-            this.BCerrarSession.Location = new System.Drawing.Point(12, 495);
-            this.BCerrarSession.Name = "BCerrarSession";
-            this.BCerrarSession.Size = new System.Drawing.Size(196, 32);
-            this.BCerrarSession.TabIndex = 8;
-            this.BCerrarSession.Text = "Cerrar Sesion";
-            this.BCerrarSession.UseVisualStyleBackColor = true;
-            this.BCerrarSession.Click += new System.EventHandler(this.BCerrarSession_Click);
-            // 
-            // BBackUp
-            // 
-            this.BBackUp.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.BBackUp.FlatAppearance.BorderSize = 0;
-            this.BBackUp.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DarkTurquoise;
-            this.BBackUp.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BBackUp.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BBackUp.ForeColor = System.Drawing.SystemColors.Control;
-            this.BBackUp.Location = new System.Drawing.Point(12, 448);
-            this.BBackUp.Name = "BBackUp";
-            this.BBackUp.Size = new System.Drawing.Size(196, 32);
-            this.BBackUp.TabIndex = 7;
-            this.BBackUp.Text = "Back Up";
-            this.BBackUp.UseVisualStyleBackColor = true;
-            this.BBackUp.Click += new System.EventHandler(this.BBackUp_Click);
-            // 
-            // BReportes
-            // 
-            this.BReportes.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.BReportes.FlatAppearance.BorderSize = 0;
-            this.BReportes.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DarkTurquoise;
-            this.BReportes.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BReportes.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BReportes.ForeColor = System.Drawing.SystemColors.Control;
-            this.BReportes.Location = new System.Drawing.Point(12, 401);
-            this.BReportes.Name = "BReportes";
-            this.BReportes.Size = new System.Drawing.Size(196, 32);
-            this.BReportes.TabIndex = 6;
-            this.BReportes.Text = "Reportes";
-            this.BReportes.UseVisualStyleBackColor = true;
-            this.BReportes.Click += new System.EventHandler(this.BReportes_Click);
-            // 
-            // BVentas
-            // 
-            this.BVentas.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.BVentas.FlatAppearance.BorderSize = 0;
-            this.BVentas.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DarkTurquoise;
-            this.BVentas.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BVentas.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BVentas.ForeColor = System.Drawing.SystemColors.Control;
-            this.BVentas.Location = new System.Drawing.Point(12, 354);
-            this.BVentas.Name = "BVentas";
-            this.BVentas.Size = new System.Drawing.Size(196, 32);
-            this.BVentas.TabIndex = 5;
-            this.BVentas.Text = "Ventas";
-            this.BVentas.UseVisualStyleBackColor = true;
-            this.BVentas.Click += new System.EventHandler(this.BVentas_Click);
-            // 
-            // BGestionProductos
-            // 
-            this.BGestionProductos.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.BGestionProductos.FlatAppearance.BorderSize = 0;
-            this.BGestionProductos.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DarkTurquoise;
-            this.BGestionProductos.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BGestionProductos.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BGestionProductos.ForeColor = System.Drawing.SystemColors.Control;
-            this.BGestionProductos.Location = new System.Drawing.Point(12, 213);
-            this.BGestionProductos.Name = "BGestionProductos";
-            this.BGestionProductos.Size = new System.Drawing.Size(196, 32);
-            this.BGestionProductos.TabIndex = 4;
-            this.BGestionProductos.Text = "Gestion de Productos";
-            this.BGestionProductos.UseVisualStyleBackColor = true;
-            this.BGestionProductos.Click += new System.EventHandler(this.BGestionProductos_Click);
-            // 
-            // BGestionClientes
-            // 
-            this.BGestionClientes.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.BGestionClientes.FlatAppearance.BorderSize = 0;
-            this.BGestionClientes.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DarkTurquoise;
-            this.BGestionClientes.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BGestionClientes.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BGestionClientes.ForeColor = System.Drawing.SystemColors.Control;
-            this.BGestionClientes.Location = new System.Drawing.Point(12, 119);
-            this.BGestionClientes.Name = "BGestionClientes";
-            this.BGestionClientes.Size = new System.Drawing.Size(196, 32);
-            this.BGestionClientes.TabIndex = 3;
-            this.BGestionClientes.Text = "Gestion de Clientes";
-            this.BGestionClientes.UseVisualStyleBackColor = true;
-            this.BGestionClientes.Click += new System.EventHandler(this.BGestionClientes_Click);
+            this.PMenuGestionUsuarios.BackColor = System.Drawing.Color.DarkTurquoise;
+            this.PMenuGestionUsuarios.Controls.Add(this.BGestionUsuarios);
+            this.PMenuGestionUsuarios.Location = new System.Drawing.Point(0, 5);
+            this.PMenuGestionUsuarios.Margin = new System.Windows.Forms.Padding(0, 5, 0, 5);
+            this.PMenuGestionUsuarios.Name = "PMenuGestionUsuarios";
+            this.PMenuGestionUsuarios.Size = new System.Drawing.Size(208, 32);
+            this.PMenuGestionUsuarios.TabIndex = 0;
             // 
             // BGestionUsuarios
             // 
+            this.BGestionUsuarios.BackColor = System.Drawing.Color.DarkSlateGray;
             this.BGestionUsuarios.Cursor = System.Windows.Forms.Cursors.Hand;
             this.BGestionUsuarios.FlatAppearance.BorderSize = 0;
             this.BGestionUsuarios.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DarkTurquoise;
             this.BGestionUsuarios.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BGestionUsuarios.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BGestionUsuarios.ForeColor = System.Drawing.SystemColors.Control;
-            this.BGestionUsuarios.Location = new System.Drawing.Point(12, 72);
+            this.BGestionUsuarios.Location = new System.Drawing.Point(12, 0);
+            this.BGestionUsuarios.Margin = new System.Windows.Forms.Padding(0);
             this.BGestionUsuarios.Name = "BGestionUsuarios";
             this.BGestionUsuarios.Size = new System.Drawing.Size(196, 32);
             this.BGestionUsuarios.TabIndex = 2;
             this.BGestionUsuarios.Text = "Gestion de Usuarios";
-            this.BGestionUsuarios.UseVisualStyleBackColor = true;
+            this.BGestionUsuarios.UseVisualStyleBackColor = false;
             this.BGestionUsuarios.Click += new System.EventHandler(this.BGestionUsuarios_Click);
+            // 
+            // PMenuGestionClientes
+            // 
+            this.PMenuGestionClientes.BackColor = System.Drawing.Color.DarkTurquoise;
+            this.PMenuGestionClientes.Controls.Add(this.BGestionClientes);
+            this.PMenuGestionClientes.Location = new System.Drawing.Point(0, 47);
+            this.PMenuGestionClientes.Margin = new System.Windows.Forms.Padding(0, 5, 0, 5);
+            this.PMenuGestionClientes.Name = "PMenuGestionClientes";
+            this.PMenuGestionClientes.Size = new System.Drawing.Size(208, 32);
+            this.PMenuGestionClientes.TabIndex = 1;
+            // 
+            // BGestionClientes
+            // 
+            this.BGestionClientes.BackColor = System.Drawing.Color.DarkSlateGray;
+            this.BGestionClientes.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.BGestionClientes.FlatAppearance.BorderSize = 0;
+            this.BGestionClientes.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DarkTurquoise;
+            this.BGestionClientes.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BGestionClientes.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BGestionClientes.ForeColor = System.Drawing.SystemColors.Control;
+            this.BGestionClientes.Location = new System.Drawing.Point(12, 0);
+            this.BGestionClientes.Margin = new System.Windows.Forms.Padding(0);
+            this.BGestionClientes.Name = "BGestionClientes";
+            this.BGestionClientes.Size = new System.Drawing.Size(196, 32);
+            this.BGestionClientes.TabIndex = 3;
+            this.BGestionClientes.Text = "Gestion de Clientes";
+            this.BGestionClientes.UseVisualStyleBackColor = false;
+            this.BGestionClientes.Click += new System.EventHandler(this.BGestionClientes_Click);
+            // 
+            // PMenuGestionProveedor
+            // 
+            this.PMenuGestionProveedor.BackColor = System.Drawing.Color.DarkTurquoise;
+            this.PMenuGestionProveedor.Controls.Add(this.BGestionProveedor);
+            this.PMenuGestionProveedor.Location = new System.Drawing.Point(0, 89);
+            this.PMenuGestionProveedor.Margin = new System.Windows.Forms.Padding(0, 5, 0, 5);
+            this.PMenuGestionProveedor.Name = "PMenuGestionProveedor";
+            this.PMenuGestionProveedor.Size = new System.Drawing.Size(208, 32);
+            this.PMenuGestionProveedor.TabIndex = 1;
+            // 
+            // BGestionProveedor
+            // 
+            this.BGestionProveedor.BackColor = System.Drawing.Color.DarkSlateGray;
+            this.BGestionProveedor.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.BGestionProveedor.FlatAppearance.BorderSize = 0;
+            this.BGestionProveedor.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DarkTurquoise;
+            this.BGestionProveedor.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BGestionProveedor.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BGestionProveedor.ForeColor = System.Drawing.SystemColors.Control;
+            this.BGestionProveedor.Location = new System.Drawing.Point(12, 0);
+            this.BGestionProveedor.Margin = new System.Windows.Forms.Padding(0);
+            this.BGestionProveedor.Name = "BGestionProveedor";
+            this.BGestionProveedor.Size = new System.Drawing.Size(196, 32);
+            this.BGestionProveedor.TabIndex = 14;
+            this.BGestionProveedor.Text = "Gestion de Proveedores";
+            this.BGestionProveedor.UseVisualStyleBackColor = false;
+            this.BGestionProveedor.Click += new System.EventHandler(this.BGestionProveedor_Click);
+            // 
+            // PMenuGestionProductos
+            // 
+            this.PMenuGestionProductos.BackColor = System.Drawing.Color.DarkTurquoise;
+            this.PMenuGestionProductos.Controls.Add(this.BGestionProductos);
+            this.PMenuGestionProductos.Location = new System.Drawing.Point(0, 131);
+            this.PMenuGestionProductos.Margin = new System.Windows.Forms.Padding(0, 5, 0, 5);
+            this.PMenuGestionProductos.Name = "PMenuGestionProductos";
+            this.PMenuGestionProductos.Size = new System.Drawing.Size(208, 32);
+            this.PMenuGestionProductos.TabIndex = 1;
+            // 
+            // BGestionProductos
+            // 
+            this.BGestionProductos.BackColor = System.Drawing.Color.DarkSlateGray;
+            this.BGestionProductos.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.BGestionProductos.FlatAppearance.BorderSize = 0;
+            this.BGestionProductos.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DarkTurquoise;
+            this.BGestionProductos.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BGestionProductos.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BGestionProductos.ForeColor = System.Drawing.SystemColors.Control;
+            this.BGestionProductos.Location = new System.Drawing.Point(12, 0);
+            this.BGestionProductos.Margin = new System.Windows.Forms.Padding(0);
+            this.BGestionProductos.Name = "BGestionProductos";
+            this.BGestionProductos.Size = new System.Drawing.Size(196, 32);
+            this.BGestionProductos.TabIndex = 4;
+            this.BGestionProductos.Text = "Gestion de Productos";
+            this.BGestionProductos.UseVisualStyleBackColor = false;
+            this.BGestionProductos.Click += new System.EventHandler(this.BGestionProductos_Click);
+            // 
+            // PMenuGestionCompras
+            // 
+            this.PMenuGestionCompras.BackColor = System.Drawing.Color.DarkTurquoise;
+            this.PMenuGestionCompras.Controls.Add(this.BTGestionCompras);
+            this.PMenuGestionCompras.Location = new System.Drawing.Point(0, 173);
+            this.PMenuGestionCompras.Margin = new System.Windows.Forms.Padding(0, 5, 0, 5);
+            this.PMenuGestionCompras.Name = "PMenuGestionCompras";
+            this.PMenuGestionCompras.Size = new System.Drawing.Size(208, 32);
+            this.PMenuGestionCompras.TabIndex = 9;
+            // 
+            // BTGestionCompras
+            // 
+            this.BTGestionCompras.BackColor = System.Drawing.Color.DarkSlateGray;
+            this.BTGestionCompras.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.BTGestionCompras.FlatAppearance.BorderSize = 0;
+            this.BTGestionCompras.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DarkTurquoise;
+            this.BTGestionCompras.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTGestionCompras.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BTGestionCompras.ForeColor = System.Drawing.SystemColors.Control;
+            this.BTGestionCompras.Location = new System.Drawing.Point(12, 0);
+            this.BTGestionCompras.Name = "BTGestionCompras";
+            this.BTGestionCompras.Size = new System.Drawing.Size(196, 32);
+            this.BTGestionCompras.TabIndex = 11;
+            this.BTGestionCompras.Text = "Gestion de Compras";
+            this.BTGestionCompras.UseVisualStyleBackColor = false;
+            this.BTGestionCompras.Click += new System.EventHandler(this.BTGestionCompras_Click);
+            // 
+            // PMenuGastos
+            // 
+            this.PMenuGastos.BackColor = System.Drawing.Color.DarkTurquoise;
+            this.PMenuGastos.Controls.Add(this.BTGastos);
+            this.PMenuGastos.Location = new System.Drawing.Point(0, 215);
+            this.PMenuGastos.Margin = new System.Windows.Forms.Padding(0, 5, 0, 5);
+            this.PMenuGastos.Name = "PMenuGastos";
+            this.PMenuGastos.Size = new System.Drawing.Size(208, 32);
+            this.PMenuGastos.TabIndex = 10;
+            // 
+            // BTGastos
+            // 
+            this.BTGastos.BackColor = System.Drawing.Color.DarkSlateGray;
+            this.BTGastos.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.BTGastos.FlatAppearance.BorderSize = 0;
+            this.BTGastos.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DarkTurquoise;
+            this.BTGastos.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTGastos.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BTGastos.ForeColor = System.Drawing.SystemColors.Control;
+            this.BTGastos.Location = new System.Drawing.Point(12, 0);
+            this.BTGastos.Margin = new System.Windows.Forms.Padding(0);
+            this.BTGastos.Name = "BTGastos";
+            this.BTGastos.Size = new System.Drawing.Size(196, 32);
+            this.BTGastos.TabIndex = 12;
+            this.BTGastos.Text = "Gastos";
+            this.BTGastos.UseVisualStyleBackColor = false;
+            this.BTGastos.Click += new System.EventHandler(this.BTGastos_Click);
+            // 
+            // PMenuVentas
+            // 
+            this.PMenuVentas.BackColor = System.Drawing.Color.DarkTurquoise;
+            this.PMenuVentas.Controls.Add(this.BVentas);
+            this.PMenuVentas.Location = new System.Drawing.Point(0, 257);
+            this.PMenuVentas.Margin = new System.Windows.Forms.Padding(0, 5, 0, 5);
+            this.PMenuVentas.Name = "PMenuVentas";
+            this.PMenuVentas.Size = new System.Drawing.Size(208, 32);
+            this.PMenuVentas.TabIndex = 1;
+            // 
+            // BVentas
+            // 
+            this.BVentas.BackColor = System.Drawing.Color.DarkSlateGray;
+            this.BVentas.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.BVentas.FlatAppearance.BorderSize = 0;
+            this.BVentas.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DarkTurquoise;
+            this.BVentas.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BVentas.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BVentas.ForeColor = System.Drawing.SystemColors.Control;
+            this.BVentas.Location = new System.Drawing.Point(12, 0);
+            this.BVentas.Margin = new System.Windows.Forms.Padding(0);
+            this.BVentas.Name = "BVentas";
+            this.BVentas.Size = new System.Drawing.Size(196, 32);
+            this.BVentas.TabIndex = 5;
+            this.BVentas.Text = "Ventas";
+            this.BVentas.UseVisualStyleBackColor = false;
+            this.BVentas.Click += new System.EventHandler(this.BVentas_Click);
+            // 
+            // PMenuReportes
+            // 
+            this.PMenuReportes.BackColor = System.Drawing.Color.DarkTurquoise;
+            this.PMenuReportes.Controls.Add(this.BReportes);
+            this.PMenuReportes.Location = new System.Drawing.Point(0, 299);
+            this.PMenuReportes.Margin = new System.Windows.Forms.Padding(0, 5, 0, 5);
+            this.PMenuReportes.Name = "PMenuReportes";
+            this.PMenuReportes.Size = new System.Drawing.Size(208, 32);
+            this.PMenuReportes.TabIndex = 1;
+            // 
+            // BReportes
+            // 
+            this.BReportes.BackColor = System.Drawing.Color.DarkSlateGray;
+            this.BReportes.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.BReportes.FlatAppearance.BorderSize = 0;
+            this.BReportes.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DarkTurquoise;
+            this.BReportes.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BReportes.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BReportes.ForeColor = System.Drawing.SystemColors.Control;
+            this.BReportes.Location = new System.Drawing.Point(12, 0);
+            this.BReportes.Margin = new System.Windows.Forms.Padding(0);
+            this.BReportes.Name = "BReportes";
+            this.BReportes.Size = new System.Drawing.Size(196, 32);
+            this.BReportes.TabIndex = 6;
+            this.BReportes.Text = "Reportes";
+            this.BReportes.UseVisualStyleBackColor = false;
+            this.BReportes.Click += new System.EventHandler(this.BReportes_Click);
+            // 
+            // PMenuBackup
+            // 
+            this.PMenuBackup.BackColor = System.Drawing.Color.DarkTurquoise;
+            this.PMenuBackup.Controls.Add(this.BBackUp);
+            this.PMenuBackup.Location = new System.Drawing.Point(0, 341);
+            this.PMenuBackup.Margin = new System.Windows.Forms.Padding(0, 5, 0, 5);
+            this.PMenuBackup.Name = "PMenuBackup";
+            this.PMenuBackup.Size = new System.Drawing.Size(208, 32);
+            this.PMenuBackup.TabIndex = 1;
+            // 
+            // BBackUp
+            // 
+            this.BBackUp.BackColor = System.Drawing.Color.DarkSlateGray;
+            this.BBackUp.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.BBackUp.FlatAppearance.BorderSize = 0;
+            this.BBackUp.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DarkTurquoise;
+            this.BBackUp.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BBackUp.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BBackUp.ForeColor = System.Drawing.SystemColors.Control;
+            this.BBackUp.Location = new System.Drawing.Point(12, 0);
+            this.BBackUp.Margin = new System.Windows.Forms.Padding(0);
+            this.BBackUp.Name = "BBackUp";
+            this.BBackUp.Size = new System.Drawing.Size(196, 32);
+            this.BBackUp.TabIndex = 7;
+            this.BBackUp.Text = "Back Up";
+            this.BBackUp.UseVisualStyleBackColor = false;
+            this.BBackUp.Click += new System.EventHandler(this.BBackUp_Click);
+            // 
+            // PMenuCerrarSesion
+            // 
+            this.PMenuCerrarSesion.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.PMenuCerrarSesion.BackColor = System.Drawing.Color.DarkTurquoise;
+            this.PMenuCerrarSesion.Controls.Add(this.BCerrarSession);
+            this.PMenuCerrarSesion.Location = new System.Drawing.Point(0, 495);
+            this.PMenuCerrarSesion.Margin = new System.Windows.Forms.Padding(0, 5, 0, 5);
+            this.PMenuCerrarSesion.Name = "PMenuCerrarSesion";
+            this.PMenuCerrarSesion.Size = new System.Drawing.Size(208, 32);
+            this.PMenuCerrarSesion.TabIndex = 13;
+            // 
+            // BCerrarSession
+            // 
+            this.BCerrarSession.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.BCerrarSession.BackColor = System.Drawing.Color.DarkSlateGray;
+            this.BCerrarSession.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.BCerrarSession.FlatAppearance.BorderSize = 0;
+            this.BCerrarSession.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DarkTurquoise;
+            this.BCerrarSession.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BCerrarSession.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BCerrarSession.ForeColor = System.Drawing.SystemColors.Control;
+            this.BCerrarSession.Location = new System.Drawing.Point(12, 0);
+            this.BCerrarSession.Margin = new System.Windows.Forms.Padding(0);
+            this.BCerrarSession.Name = "BCerrarSession";
+            this.BCerrarSession.Size = new System.Drawing.Size(196, 32);
+            this.BCerrarSession.TabIndex = 8;
+            this.BCerrarSession.Text = "Cerrar Sesion";
+            this.BCerrarSession.UseVisualStyleBackColor = false;
+            this.BCerrarSession.Click += new System.EventHandler(this.BCerrarSession_Click);
             // 
             // pictureBox1
             // 
@@ -480,10 +535,6 @@
             this.PContenidos.Size = new System.Drawing.Size(692, 536);
             this.PContenidos.TabIndex = 0;
             // 
-            // timer1
-            // 
-            this.timer1.Tick += new System.EventHandler(this.timer1_Tick);
-            // 
             // tableLayoutPanel1
             // 
             this.tableLayoutPanel1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
@@ -496,6 +547,7 @@
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
             this.tableLayoutPanel1.Controls.Add(this.tableLayoutPanel2, 1, 1);
             this.tableLayoutPanel1.Controls.Add(this.tableLayoutPanel4, 0, 2);
+            this.tableLayoutPanel1.Controls.Add(this.panel14, 1, 0);
             this.tableLayoutPanel1.Location = new System.Drawing.Point(8, 10);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
             this.tableLayoutPanel1.RowCount = 3;
@@ -570,6 +622,18 @@
             this.panel11.Size = new System.Drawing.Size(385, 41);
             this.panel11.TabIndex = 0;
             // 
+            // label1
+            // 
+            this.label1.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.ForeColor = System.Drawing.SystemColors.Control;
+            this.label1.Location = new System.Drawing.Point(108, 14);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(280, 29);
+            this.label1.TabIndex = 0;
+            this.label1.Text = "Sistema de Gestion POS";
+            // 
             // panel12
             // 
             this.panel12.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
@@ -582,18 +646,6 @@
             this.panel12.Size = new System.Drawing.Size(385, 42);
             this.panel12.TabIndex = 1;
             // 
-            // label1
-            // 
-            this.label1.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.SystemColors.Control;
-            this.label1.Location = new System.Drawing.Point(108, 14);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(174, 18);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "Sistema de Gestion POS";
-            // 
             // label2
             // 
             this.label2.Anchor = System.Windows.Forms.AnchorStyles.Top;
@@ -602,7 +654,7 @@
             this.label2.ForeColor = System.Drawing.SystemColors.Control;
             this.label2.Location = new System.Drawing.Point(60, 9);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(269, 13);
+            this.label2.Size = new System.Drawing.Size(423, 20);
             this.label2.TabIndex = 1;
             this.label2.Text = "Seleccione una opcion del menu lateral para comenzar!";
             // 
@@ -644,14 +696,24 @@
             this.label3.ForeColor = System.Drawing.SystemColors.Control;
             this.label3.Location = new System.Drawing.Point(287, 2);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(37, 13);
+            this.label3.Size = new System.Drawing.Size(52, 20);
             this.label3.TabIndex = 2;
             this.label3.Text = "v1.0.0";
             // 
+            // panel14
+            // 
+            this.panel14.Location = new System.Drawing.Point(137, 3);
+            this.panel14.Name = "panel14";
+            this.panel14.Size = new System.Drawing.Size(247, 97);
+            this.panel14.TabIndex = 2;
+            // 
+            // timer1
+            // 
+            this.timer1.Tick += new System.EventHandler(this.timer1_Tick);
+            // 
             // Principal
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.DimGray;
             this.ClientSize = new System.Drawing.Size(900, 568);
             this.Controls.Add(this.PContenidos);
@@ -666,6 +728,17 @@
             ((System.ComponentModel.ISupportInitialize)(this.PBRestaurar)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.PBCerrarPrincipal)).EndInit();
             this.PMenu.ResumeLayout(false);
+            this.flowLayoutPanel1.ResumeLayout(false);
+            this.PMenuGestionUsuarios.ResumeLayout(false);
+            this.PMenuGestionClientes.ResumeLayout(false);
+            this.PMenuGestionProveedor.ResumeLayout(false);
+            this.PMenuGestionProductos.ResumeLayout(false);
+            this.PMenuGestionCompras.ResumeLayout(false);
+            this.PMenuGastos.ResumeLayout(false);
+            this.PMenuVentas.ResumeLayout(false);
+            this.PMenuReportes.ResumeLayout(false);
+            this.PMenuBackup.ResumeLayout(false);
+            this.PMenuCerrarSesion.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.PContenidos.ResumeLayout(false);
             this.tableLayoutPanel1.ResumeLayout(false);
@@ -699,20 +772,20 @@
         private System.Windows.Forms.Button BGestionProductos;
         private System.Windows.Forms.Button BGestionClientes;
         private System.Windows.Forms.PictureBox pictureBox1;
-        private System.Windows.Forms.Panel panel6;
-        private System.Windows.Forms.Panel panel7;
-        private System.Windows.Forms.Panel panel8;
-        private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.Panel panel3;
-        private System.Windows.Forms.Panel panel4;
-        private System.Windows.Forms.Panel panel5;
+        private System.Windows.Forms.Panel PMenuGestionProductos;
+        private System.Windows.Forms.Panel PMenuGestionProveedor;
+        private System.Windows.Forms.Panel PMenuGestionClientes;
+        private System.Windows.Forms.Panel PMenuGestionUsuarios;
+        private System.Windows.Forms.Panel PMenuBackup;
+        private System.Windows.Forms.Panel PMenuReportes;
+        private System.Windows.Forms.Panel PMenuVentas;
         private System.Windows.Forms.Button BGestionUsuarios;
         private System.Windows.Forms.Button BBienvenida;
         private System.Windows.Forms.Button BTGastos;
         private System.Windows.Forms.Button BTGestionCompras;
-        private System.Windows.Forms.Panel panel9;
-        private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.Panel panel10;
+        private System.Windows.Forms.Panel PMenuGastos;
+        private System.Windows.Forms.Panel PMenuGestionCompras;
+        private System.Windows.Forms.Panel PMenuCerrarSesion;
         private System.Windows.Forms.Button BGestionProveedor;
         private System.Windows.Forms.Label LReloj;
         private System.Windows.Forms.Timer timer1;
@@ -727,5 +800,7 @@
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel4;
         private System.Windows.Forms.Panel panel13;
         private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel1;
+        private System.Windows.Forms.Panel panel14;
     }
 }

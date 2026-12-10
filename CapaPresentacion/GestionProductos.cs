@@ -66,7 +66,7 @@ namespace WindowsFormsApp1.CapaPresentacion
                 this.TBSkuProducto
             };
 
-            if (!this.principal.Autorizado()) 
+            if (!this.principal.TipoUsuarioAutorizado()) 
             {
                 foreach (Control ctrl in notAvailable) 
                 {
@@ -126,7 +126,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             // Evitar clics en el encabezado
             if (e.RowIndex < 0) return;
 
-            if (!this.principal.Autorizado()) return;
+            if (!this.principal.TipoUsuarioAutorizado()) return;
 
             // Obtener el nombre de la columna clickeada
             string nombreColumna = dgt.Columns[e.ColumnIndex].Name;
@@ -512,7 +512,7 @@ namespace WindowsFormsApp1.CapaPresentacion
         private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             // Aplicamos los permisos 
-            if (!this.principal.Autorizado()) return;
+            if (!this.principal.TipoUsuarioAutorizado()) return;
 
             producto_editar = null;
             DataGridView dgt = sender as DataGridView;
