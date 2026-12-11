@@ -40,6 +40,16 @@
             this.panel7 = new System.Windows.Forms.Panel();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.panel3 = new System.Windows.Forms.Panel();
+            this.BTNBuscar = new System.Windows.Forms.Button();
+            this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
+            this.panel10 = new System.Windows.Forms.Panel();
+            this.label2 = new System.Windows.Forms.Label();
+            this.CBCategoria = new System.Windows.Forms.ComboBox();
+            this.PEstado = new System.Windows.Forms.Panel();
+            this.label3 = new System.Windows.Forms.Label();
+            this.CBEstado = new System.Windows.Forms.ComboBox();
+            this.panel12 = new System.Windows.Forms.Panel();
+            this.BTNFiltrar = new System.Windows.Forms.Button();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.CMarca = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.CProducto = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -50,23 +60,14 @@
             this.CMargenPrecioVenta = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.CPrecioV = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.CEstado = new System.Windows.Forms.DataGridViewButtonColumn();
-            this.textBox1 = new System.Windows.Forms.TextBox();
-            this.BTNBuscar = new System.Windows.Forms.Button();
+            this.TBBuscar = new System.Windows.Forms.TextBox();
             this.panel4 = new System.Windows.Forms.Panel();
             this.LProductos = new System.Windows.Forms.Label();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.DGVCategorias = new System.Windows.Forms.DataGridView();
-            this.dataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.BTNInsertar = new System.Windows.Forms.Button();
-            this.LNuevaCategoria = new System.Windows.Forms.Label();
-            this.TBCategoriaProducto = new System.Windows.Forms.TextBox();
-            this.panel8 = new System.Windows.Forms.Panel();
-            this.LCategorias = new System.Windows.Forms.Label();
+            this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
             this.panel6 = new System.Windows.Forms.Panel();
+            this.BTAgregar = new System.Windows.Forms.Button();
             this.panel5 = new System.Windows.Forms.Panel();
             this.LRegistrar = new System.Windows.Forms.Label();
-            this.BTAgregar = new System.Windows.Forms.Button();
             this.BTNReestablecer = new System.Windows.Forms.Button();
             this.BTNCalcularMargen = new System.Windows.Forms.PictureBox();
             this.BTNLimpiar = new System.Windows.Forms.Button();
@@ -91,6 +92,15 @@
             this.TBMarcaProducto = new System.Windows.Forms.TextBox();
             this.LDescripcion = new System.Windows.Forms.Label();
             this.LContenido = new System.Windows.Forms.Label();
+            this.panel2 = new System.Windows.Forms.Panel();
+            this.DGVCategorias = new System.Windows.Forms.DataGridView();
+            this.dataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.BTNInsertar = new System.Windows.Forms.Button();
+            this.LNuevaCategoria = new System.Windows.Forms.Label();
+            this.TBCategoriaProducto = new System.Windows.Forms.TextBox();
+            this.panel8 = new System.Windows.Forms.Panel();
+            this.LCategorias = new System.Windows.Forms.Label();
             this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.panel1.SuspendLayout();
@@ -98,14 +108,19 @@
             this.panel7.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
             this.panel3.SuspendLayout();
+            this.flowLayoutPanel1.SuspendLayout();
+            this.panel10.SuspendLayout();
+            this.PEstado.SuspendLayout();
+            this.panel12.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel4.SuspendLayout();
-            this.panel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.DGVCategorias)).BeginInit();
-            this.panel8.SuspendLayout();
+            this.tableLayoutPanel2.SuspendLayout();
             this.panel6.SuspendLayout();
             this.panel5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.BTNCalcularMargen)).BeginInit();
+            this.panel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.DGVCategorias)).BeginInit();
+            this.panel8.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -119,7 +134,7 @@
             this.panel1.Controls.Add(this.panel7);
             this.panel1.Location = new System.Drawing.Point(12, 12);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(842, 571);
+            this.panel1.Size = new System.Drawing.Size(833, 571);
             this.panel1.TabIndex = 0;
             // 
             // panel9
@@ -130,7 +145,7 @@
             this.panel9.Controls.Add(this.label1);
             this.panel9.Location = new System.Drawing.Point(13, 11);
             this.panel9.Name = "panel9";
-            this.panel9.Size = new System.Drawing.Size(815, 33);
+            this.panel9.Size = new System.Drawing.Size(806, 33);
             this.panel9.TabIndex = 2;
             // 
             // label1
@@ -139,7 +154,7 @@
             this.label1.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.Location = new System.Drawing.Point(3, 9);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(146, 18);
+            this.label1.Size = new System.Drawing.Size(226, 28);
             this.label1.TabIndex = 0;
             this.label1.Text = "Gestion de Productos";
             // 
@@ -151,7 +166,7 @@
             this.panel7.Controls.Add(this.tableLayoutPanel1);
             this.panel7.Location = new System.Drawing.Point(13, 11);
             this.panel7.Name = "panel7";
-            this.panel7.Size = new System.Drawing.Size(815, 551);
+            this.panel7.Size = new System.Drawing.Size(806, 545);
             this.panel7.TabIndex = 2;
             // 
             // tableLayoutPanel1
@@ -159,21 +174,17 @@
             this.tableLayoutPanel1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.tableLayoutPanel1.ColumnCount = 3;
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
+            this.tableLayoutPanel1.ColumnCount = 2;
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 40F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 60F));
             this.tableLayoutPanel1.Controls.Add(this.panel3, 1, 0);
-            this.tableLayoutPanel1.Controls.Add(this.panel2, 0, 2);
-            this.tableLayoutPanel1.Controls.Add(this.panel6, 0, 0);
+            this.tableLayoutPanel1.Controls.Add(this.tableLayoutPanel2, 0, 0);
             this.tableLayoutPanel1.Location = new System.Drawing.Point(3, 46);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
-            this.tableLayoutPanel1.RowCount = 3;
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
+            this.tableLayoutPanel1.RowCount = 1;
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(809, 502);
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(800, 496);
             this.tableLayoutPanel1.TabIndex = 0;
             // 
             // panel3
@@ -181,16 +192,118 @@
             this.panel3.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.tableLayoutPanel1.SetColumnSpan(this.panel3, 2);
-            this.panel3.Controls.Add(this.dataGridView1);
-            this.panel3.Controls.Add(this.textBox1);
             this.panel3.Controls.Add(this.BTNBuscar);
+            this.panel3.Controls.Add(this.flowLayoutPanel1);
+            this.panel3.Controls.Add(this.dataGridView1);
+            this.panel3.Controls.Add(this.TBBuscar);
             this.panel3.Controls.Add(this.panel4);
-            this.panel3.Location = new System.Drawing.Point(272, 3);
+            this.panel3.Location = new System.Drawing.Point(323, 3);
             this.panel3.Name = "panel3";
-            this.tableLayoutPanel1.SetRowSpan(this.panel3, 3);
-            this.panel3.Size = new System.Drawing.Size(534, 496);
+            this.panel3.Size = new System.Drawing.Size(474, 490);
             this.panel3.TabIndex = 1;
+            // 
+            // BTNBuscar
+            // 
+            this.BTNBuscar.BackColor = System.Drawing.Color.DarkTurquoise;
+            this.BTNBuscar.FlatAppearance.BorderSize = 0;
+            this.BTNBuscar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTNBuscar.Image = global::WindowsFormsApp1.Properties.Resources.lupa;
+            this.BTNBuscar.Location = new System.Drawing.Point(294, 49);
+            this.BTNBuscar.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.BTNBuscar.Name = "BTNBuscar";
+            this.BTNBuscar.Size = new System.Drawing.Size(42, 35);
+            this.BTNBuscar.TabIndex = 23;
+            this.BTNBuscar.UseVisualStyleBackColor = false;
+            this.BTNBuscar.Click += new System.EventHandler(this.BTNBuscar_Click);
+            // 
+            // flowLayoutPanel1
+            // 
+            this.flowLayoutPanel1.Controls.Add(this.panel10);
+            this.flowLayoutPanel1.Controls.Add(this.PEstado);
+            this.flowLayoutPanel1.Controls.Add(this.panel12);
+            this.flowLayoutPanel1.Location = new System.Drawing.Point(9, 93);
+            this.flowLayoutPanel1.Name = "flowLayoutPanel1";
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(436, 58);
+            this.flowLayoutPanel1.TabIndex = 4;
+            // 
+            // panel10
+            // 
+            this.panel10.Controls.Add(this.label2);
+            this.panel10.Controls.Add(this.CBCategoria);
+            this.panel10.Location = new System.Drawing.Point(3, 3);
+            this.panel10.Name = "panel10";
+            this.panel10.Size = new System.Drawing.Size(158, 55);
+            this.panel10.TabIndex = 5;
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.ForeColor = System.Drawing.SystemColors.Control;
+            this.label2.Location = new System.Drawing.Point(-1, 0);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(82, 20);
+            this.label2.TabIndex = 1;
+            this.label2.Text = "Categoria:";
+            // 
+            // CBCategoria
+            // 
+            this.CBCategoria.FormattingEnabled = true;
+            this.CBCategoria.Location = new System.Drawing.Point(3, 23);
+            this.CBCategoria.Name = "CBCategoria";
+            this.CBCategoria.Size = new System.Drawing.Size(144, 28);
+            this.CBCategoria.TabIndex = 0;
+            // 
+            // PEstado
+            // 
+            this.PEstado.Controls.Add(this.label3);
+            this.PEstado.Controls.Add(this.CBEstado);
+            this.PEstado.Location = new System.Drawing.Point(167, 3);
+            this.PEstado.Name = "PEstado";
+            this.PEstado.Size = new System.Drawing.Size(160, 55);
+            this.PEstado.TabIndex = 6;
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.ForeColor = System.Drawing.SystemColors.Control;
+            this.label3.Location = new System.Drawing.Point(0, 0);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(64, 20);
+            this.label3.TabIndex = 1;
+            this.label3.Text = "Estado:";
+            // 
+            // CBEstado
+            // 
+            this.CBEstado.FormattingEnabled = true;
+            this.CBEstado.Items.AddRange(new object[] {
+            "Activos",
+            "Inactivos",
+            "Todos"});
+            this.CBEstado.Location = new System.Drawing.Point(4, 23);
+            this.CBEstado.Name = "CBEstado";
+            this.CBEstado.Size = new System.Drawing.Size(144, 28);
+            this.CBEstado.TabIndex = 0;
+            // 
+            // panel12
+            // 
+            this.panel12.Controls.Add(this.BTNFiltrar);
+            this.panel12.Location = new System.Drawing.Point(333, 3);
+            this.panel12.Name = "panel12";
+            this.panel12.Size = new System.Drawing.Size(93, 51);
+            this.panel12.TabIndex = 7;
+            // 
+            // BTNFiltrar
+            // 
+            this.BTNFiltrar.BackColor = System.Drawing.Color.Silver;
+            this.BTNFiltrar.FlatAppearance.BorderSize = 0;
+            this.BTNFiltrar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTNFiltrar.Location = new System.Drawing.Point(0, 22);
+            this.BTNFiltrar.Name = "BTNFiltrar";
+            this.BTNFiltrar.Size = new System.Drawing.Size(75, 23);
+            this.BTNFiltrar.TabIndex = 0;
+            this.BTNFiltrar.Text = "Filtrar";
+            this.BTNFiltrar.UseVisualStyleBackColor = false;
+            this.BTNFiltrar.Click += new System.EventHandler(this.BTNFiltrar_Click);
             // 
             // dataGridView1
             // 
@@ -228,7 +341,7 @@
             this.CEstado});
             this.dataGridView1.EnableHeadersVisualStyles = false;
             this.dataGridView1.GridColor = System.Drawing.SystemColors.ActiveBorder;
-            this.dataGridView1.Location = new System.Drawing.Point(7, 82);
+            this.dataGridView1.Location = new System.Drawing.Point(7, 157);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersVisible = false;
             this.dataGridView1.RowHeadersWidth = 62;
@@ -238,7 +351,7 @@
             dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.Black;
             this.dataGridView1.RowsDefaultCellStyle = dataGridViewCellStyle2;
             this.dataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dataGridView1.Size = new System.Drawing.Size(522, 411);
+            this.dataGridView1.Size = new System.Drawing.Size(462, 330);
             this.dataGridView1.TabIndex = 3;
             this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellClick);
             this.dataGridView1.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dataGridView1_CellFormatting);
@@ -248,84 +361,73 @@
             this.CMarca.HeaderText = "Marca";
             this.CMarca.MinimumWidth = 8;
             this.CMarca.Name = "CMarca";
-            this.CMarca.Width = 61;
+            this.CMarca.Width = 91;
             // 
             // CProducto
             // 
             this.CProducto.HeaderText = "Producto";
             this.CProducto.MinimumWidth = 8;
             this.CProducto.Name = "CProducto";
-            this.CProducto.Width = 74;
+            this.CProducto.Width = 111;
             // 
             // CCategoria
             // 
             this.CCategoria.HeaderText = "Categoria";
             this.CCategoria.MinimumWidth = 8;
             this.CCategoria.Name = "CCategoria";
-            this.CCategoria.Width = 76;
+            this.CCategoria.Width = 116;
             // 
             // CContenido
             // 
             this.CContenido.HeaderText = "Contenido";
             this.CContenido.MinimumWidth = 8;
             this.CContenido.Name = "CContenido";
-            this.CContenido.Width = 79;
+            this.CContenido.Width = 119;
             // 
             // CStock
             // 
             this.CStock.HeaderText = "Stock";
             this.CStock.MinimumWidth = 8;
             this.CStock.Name = "CStock";
-            this.CStock.Width = 59;
+            this.CStock.Width = 86;
             // 
             // CPrecioC
             // 
             this.CPrecioC.HeaderText = "Precio Costo";
             this.CPrecioC.MinimumWidth = 8;
             this.CPrecioC.Name = "CPrecioC";
-            this.CPrecioC.Width = 84;
+            this.CPrecioC.Width = 141;
             // 
             // CMargenPrecioVenta
             // 
             this.CMargenPrecioVenta.HeaderText = "Margen / Precio Venta";
             this.CMargenPrecioVenta.MinimumWidth = 8;
             this.CMargenPrecioVenta.Name = "CMargenPrecioVenta";
-            this.CMargenPrecioVenta.Width = 102;
+            this.CMargenPrecioVenta.Width = 211;
             // 
             // CPrecioV
             // 
             this.CPrecioV.HeaderText = "Precio Venta";
             this.CPrecioV.MinimumWidth = 8;
             this.CPrecioV.Name = "CPrecioV";
-            this.CPrecioV.Width = 85;
+            this.CPrecioV.Width = 140;
             // 
             // CEstado
             // 
             this.CEstado.HeaderText = "Estado";
             this.CEstado.MinimumWidth = 8;
             this.CEstado.Name = "CEstado";
-            this.CEstado.Width = 45;
+            this.CEstado.Width = 66;
             // 
-            // textBox1
+            // TBBuscar
             // 
-            this.textBox1.Location = new System.Drawing.Point(7, 47);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(314, 20);
-            this.textBox1.TabIndex = 2;
-            this.textBox1.MouseClick += new System.Windows.Forms.MouseEventHandler(this.TBBuscar_MouseClick);
-            this.textBox1.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
-            // 
-            // BTNBuscar
-            // 
-            this.BTNBuscar.BackColor = System.Drawing.Color.DarkTurquoise;
-            this.BTNBuscar.FlatAppearance.BorderSize = 0;
-            this.BTNBuscar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTNBuscar.Location = new System.Drawing.Point(327, 45);
-            this.BTNBuscar.Name = "BTNBuscar";
-            this.BTNBuscar.Size = new System.Drawing.Size(75, 23);
-            this.BTNBuscar.TabIndex = 1;
-            this.BTNBuscar.Text = "Buscar";
-            this.BTNBuscar.UseVisualStyleBackColor = false;
+            this.TBBuscar.Location = new System.Drawing.Point(7, 53);
+            this.TBBuscar.Name = "TBBuscar";
+            this.TBBuscar.Size = new System.Drawing.Size(275, 26);
+            this.TBBuscar.TabIndex = 2;
+            this.TBBuscar.Text = "Buscar por marca, producto o codigo ...";
+            this.TBBuscar.MouseClick += new System.Windows.Forms.MouseEventHandler(this.TBBuscar_MouseClick);
+            this.TBBuscar.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
             // 
             // panel4
             // 
@@ -333,9 +435,9 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panel4.BackColor = System.Drawing.Color.DarkTurquoise;
             this.panel4.Controls.Add(this.LProductos);
-            this.panel4.Location = new System.Drawing.Point(1, 0);
+            this.panel4.Location = new System.Drawing.Point(3, 3);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(533, 33);
+            this.panel4.Size = new System.Drawing.Size(473, 33);
             this.panel4.TabIndex = 0;
             // 
             // LProductos
@@ -344,150 +446,36 @@
             this.LProductos.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LProductos.Location = new System.Drawing.Point(3, 9);
             this.LProductos.Name = "LProductos";
-            this.LProductos.Size = new System.Drawing.Size(122, 18);
+            this.LProductos.Size = new System.Drawing.Size(190, 28);
             this.LProductos.TabIndex = 1;
             this.LProductos.Text = "Listado Productos";
             // 
-            // panel2
+            // tableLayoutPanel2
             // 
-            this.panel2.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.tableLayoutPanel2.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.panel2.Controls.Add(this.DGVCategorias);
-            this.panel2.Controls.Add(this.BTNInsertar);
-            this.panel2.Controls.Add(this.LNuevaCategoria);
-            this.panel2.Controls.Add(this.TBCategoriaProducto);
-            this.panel2.Controls.Add(this.panel8);
-            this.panel2.Location = new System.Drawing.Point(3, 337);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(263, 162);
-            this.panel2.TabIndex = 0;
-            // 
-            // DGVCategorias
-            // 
-            this.DGVCategorias.AllowUserToAddRows = false;
-            this.DGVCategorias.AllowUserToDeleteRows = false;
-            this.DGVCategorias.AllowUserToResizeColumns = false;
-            this.DGVCategorias.AllowUserToResizeRows = false;
-            this.DGVCategorias.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.DGVCategorias.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.DGVCategorias.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
-            this.DGVCategorias.BackgroundColor = System.Drawing.Color.PaleTurquoise;
-            this.DGVCategorias.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.DGVCategorias.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = System.Drawing.Color.DarkTurquoise;
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.DarkTurquoise;
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.DGVCategorias.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
-            this.DGVCategorias.ColumnHeadersHeight = 21;
-            this.DGVCategorias.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            this.DGVCategorias.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.dataGridViewTextBoxColumn1,
-            this.dataGridViewTextBoxColumn2});
-            this.DGVCategorias.EnableHeadersVisualStyles = false;
-            this.DGVCategorias.Location = new System.Drawing.Point(6, 81);
-            this.DGVCategorias.Name = "DGVCategorias";
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.PaleTurquoise;
-            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.DGVCategorias.RowHeadersDefaultCellStyle = dataGridViewCellStyle4;
-            this.DGVCategorias.RowHeadersVisible = false;
-            this.DGVCategorias.RowHeadersWidth = 62;
-            dataGridViewCellStyle5.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle5.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.Color.PaleTurquoise;
-            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.ControlText;
-            this.DGVCategorias.RowsDefaultCellStyle = dataGridViewCellStyle5;
-            this.DGVCategorias.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.DGVCategorias.Size = new System.Drawing.Size(254, 78);
-            this.DGVCategorias.TabIndex = 4;
-            this.DGVCategorias.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DGVCategorias_CellContentClick);
-            this.DGVCategorias.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dataGridView1_CellFormatting);
-            // 
-            // dataGridViewTextBoxColumn1
-            // 
-            this.dataGridViewTextBoxColumn1.HeaderText = "Categoria";
-            this.dataGridViewTextBoxColumn1.MinimumWidth = 8;
-            this.dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
-            // 
-            // dataGridViewTextBoxColumn2
-            // 
-            this.dataGridViewTextBoxColumn2.HeaderText = "Estado";
-            this.dataGridViewTextBoxColumn2.MinimumWidth = 8;
-            this.dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
-            // 
-            // BTNInsertar
-            // 
-            this.BTNInsertar.BackColor = System.Drawing.Color.DarkTurquoise;
-            this.BTNInsertar.FlatAppearance.BorderSize = 0;
-            this.BTNInsertar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTNInsertar.Location = new System.Drawing.Point(178, 47);
-            this.BTNInsertar.Name = "BTNInsertar";
-            this.BTNInsertar.Size = new System.Drawing.Size(62, 23);
-            this.BTNInsertar.TabIndex = 1;
-            this.BTNInsertar.Text = "Insertar";
-            this.BTNInsertar.UseVisualStyleBackColor = false;
-            this.BTNInsertar.Click += new System.EventHandler(this.BTNInsertar_Click);
-            // 
-            // LNuevaCategoria
-            // 
-            this.LNuevaCategoria.AutoSize = true;
-            this.LNuevaCategoria.ForeColor = System.Drawing.SystemColors.Control;
-            this.LNuevaCategoria.Location = new System.Drawing.Point(3, 33);
-            this.LNuevaCategoria.Name = "LNuevaCategoria";
-            this.LNuevaCategoria.Size = new System.Drawing.Size(143, 13);
-            this.LNuevaCategoria.TabIndex = 2;
-            this.LNuevaCategoria.Text = "Inserte una nueva categoria:";
-            // 
-            // TBCategoriaProducto
-            // 
-            this.errorProvider1.SetIconAlignment(this.TBCategoriaProducto, System.Windows.Forms.ErrorIconAlignment.MiddleLeft);
-            this.errorProvider1.SetIconPadding(this.TBCategoriaProducto, 1);
-            this.TBCategoriaProducto.Location = new System.Drawing.Point(6, 49);
-            this.TBCategoriaProducto.Name = "TBCategoriaProducto";
-            this.TBCategoriaProducto.Size = new System.Drawing.Size(166, 20);
-            this.TBCategoriaProducto.TabIndex = 0;
-            this.TBCategoriaProducto.TextChanged += new System.EventHandler(this.TBNombre_TextChanged);
-            this.TBCategoriaProducto.Validating += new System.ComponentModel.CancelEventHandler(this.TBCategoriaProducto_Validating);
-            // 
-            // panel8
-            // 
-            this.panel8.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.panel8.BackColor = System.Drawing.Color.DarkTurquoise;
-            this.panel8.Controls.Add(this.LCategorias);
-            this.panel8.Location = new System.Drawing.Point(0, 0);
-            this.panel8.Name = "panel8";
-            this.panel8.Size = new System.Drawing.Size(263, 30);
-            this.panel8.TabIndex = 3;
-            // 
-            // LCategorias
-            // 
-            this.LCategorias.AutoSize = true;
-            this.LCategorias.Font = new System.Drawing.Font("Tahoma", 9.25F);
-            this.LCategorias.Location = new System.Drawing.Point(3, 7);
-            this.LCategorias.Name = "LCategorias";
-            this.LCategorias.Size = new System.Drawing.Size(68, 16);
-            this.LCategorias.TabIndex = 1;
-            this.LCategorias.Text = "Categorias";
+            this.tableLayoutPanel2.ColumnCount = 1;
+            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutPanel2.Controls.Add(this.panel6, 0, 0);
+            this.tableLayoutPanel2.Controls.Add(this.panel2, 0, 1);
+            this.tableLayoutPanel2.Location = new System.Drawing.Point(3, 3);
+            this.tableLayoutPanel2.Name = "tableLayoutPanel2";
+            this.tableLayoutPanel2.RowCount = 2;
+            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 60F));
+            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 40F));
+            this.tableLayoutPanel2.Size = new System.Drawing.Size(314, 490);
+            this.tableLayoutPanel2.TabIndex = 0;
             // 
             // panel6
             // 
             this.panel6.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.panel6.Controls.Add(this.panel5);
+            this.panel6.AutoScroll = true;
             this.panel6.Controls.Add(this.BTAgregar);
+            this.panel6.Controls.Add(this.panel5);
             this.panel6.Controls.Add(this.BTNReestablecer);
             this.panel6.Controls.Add(this.BTNCalcularMargen);
             this.panel6.Controls.Add(this.BTNLimpiar);
@@ -514,9 +502,21 @@
             this.panel6.Controls.Add(this.LContenido);
             this.panel6.Location = new System.Drawing.Point(3, 3);
             this.panel6.Name = "panel6";
-            this.tableLayoutPanel1.SetRowSpan(this.panel6, 2);
-            this.panel6.Size = new System.Drawing.Size(263, 328);
+            this.panel6.Size = new System.Drawing.Size(308, 288);
             this.panel6.TabIndex = 2;
+            // 
+            // BTAgregar
+            // 
+            this.BTAgregar.BackColor = System.Drawing.Color.DarkTurquoise;
+            this.BTAgregar.FlatAppearance.BorderSize = 0;
+            this.BTAgregar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTAgregar.Location = new System.Drawing.Point(138, 248);
+            this.BTAgregar.Name = "BTAgregar";
+            this.BTAgregar.Size = new System.Drawing.Size(92, 23);
+            this.BTAgregar.TabIndex = 26;
+            this.BTAgregar.Text = "Agregar";
+            this.BTAgregar.UseVisualStyleBackColor = false;
+            this.BTAgregar.Click += new System.EventHandler(this.Registrar_Click);
             // 
             // panel5
             // 
@@ -526,7 +526,7 @@
             this.panel5.Controls.Add(this.LRegistrar);
             this.panel5.Location = new System.Drawing.Point(0, 0);
             this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(263, 33);
+            this.panel5.Size = new System.Drawing.Size(308, 33);
             this.panel5.TabIndex = 1;
             // 
             // LRegistrar
@@ -535,23 +535,9 @@
             this.LRegistrar.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LRegistrar.Location = new System.Drawing.Point(3, 9);
             this.LRegistrar.Name = "LRegistrar";
-            this.LRegistrar.Size = new System.Drawing.Size(127, 18);
+            this.LRegistrar.Size = new System.Drawing.Size(199, 28);
             this.LRegistrar.TabIndex = 0;
             this.LRegistrar.Text = "Registrar Producto";
-            // 
-            // BTAgregar
-            // 
-            this.BTAgregar.AutoSize = true;
-            this.BTAgregar.BackColor = System.Drawing.Color.DarkTurquoise;
-            this.BTAgregar.FlatAppearance.BorderSize = 0;
-            this.BTAgregar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTAgregar.Location = new System.Drawing.Point(138, 248);
-            this.BTAgregar.Name = "BTAgregar";
-            this.BTAgregar.Size = new System.Drawing.Size(92, 23);
-            this.BTAgregar.TabIndex = 10;
-            this.BTAgregar.Text = "Agregar";
-            this.BTAgregar.UseVisualStyleBackColor = false;
-            this.BTAgregar.Click += new System.EventHandler(this.Registrar_Click);
             // 
             // BTNReestablecer
             // 
@@ -613,7 +599,7 @@
             this.LNroCod.ForeColor = System.Drawing.SystemColors.Control;
             this.LNroCod.Location = new System.Drawing.Point(3, 194);
             this.LNroCod.Name = "LNroCod";
-            this.LNroCod.Size = new System.Drawing.Size(43, 13);
+            this.LNroCod.Size = new System.Drawing.Size(63, 20);
             this.LNroCod.TabIndex = 24;
             this.LNroCod.Text = "Codigo:";
             // 
@@ -621,7 +607,7 @@
             // 
             this.TBSkuProducto.Location = new System.Drawing.Point(6, 211);
             this.TBSkuProducto.Name = "TBSkuProducto";
-            this.TBSkuProducto.Size = new System.Drawing.Size(105, 20);
+            this.TBSkuProducto.Size = new System.Drawing.Size(105, 26);
             this.TBSkuProducto.TabIndex = 23;
             this.TBSkuProducto.Validating += new System.ComponentModel.CancelEventHandler(this.TBSkuProducto_Validating);
             // 
@@ -630,7 +616,7 @@
             this.CBCategoriaProducto.FormattingEnabled = true;
             this.CBCategoriaProducto.Location = new System.Drawing.Point(138, 210);
             this.CBCategoriaProducto.Name = "CBCategoriaProducto";
-            this.CBCategoriaProducto.Size = new System.Drawing.Size(105, 21);
+            this.CBCategoriaProducto.Size = new System.Drawing.Size(105, 28);
             this.CBCategoriaProducto.TabIndex = 21;
             this.CBCategoriaProducto.Validating += new System.ComponentModel.CancelEventHandler(this.CBCategoriaProducto_Validating);
             // 
@@ -640,7 +626,7 @@
             this.LMargen.ForeColor = System.Drawing.SystemColors.Control;
             this.LMargen.Location = new System.Drawing.Point(135, 154);
             this.LMargen.Name = "LMargen";
-            this.LMargen.Size = new System.Drawing.Size(71, 13);
+            this.LMargen.Size = new System.Drawing.Size(104, 20);
             this.LMargen.TabIndex = 20;
             this.LMargen.Text = "Precio Venta:";
             // 
@@ -650,7 +636,7 @@
             this.LStockMinimo.ForeColor = System.Drawing.SystemColors.Control;
             this.LStockMinimo.Location = new System.Drawing.Point(135, 116);
             this.LStockMinimo.Name = "LStockMinimo";
-            this.LStockMinimo.Size = new System.Drawing.Size(74, 13);
+            this.LStockMinimo.Size = new System.Drawing.Size(108, 20);
             this.LStockMinimo.TabIndex = 19;
             this.LStockMinimo.Text = "Stock Minimo:";
             // 
@@ -660,7 +646,7 @@
             this.LStock.ForeColor = System.Drawing.SystemColors.Control;
             this.LStock.Location = new System.Drawing.Point(3, 116);
             this.LStock.Name = "LStock";
-            this.LStock.Size = new System.Drawing.Size(38, 13);
+            this.LStock.Size = new System.Drawing.Size(54, 20);
             this.LStock.TabIndex = 18;
             this.LStock.Text = "Stock:";
             // 
@@ -670,7 +656,7 @@
             this.LCateg.ForeColor = System.Drawing.SystemColors.Control;
             this.LCateg.Location = new System.Drawing.Point(138, 194);
             this.LCateg.Name = "LCateg";
-            this.LCateg.Size = new System.Drawing.Size(55, 13);
+            this.LCateg.Size = new System.Drawing.Size(82, 20);
             this.LCateg.TabIndex = 17;
             this.LCateg.Text = "Categoria:";
             // 
@@ -678,7 +664,7 @@
             // 
             this.TBPrecioVenta.Location = new System.Drawing.Point(157, 170);
             this.TBPrecioVenta.Name = "TBPrecioVenta";
-            this.TBPrecioVenta.Size = new System.Drawing.Size(86, 20);
+            this.TBPrecioVenta.Size = new System.Drawing.Size(86, 26);
             this.TBPrecioVenta.TabIndex = 16;
             this.TBPrecioVenta.TextChanged += new System.EventHandler(this.TB_TextChanged);
             // 
@@ -686,7 +672,7 @@
             // 
             this.TBPrecioCosto.Location = new System.Drawing.Point(6, 170);
             this.TBPrecioCosto.Name = "TBPrecioCosto";
-            this.TBPrecioCosto.Size = new System.Drawing.Size(105, 20);
+            this.TBPrecioCosto.Size = new System.Drawing.Size(105, 26);
             this.TBPrecioCosto.TabIndex = 15;
             this.TBPrecioCosto.TextChanged += new System.EventHandler(this.TB_TextChanged);
             this.TBPrecioCosto.Validating += new System.ComponentModel.CancelEventHandler(this.TBPrecioCosto_Validating);
@@ -695,7 +681,7 @@
             // 
             this.TBStockMinimo.Location = new System.Drawing.Point(138, 130);
             this.TBStockMinimo.Name = "TBStockMinimo";
-            this.TBStockMinimo.Size = new System.Drawing.Size(105, 20);
+            this.TBStockMinimo.Size = new System.Drawing.Size(105, 26);
             this.TBStockMinimo.TabIndex = 14;
             this.TBStockMinimo.Validating += new System.ComponentModel.CancelEventHandler(this.TBStockMinimo_Validating);
             // 
@@ -703,7 +689,7 @@
             // 
             this.TBStockProducto.Location = new System.Drawing.Point(6, 130);
             this.TBStockProducto.Name = "TBStockProducto";
-            this.TBStockProducto.Size = new System.Drawing.Size(105, 20);
+            this.TBStockProducto.Size = new System.Drawing.Size(105, 26);
             this.TBStockProducto.TabIndex = 11;
             this.TBStockProducto.Validating += new System.ComponentModel.CancelEventHandler(this.TBStockProducto_Validating);
             // 
@@ -711,7 +697,7 @@
             // 
             this.TBNombreProducto.Location = new System.Drawing.Point(138, 50);
             this.TBNombreProducto.Name = "TBNombreProducto";
-            this.TBNombreProducto.Size = new System.Drawing.Size(105, 20);
+            this.TBNombreProducto.Size = new System.Drawing.Size(105, 26);
             this.TBNombreProducto.TabIndex = 13;
             this.TBNombreProducto.Validating += new System.ComponentModel.CancelEventHandler(this.TBNombreProducto_Validating);
             // 
@@ -721,7 +707,7 @@
             this.LNombreArticulo.ForeColor = System.Drawing.SystemColors.Control;
             this.LNombreArticulo.Location = new System.Drawing.Point(135, 36);
             this.LNombreArticulo.Name = "LNombreArticulo";
-            this.LNombreArticulo.Size = new System.Drawing.Size(47, 13);
+            this.LNombreArticulo.Size = new System.Drawing.Size(69, 20);
             this.LNombreArticulo.TabIndex = 12;
             this.LNombreArticulo.Text = "Nombre:";
             // 
@@ -729,7 +715,7 @@
             // 
             this.TBContenidoProducto.Location = new System.Drawing.Point(138, 90);
             this.TBContenidoProducto.Name = "TBContenidoProducto";
-            this.TBContenidoProducto.Size = new System.Drawing.Size(105, 20);
+            this.TBContenidoProducto.Size = new System.Drawing.Size(105, 26);
             this.TBContenidoProducto.TabIndex = 8;
             this.TBContenidoProducto.Validating += new System.ComponentModel.CancelEventHandler(this.TBContenidoProducto_Validating);
             // 
@@ -739,7 +725,7 @@
             this.LMarcaArticulo.ForeColor = System.Drawing.SystemColors.Control;
             this.LMarcaArticulo.Location = new System.Drawing.Point(3, 36);
             this.LMarcaArticulo.Name = "LMarcaArticulo";
-            this.LMarcaArticulo.Size = new System.Drawing.Size(40, 13);
+            this.LMarcaArticulo.Size = new System.Drawing.Size(57, 20);
             this.LMarcaArticulo.TabIndex = 0;
             this.LMarcaArticulo.Text = "Marca:";
             // 
@@ -749,7 +735,7 @@
             this.LPrecio.ForeColor = System.Drawing.SystemColors.Control;
             this.LPrecio.Location = new System.Drawing.Point(3, 154);
             this.LPrecio.Name = "LPrecio";
-            this.LPrecio.Size = new System.Drawing.Size(70, 13);
+            this.LPrecio.Size = new System.Drawing.Size(103, 20);
             this.LPrecio.TabIndex = 3;
             this.LPrecio.Text = "Precio Costo:";
             // 
@@ -757,7 +743,7 @@
             // 
             this.TBDescripcionProducto.Location = new System.Drawing.Point(6, 90);
             this.TBDescripcionProducto.Name = "TBDescripcionProducto";
-            this.TBDescripcionProducto.Size = new System.Drawing.Size(105, 20);
+            this.TBDescripcionProducto.Size = new System.Drawing.Size(105, 26);
             this.TBDescripcionProducto.TabIndex = 6;
             this.TBDescripcionProducto.Validating += new System.ComponentModel.CancelEventHandler(this.TBDescripcionProducto_Validating);
             // 
@@ -765,7 +751,7 @@
             // 
             this.TBMarcaProducto.Location = new System.Drawing.Point(6, 50);
             this.TBMarcaProducto.Name = "TBMarcaProducto";
-            this.TBMarcaProducto.Size = new System.Drawing.Size(105, 20);
+            this.TBMarcaProducto.Size = new System.Drawing.Size(105, 26);
             this.TBMarcaProducto.TabIndex = 5;
             this.TBMarcaProducto.Validating += new System.ComponentModel.CancelEventHandler(this.TBMarcaProducto_Validating);
             // 
@@ -775,7 +761,7 @@
             this.LDescripcion.ForeColor = System.Drawing.SystemColors.Control;
             this.LDescripcion.Location = new System.Drawing.Point(3, 73);
             this.LDescripcion.Name = "LDescripcion";
-            this.LDescripcion.Size = new System.Drawing.Size(66, 13);
+            this.LDescripcion.Size = new System.Drawing.Size(96, 20);
             this.LDescripcion.TabIndex = 2;
             this.LDescripcion.Text = "Descripcion:";
             // 
@@ -785,9 +771,142 @@
             this.LContenido.ForeColor = System.Drawing.SystemColors.Control;
             this.LContenido.Location = new System.Drawing.Point(135, 73);
             this.LContenido.Name = "LContenido";
-            this.LContenido.Size = new System.Drawing.Size(58, 13);
+            this.LContenido.Size = new System.Drawing.Size(86, 20);
             this.LContenido.TabIndex = 1;
             this.LContenido.Text = "Contenido:";
+            // 
+            // panel2
+            // 
+            this.panel2.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.panel2.Controls.Add(this.DGVCategorias);
+            this.panel2.Controls.Add(this.BTNInsertar);
+            this.panel2.Controls.Add(this.LNuevaCategoria);
+            this.panel2.Controls.Add(this.TBCategoriaProducto);
+            this.panel2.Controls.Add(this.panel8);
+            this.panel2.Location = new System.Drawing.Point(3, 297);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(308, 190);
+            this.panel2.TabIndex = 0;
+            // 
+            // DGVCategorias
+            // 
+            this.DGVCategorias.AllowUserToAddRows = false;
+            this.DGVCategorias.AllowUserToDeleteRows = false;
+            this.DGVCategorias.AllowUserToResizeColumns = false;
+            this.DGVCategorias.AllowUserToResizeRows = false;
+            this.DGVCategorias.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.DGVCategorias.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.DGVCategorias.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
+            this.DGVCategorias.BackgroundColor = System.Drawing.Color.PaleTurquoise;
+            this.DGVCategorias.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.DGVCategorias.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.Color.DarkTurquoise;
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.DarkTurquoise;
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.DGVCategorias.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            this.DGVCategorias.ColumnHeadersHeight = 21;
+            this.DGVCategorias.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            this.DGVCategorias.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.dataGridViewTextBoxColumn1,
+            this.dataGridViewTextBoxColumn2});
+            this.DGVCategorias.EnableHeadersVisualStyles = false;
+            this.DGVCategorias.Location = new System.Drawing.Point(6, 104);
+            this.DGVCategorias.Name = "DGVCategorias";
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.PaleTurquoise;
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.DGVCategorias.RowHeadersDefaultCellStyle = dataGridViewCellStyle4;
+            this.DGVCategorias.RowHeadersVisible = false;
+            this.DGVCategorias.RowHeadersWidth = 62;
+            dataGridViewCellStyle5.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle5.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.Color.PaleTurquoise;
+            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.ControlText;
+            this.DGVCategorias.RowsDefaultCellStyle = dataGridViewCellStyle5;
+            this.DGVCategorias.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.DGVCategorias.Size = new System.Drawing.Size(299, 83);
+            this.DGVCategorias.TabIndex = 4;
+            this.DGVCategorias.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DGVCategorias_CellContentClick);
+            this.DGVCategorias.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dataGridView1_CellFormatting);
+            // 
+            // dataGridViewTextBoxColumn1
+            // 
+            this.dataGridViewTextBoxColumn1.HeaderText = "Categoria";
+            this.dataGridViewTextBoxColumn1.MinimumWidth = 8;
+            this.dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
+            // 
+            // dataGridViewTextBoxColumn2
+            // 
+            this.dataGridViewTextBoxColumn2.HeaderText = "Estado";
+            this.dataGridViewTextBoxColumn2.MinimumWidth = 8;
+            this.dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
+            // 
+            // BTNInsertar
+            // 
+            this.BTNInsertar.BackColor = System.Drawing.Color.DarkTurquoise;
+            this.BTNInsertar.FlatAppearance.BorderSize = 0;
+            this.BTNInsertar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTNInsertar.Location = new System.Drawing.Point(179, 64);
+            this.BTNInsertar.Name = "BTNInsertar";
+            this.BTNInsertar.Size = new System.Drawing.Size(62, 23);
+            this.BTNInsertar.TabIndex = 1;
+            this.BTNInsertar.Text = "Insertar";
+            this.BTNInsertar.UseVisualStyleBackColor = false;
+            this.BTNInsertar.Click += new System.EventHandler(this.BTNInsertar_Click);
+            // 
+            // LNuevaCategoria
+            // 
+            this.LNuevaCategoria.AutoSize = true;
+            this.LNuevaCategoria.ForeColor = System.Drawing.SystemColors.Control;
+            this.LNuevaCategoria.Location = new System.Drawing.Point(3, 44);
+            this.LNuevaCategoria.Name = "LNuevaCategoria";
+            this.LNuevaCategoria.Size = new System.Drawing.Size(211, 20);
+            this.LNuevaCategoria.TabIndex = 2;
+            this.LNuevaCategoria.Text = "Inserte una nueva categoria:";
+            // 
+            // TBCategoriaProducto
+            // 
+            this.errorProvider1.SetIconAlignment(this.TBCategoriaProducto, System.Windows.Forms.ErrorIconAlignment.MiddleLeft);
+            this.errorProvider1.SetIconPadding(this.TBCategoriaProducto, 1);
+            this.TBCategoriaProducto.Location = new System.Drawing.Point(7, 67);
+            this.TBCategoriaProducto.Name = "TBCategoriaProducto";
+            this.TBCategoriaProducto.Size = new System.Drawing.Size(166, 26);
+            this.TBCategoriaProducto.TabIndex = 0;
+            this.TBCategoriaProducto.TextChanged += new System.EventHandler(this.TBNombre_TextChanged);
+            this.TBCategoriaProducto.Validating += new System.ComponentModel.CancelEventHandler(this.TBCategoriaProducto_Validating);
+            // 
+            // panel8
+            // 
+            this.panel8.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.panel8.BackColor = System.Drawing.Color.DarkTurquoise;
+            this.panel8.Controls.Add(this.LCategorias);
+            this.panel8.Location = new System.Drawing.Point(0, 0);
+            this.panel8.Name = "panel8";
+            this.panel8.Size = new System.Drawing.Size(308, 33);
+            this.panel8.TabIndex = 3;
+            // 
+            // LCategorias
+            // 
+            this.LCategorias.AutoSize = true;
+            this.LCategorias.Font = new System.Drawing.Font("Tahoma", 11.25F);
+            this.LCategorias.Location = new System.Drawing.Point(3, 7);
+            this.LCategorias.Name = "LCategorias";
+            this.LCategorias.Size = new System.Drawing.Size(118, 28);
+            this.LCategorias.TabIndex = 1;
+            this.LCategorias.Text = "Categorias";
             // 
             // errorProvider1
             // 
@@ -795,8 +914,7 @@
             // 
             // GestionProductos
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.AutoScroll = true;
             this.AutoScrollMinSize = new System.Drawing.Size(800, 600);
             this.BackColor = System.Drawing.Color.DimGray;
@@ -812,19 +930,26 @@
             this.tableLayoutPanel1.ResumeLayout(false);
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
+            this.flowLayoutPanel1.ResumeLayout(false);
+            this.panel10.ResumeLayout(false);
+            this.panel10.PerformLayout();
+            this.PEstado.ResumeLayout(false);
+            this.PEstado.PerformLayout();
+            this.panel12.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.panel4.ResumeLayout(false);
             this.panel4.PerformLayout();
-            this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.DGVCategorias)).EndInit();
-            this.panel8.ResumeLayout(false);
-            this.panel8.PerformLayout();
+            this.tableLayoutPanel2.ResumeLayout(false);
             this.panel6.ResumeLayout(false);
             this.panel6.PerformLayout();
             this.panel5.ResumeLayout(false);
             this.panel5.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.BTNCalcularMargen)).EndInit();
+            this.panel2.ResumeLayout(false);
+            this.panel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.DGVCategorias)).EndInit();
+            this.panel8.ResumeLayout(false);
+            this.panel8.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
             this.ResumeLayout(false);
 
@@ -839,8 +964,7 @@
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Label LRegistrar;
         private System.Windows.Forms.Label LProductos;
-        private System.Windows.Forms.TextBox textBox1;
-        private System.Windows.Forms.Button BTNBuscar;
+        private System.Windows.Forms.TextBox TBBuscar;
         private System.Windows.Forms.DataGridView dataGridView1;
         private System.Windows.Forms.Panel panel6;
         private System.Windows.Forms.Label LNuevaCategoria;
@@ -848,7 +972,6 @@
         private System.Windows.Forms.TextBox TBCategoriaProducto;
         private System.Windows.Forms.TextBox TBNombreProducto;
         private System.Windows.Forms.TextBox TBStockProducto;
-        private System.Windows.Forms.Button BTAgregar;
         private System.Windows.Forms.TextBox TBContenidoProducto;
         private System.Windows.Forms.TextBox TBDescripcionProducto;
         private System.Windows.Forms.Label LPrecio;
@@ -891,5 +1014,17 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn2;
         private System.Windows.Forms.Panel panel9;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Button BTAgregar;
+        private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel1;
+        private System.Windows.Forms.Panel panel10;
+        private System.Windows.Forms.ComboBox CBCategoria;
+        private System.Windows.Forms.Panel PEstado;
+        private System.Windows.Forms.ComboBox CBEstado;
+        private System.Windows.Forms.Panel panel12;
+        private System.Windows.Forms.Button BTNFiltrar;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel2;
+        private System.Windows.Forms.Button BTNBuscar;
     }
 }

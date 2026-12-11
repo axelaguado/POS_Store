@@ -185,7 +185,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             {
                 if (!string.IsNullOrWhiteSpace(this.CBProducto.Text))
                 {
-                    this.CargarCBProducto(await producto.Get_ProductosDTO(token, text), text);
+                    this.CargarCBProducto(await producto.Get_ProductosActivosAsync(token, text), text);
                 }
                 else
                 {
