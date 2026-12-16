@@ -40,29 +40,30 @@ namespace WindowsFormsApp1.CapaNegocio
 
         public decimal ObtenerMontoEgresos(Caja _caja) 
         {
-            List<Movimiento_caja> movimientos = _caja.movimientos.ToList();
+            List<Movimiento_caja> movimientos = _caja.movimientos.Where(m => m.estado_movimiento == true).ToList();
 
             if (movimientos == null || movimientos.Count == 0) return 0;
 
-            return movimientos.Where(m => m.tipo_movimiento.descripcion_tipo == "Egreso").Sum(m => m.monto_movimiento);
+            return movimientos.Where(m => m.id_tipo == 1).Sum(m => m.monto_movimiento);
         }
-
 
         public decimal ObtenerImporteIngresos(Caja _caja)
         {
-            List<Movimiento_caja> movimientos = _caja.movimientos.ToList();
+            List<Movimiento_caja> movimientos = _caja.movimientos.Where(m => m.estado_movimiento == true).ToList();
 
             if (movimientos == null || movimientos.Count == 0) return 0;
 
-            return movimientos.Where(m => m.tipo_movimiento.descripcion_tipo == "Ingreso").Sum(m => m.monto_movimiento);
+            return movimientos.Where(m => m.id_tipo == 2).Sum(m => m.monto_movimiento);
         }
-        public decimal ObtenerMontoVueltos(Caja _caja)
+
+
+        public decimal ObtenerImportePagosEfectivo(Caja _caja)
         {
-            List<Movimiento_caja> movimientos = _caja.movimientos.ToList();
+            List<Pago> pagos = _caja.ventas.SelectMany(v => v.pagos).Where(p => p.estado_pago == true).ToList();
 
-            if (movimientos == null || movimientos.Count == 0) return 0;
+            if (pagos == null || pagos.Count == 0) return 0;
 
-            return movimientos.Where(m => m.tipo_movimiento.descripcion_tipo == "Vuelto").Sum(m => m.monto_movimiento);
+            return pagos.Where(p => p.id_metodo == 1).Sum(p => p.importe_pago);
         }
 
         public int UpdateCaja(Caja _caja)
