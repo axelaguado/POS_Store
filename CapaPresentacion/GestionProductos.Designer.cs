@@ -134,7 +134,7 @@
             this.panel1.Controls.Add(this.panel7);
             this.panel1.Location = new System.Drawing.Point(12, 12);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(833, 571);
+            this.panel1.Size = new System.Drawing.Size(807, 571);
             this.panel1.TabIndex = 0;
             // 
             // panel9
@@ -145,7 +145,7 @@
             this.panel9.Controls.Add(this.label1);
             this.panel9.Location = new System.Drawing.Point(13, 11);
             this.panel9.Name = "panel9";
-            this.panel9.Size = new System.Drawing.Size(806, 33);
+            this.panel9.Size = new System.Drawing.Size(780, 33);
             this.panel9.TabIndex = 2;
             // 
             // label1
@@ -166,7 +166,7 @@
             this.panel7.Controls.Add(this.tableLayoutPanel1);
             this.panel7.Location = new System.Drawing.Point(13, 11);
             this.panel7.Name = "panel7";
-            this.panel7.Size = new System.Drawing.Size(806, 545);
+            this.panel7.Size = new System.Drawing.Size(780, 545);
             this.panel7.TabIndex = 2;
             // 
             // tableLayoutPanel1
@@ -184,7 +184,7 @@
             this.tableLayoutPanel1.RowCount = 1;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(800, 496);
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(774, 496);
             this.tableLayoutPanel1.TabIndex = 0;
             // 
             // panel3
@@ -197,9 +197,9 @@
             this.panel3.Controls.Add(this.dataGridView1);
             this.panel3.Controls.Add(this.TBBuscar);
             this.panel3.Controls.Add(this.panel4);
-            this.panel3.Location = new System.Drawing.Point(323, 3);
+            this.panel3.Location = new System.Drawing.Point(312, 3);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(474, 490);
+            this.panel3.Size = new System.Drawing.Size(459, 490);
             this.panel3.TabIndex = 1;
             // 
             // BTNBuscar
@@ -351,7 +351,7 @@
             dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.Black;
             this.dataGridView1.RowsDefaultCellStyle = dataGridViewCellStyle2;
             this.dataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dataGridView1.Size = new System.Drawing.Size(462, 330);
+            this.dataGridView1.Size = new System.Drawing.Size(447, 330);
             this.dataGridView1.TabIndex = 3;
             this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellClick);
             this.dataGridView1.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dataGridView1_CellFormatting);
@@ -437,7 +437,7 @@
             this.panel4.Controls.Add(this.LProductos);
             this.panel4.Location = new System.Drawing.Point(3, 3);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(473, 33);
+            this.panel4.Size = new System.Drawing.Size(458, 33);
             this.panel4.TabIndex = 0;
             // 
             // LProductos
@@ -465,7 +465,7 @@
             this.tableLayoutPanel2.RowCount = 2;
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 60F));
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 40F));
-            this.tableLayoutPanel2.Size = new System.Drawing.Size(314, 490);
+            this.tableLayoutPanel2.Size = new System.Drawing.Size(303, 490);
             this.tableLayoutPanel2.TabIndex = 0;
             // 
             // panel6
@@ -502,7 +502,7 @@
             this.panel6.Controls.Add(this.LContenido);
             this.panel6.Location = new System.Drawing.Point(3, 3);
             this.panel6.Name = "panel6";
-            this.panel6.Size = new System.Drawing.Size(308, 288);
+            this.panel6.Size = new System.Drawing.Size(297, 288);
             this.panel6.TabIndex = 2;
             // 
             // BTAgregar
@@ -526,7 +526,7 @@
             this.panel5.Controls.Add(this.LRegistrar);
             this.panel5.Location = new System.Drawing.Point(0, 0);
             this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(308, 33);
+            this.panel5.Size = new System.Drawing.Size(297, 33);
             this.panel5.TabIndex = 1;
             // 
             // LRegistrar
@@ -787,7 +787,7 @@
             this.panel2.Controls.Add(this.panel8);
             this.panel2.Location = new System.Drawing.Point(3, 297);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(308, 190);
+            this.panel2.Size = new System.Drawing.Size(297, 190);
             this.panel2.TabIndex = 0;
             // 
             // DGVCategorias
@@ -836,7 +836,7 @@
             dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.ControlText;
             this.DGVCategorias.RowsDefaultCellStyle = dataGridViewCellStyle5;
             this.DGVCategorias.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.DGVCategorias.Size = new System.Drawing.Size(299, 83);
+            this.DGVCategorias.Size = new System.Drawing.Size(288, 83);
             this.DGVCategorias.TabIndex = 4;
             this.DGVCategorias.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DGVCategorias_CellContentClick);
             this.DGVCategorias.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dataGridView1_CellFormatting);
@@ -895,7 +895,7 @@
             this.panel8.Controls.Add(this.LCategorias);
             this.panel8.Location = new System.Drawing.Point(0, 0);
             this.panel8.Name = "panel8";
-            this.panel8.Size = new System.Drawing.Size(308, 33);
+            this.panel8.Size = new System.Drawing.Size(297, 33);
             this.panel8.TabIndex = 3;
             // 
             // LCategorias

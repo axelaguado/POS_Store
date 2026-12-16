@@ -28,15 +28,15 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle109 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle110 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle111 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle112 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle113 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle114 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle115 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle116 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle117 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
             this.BTNVolver = new System.Windows.Forms.Panel();
             this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
             this.panel10 = new System.Windows.Forms.Panel();
@@ -69,14 +69,11 @@
             this.label6 = new System.Windows.Forms.Label();
             this.tableLayoutPanel3 = new System.Windows.Forms.TableLayoutPanel();
             this.panel13 = new System.Windows.Forms.Panel();
-            this.LVTotalVentas = new System.Windows.Forms.Label();
-            this.LTotal = new System.Windows.Forms.Label();
+            this.LVTicketsActivos = new System.Windows.Forms.Label();
+            this.LTicketActivos = new System.Windows.Forms.Label();
             this.panel12 = new System.Windows.Forms.Panel();
-            this.LVTicketPromedio = new System.Windows.Forms.Label();
+            this.LVTicketCancelados = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
-            this.panel11 = new System.Windows.Forms.Panel();
-            this.LVTickets = new System.Windows.Forms.Label();
-            this.label8 = new System.Windows.Forms.Label();
             this.DGVVentas = new System.Windows.Forms.DataGridView();
             this.CNroVenta = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.CFecha = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -153,7 +150,6 @@
             this.tableLayoutPanel3.SuspendLayout();
             this.panel13.SuspendLayout();
             this.panel12.SuspendLayout();
-            this.panel11.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.DGVVentas)).BeginInit();
             this.panel6.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.DGVMovimientos)).BeginInit();
@@ -469,14 +465,14 @@
             this.DGVPagos.BackgroundColor = System.Drawing.SystemColors.Control;
             this.DGVPagos.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.DGVPagos.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle109.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle109.BackColor = System.Drawing.Color.DarkTurquoise;
-            dataGridViewCellStyle109.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle109.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle109.SelectionBackColor = System.Drawing.Color.DarkTurquoise;
-            dataGridViewCellStyle109.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle109.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.DGVPagos.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle109;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.DarkTurquoise;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.DarkTurquoise;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.DGVPagos.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.DGVPagos.ColumnHeadersHeight = 30;
             this.DGVPagos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.DGVPagos.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -486,27 +482,28 @@
             this.dataGridViewTextBoxColumn3,
             this.dataGridViewTextBoxColumn10,
             this.dataGridViewButtonColumn2});
-            dataGridViewCellStyle110.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle110.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle110.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle110.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle110.SelectionBackColor = System.Drawing.Color.PaleTurquoise;
-            dataGridViewCellStyle110.SelectionForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle110.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.DGVPagos.DefaultCellStyle = dataGridViewCellStyle110;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.PaleTurquoise;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.DGVPagos.DefaultCellStyle = dataGridViewCellStyle2;
             this.DGVPagos.EnableHeadersVisualStyles = false;
             this.DGVPagos.Location = new System.Drawing.Point(4, 58);
             this.DGVPagos.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.DGVPagos.Name = "DGVPagos";
             this.DGVPagos.RowHeadersVisible = false;
             this.DGVPagos.RowHeadersWidth = 62;
-            dataGridViewCellStyle111.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle111.SelectionBackColor = System.Drawing.Color.PaleTurquoise;
-            dataGridViewCellStyle111.SelectionForeColor = System.Drawing.SystemColors.ControlText;
-            this.DGVPagos.RowsDefaultCellStyle = dataGridViewCellStyle111;
+            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.PaleTurquoise;
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.ControlText;
+            this.DGVPagos.RowsDefaultCellStyle = dataGridViewCellStyle3;
             this.DGVPagos.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.DGVPagos.Size = new System.Drawing.Size(553, 311);
             this.DGVPagos.TabIndex = 8;
+            this.DGVPagos.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dataGridView_CellFormatting);
             // 
             // dataGridViewTextBoxColumn1
             // 
@@ -587,19 +584,17 @@
             this.tableLayoutPanel3.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.tableLayoutPanel3.BackColor = System.Drawing.Color.Teal;
-            this.tableLayoutPanel3.ColumnCount = 3;
-            this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
-            this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
-            this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
-            this.tableLayoutPanel3.Controls.Add(this.panel13, 2, 0);
-            this.tableLayoutPanel3.Controls.Add(this.panel12, 1, 0);
-            this.tableLayoutPanel3.Controls.Add(this.panel11, 0, 0);
+            this.tableLayoutPanel3.ColumnCount = 2;
+            this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutPanel3.Controls.Add(this.panel13, 1, 0);
+            this.tableLayoutPanel3.Controls.Add(this.panel12, 0, 0);
             this.tableLayoutPanel3.Location = new System.Drawing.Point(4, 282);
             this.tableLayoutPanel3.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.tableLayoutPanel3.Name = "tableLayoutPanel3";
             this.tableLayoutPanel3.RowCount = 1;
             this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 88F));
             this.tableLayoutPanel3.Size = new System.Drawing.Size(553, 88);
             this.tableLayoutPanel3.TabIndex = 2;
             // 
@@ -608,62 +603,62 @@
             this.panel13.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.panel13.Controls.Add(this.LVTotalVentas);
-            this.panel13.Controls.Add(this.LTotal);
-            this.panel13.Location = new System.Drawing.Point(372, 5);
+            this.panel13.Controls.Add(this.LVTicketsActivos);
+            this.panel13.Controls.Add(this.LTicketActivos);
+            this.panel13.Location = new System.Drawing.Point(280, 5);
             this.panel13.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.panel13.Name = "panel13";
-            this.panel13.Size = new System.Drawing.Size(177, 78);
+            this.panel13.Size = new System.Drawing.Size(269, 78);
             this.panel13.TabIndex = 2;
             // 
-            // LVTotalVentas
+            // LVTicketsActivos
             // 
-            this.LVTotalVentas.AutoSize = true;
-            this.LVTotalVentas.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.LVTotalVentas.ForeColor = System.Drawing.SystemColors.Control;
-            this.LVTotalVentas.Location = new System.Drawing.Point(63, 42);
-            this.LVTotalVentas.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.LVTotalVentas.Name = "LVTotalVentas";
-            this.LVTotalVentas.Size = new System.Drawing.Size(68, 22);
-            this.LVTotalVentas.TabIndex = 2;
-            this.LVTotalVentas.Text = "label11";
+            this.LVTicketsActivos.AutoSize = true;
+            this.LVTicketsActivos.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.LVTicketsActivos.ForeColor = System.Drawing.SystemColors.Control;
+            this.LVTicketsActivos.Location = new System.Drawing.Point(63, 42);
+            this.LVTicketsActivos.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.LVTicketsActivos.Name = "LVTicketsActivos";
+            this.LVTicketsActivos.Size = new System.Drawing.Size(68, 22);
+            this.LVTicketsActivos.TabIndex = 2;
+            this.LVTicketsActivos.Text = "label11";
             // 
-            // LTotal
+            // LTicketActivos
             // 
-            this.LTotal.AutoSize = true;
-            this.LTotal.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.LTotal.ForeColor = System.Drawing.SystemColors.Control;
-            this.LTotal.Location = new System.Drawing.Point(4, 0);
-            this.LTotal.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.LTotal.Name = "LTotal";
-            this.LTotal.Size = new System.Drawing.Size(144, 22);
-            this.LTotal.TabIndex = 1;
-            this.LTotal.Text = "Total Ventas ($):";
+            this.LTicketActivos.AutoSize = true;
+            this.LTicketActivos.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.LTicketActivos.ForeColor = System.Drawing.SystemColors.Control;
+            this.LTicketActivos.Location = new System.Drawing.Point(4, 0);
+            this.LTicketActivos.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.LTicketActivos.Name = "LTicketActivos";
+            this.LTicketActivos.Size = new System.Drawing.Size(206, 22);
+            this.LTicketActivos.TabIndex = 1;
+            this.LTicketActivos.Text = "Tickets Confirmados ($):";
             // 
             // panel12
             // 
             this.panel12.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.panel12.Controls.Add(this.LVTicketPromedio);
+            this.panel12.Controls.Add(this.LVTicketCancelados);
             this.panel12.Controls.Add(this.label7);
-            this.panel12.Location = new System.Drawing.Point(188, 5);
+            this.panel12.Location = new System.Drawing.Point(4, 5);
             this.panel12.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.panel12.Name = "panel12";
-            this.panel12.Size = new System.Drawing.Size(176, 78);
+            this.panel12.Size = new System.Drawing.Size(268, 78);
             this.panel12.TabIndex = 1;
             // 
-            // LVTicketPromedio
+            // LVTicketCancelados
             // 
-            this.LVTicketPromedio.AutoSize = true;
-            this.LVTicketPromedio.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.LVTicketPromedio.ForeColor = System.Drawing.SystemColors.Control;
-            this.LVTicketPromedio.Location = new System.Drawing.Point(66, 42);
-            this.LVTicketPromedio.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.LVTicketPromedio.Name = "LVTicketPromedio";
-            this.LVTicketPromedio.Size = new System.Drawing.Size(68, 22);
-            this.LVTicketPromedio.TabIndex = 3;
-            this.LVTicketPromedio.Text = "label10";
+            this.LVTicketCancelados.AutoSize = true;
+            this.LVTicketCancelados.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.LVTicketCancelados.ForeColor = System.Drawing.SystemColors.Control;
+            this.LVTicketCancelados.Location = new System.Drawing.Point(66, 42);
+            this.LVTicketCancelados.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.LVTicketCancelados.Name = "LVTicketCancelados";
+            this.LVTicketCancelados.Size = new System.Drawing.Size(68, 22);
+            this.LVTicketCancelados.TabIndex = 3;
+            this.LVTicketCancelados.Text = "label10";
             // 
             // label7
             // 
@@ -673,46 +668,9 @@
             this.label7.Location = new System.Drawing.Point(2, 0);
             this.label7.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(172, 22);
+            this.label7.Size = new System.Drawing.Size(191, 22);
             this.label7.TabIndex = 2;
-            this.label7.Text = "Ticket Promedio ($):";
-            // 
-            // panel11
-            // 
-            this.panel11.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.panel11.Controls.Add(this.LVTickets);
-            this.panel11.Controls.Add(this.label8);
-            this.panel11.Location = new System.Drawing.Point(4, 5);
-            this.panel11.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.panel11.Name = "panel11";
-            this.panel11.Size = new System.Drawing.Size(176, 78);
-            this.panel11.TabIndex = 0;
-            // 
-            // LVTickets
-            // 
-            this.LVTickets.AutoSize = true;
-            this.LVTickets.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.LVTickets.ForeColor = System.Drawing.SystemColors.Control;
-            this.LVTickets.Location = new System.Drawing.Point(70, 42);
-            this.LVTickets.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.LVTickets.Name = "LVTickets";
-            this.LVTickets.Size = new System.Drawing.Size(58, 22);
-            this.LVTickets.TabIndex = 3;
-            this.LVTickets.Text = "label9";
-            // 
-            // label8
-            // 
-            this.label8.AutoSize = true;
-            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.ForeColor = System.Drawing.SystemColors.Control;
-            this.label8.Location = new System.Drawing.Point(4, 0);
-            this.label8.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(73, 22);
-            this.label8.TabIndex = 2;
-            this.label8.Text = "Tickets:";
+            this.label7.Text = "Ticket Cancelados ($):";
             // 
             // DGVVentas
             // 
@@ -722,19 +680,19 @@
             this.DGVVentas.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.DGVVentas.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.DGVVentas.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.AllCells;
             this.DGVVentas.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
             this.DGVVentas.BackgroundColor = System.Drawing.SystemColors.Control;
             this.DGVVentas.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.DGVVentas.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle112.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle112.BackColor = System.Drawing.Color.DarkTurquoise;
-            dataGridViewCellStyle112.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle112.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle112.SelectionBackColor = System.Drawing.Color.DarkTurquoise;
-            dataGridViewCellStyle112.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle112.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.DGVVentas.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle112;
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = System.Drawing.Color.DarkTurquoise;
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.DarkTurquoise;
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.DGVVentas.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
             this.DGVVentas.ColumnHeadersHeight = 30;
             this.DGVVentas.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.DGVVentas.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -744,63 +702,71 @@
             this.CProductos,
             this.CMonto,
             this.CCancelar});
-            dataGridViewCellStyle113.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle113.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle113.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle113.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle113.SelectionBackColor = System.Drawing.Color.PaleTurquoise;
-            dataGridViewCellStyle113.SelectionForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle113.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.DGVVentas.DefaultCellStyle = dataGridViewCellStyle113;
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle5.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.Color.PaleTurquoise;
+            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.DGVVentas.DefaultCellStyle = dataGridViewCellStyle5;
             this.DGVVentas.EnableHeadersVisualStyles = false;
             this.DGVVentas.Location = new System.Drawing.Point(4, 58);
             this.DGVVentas.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.DGVVentas.Name = "DGVVentas";
             this.DGVVentas.RowHeadersVisible = false;
             this.DGVVentas.RowHeadersWidth = 62;
-            dataGridViewCellStyle114.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle114.SelectionBackColor = System.Drawing.Color.PaleTurquoise;
-            dataGridViewCellStyle114.SelectionForeColor = System.Drawing.SystemColors.ControlText;
-            this.DGVVentas.RowsDefaultCellStyle = dataGridViewCellStyle114;
+            dataGridViewCellStyle6.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.Color.PaleTurquoise;
+            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.ControlText;
+            this.DGVVentas.RowsDefaultCellStyle = dataGridViewCellStyle6;
             this.DGVVentas.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.DGVVentas.Size = new System.Drawing.Size(553, 214);
             this.DGVVentas.TabIndex = 1;
+            this.DGVVentas.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DGVVentas_CellContentClick);
+            this.DGVVentas.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dataGridView_CellFormatting);
             // 
             // CNroVenta
             // 
             this.CNroVenta.HeaderText = "Nro.";
             this.CNroVenta.MinimumWidth = 8;
             this.CNroVenta.Name = "CNroVenta";
+            this.CNroVenta.Width = 75;
             // 
             // CFecha
             // 
             this.CFecha.HeaderText = "Fecha";
             this.CFecha.MinimumWidth = 8;
             this.CFecha.Name = "CFecha";
+            this.CFecha.Width = 90;
             // 
             // CCliente
             // 
             this.CCliente.HeaderText = "Cliente";
             this.CCliente.MinimumWidth = 8;
             this.CCliente.Name = "CCliente";
+            this.CCliente.Width = 96;
             // 
             // CProductos
             // 
             this.CProductos.HeaderText = "Productos";
             this.CProductos.MinimumWidth = 8;
             this.CProductos.Name = "CProductos";
+            this.CProductos.Width = 120;
             // 
             // CMonto
             // 
             this.CMonto.HeaderText = "Monto";
             this.CMonto.MinimumWidth = 8;
             this.CMonto.Name = "CMonto";
+            this.CMonto.Width = 90;
             // 
             // CCancelar
             // 
             this.CCancelar.HeaderText = "Cancelar";
             this.CCancelar.MinimumWidth = 8;
             this.CCancelar.Name = "CCancelar";
+            this.CCancelar.Width = 81;
             // 
             // panel6
             // 
@@ -829,14 +795,14 @@
             this.DGVMovimientos.BackgroundColor = System.Drawing.SystemColors.Control;
             this.DGVMovimientos.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.DGVMovimientos.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle115.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle115.BackColor = System.Drawing.Color.DarkTurquoise;
-            dataGridViewCellStyle115.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle115.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle115.SelectionBackColor = System.Drawing.Color.DarkTurquoise;
-            dataGridViewCellStyle115.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle115.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.DGVMovimientos.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle115;
+            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle7.BackColor = System.Drawing.Color.DarkTurquoise;
+            dataGridViewCellStyle7.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle7.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.Color.DarkTurquoise;
+            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.DGVMovimientos.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
             this.DGVMovimientos.ColumnHeadersHeight = 30;
             this.DGVMovimientos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.DGVMovimientos.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -846,27 +812,29 @@
             this.dataGridViewTextBoxColumn8,
             this.dataGridViewTextBoxColumn9,
             this.dataGridViewButtonColumn1});
-            dataGridViewCellStyle116.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle116.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle116.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle116.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle116.SelectionBackColor = System.Drawing.Color.PaleTurquoise;
-            dataGridViewCellStyle116.SelectionForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle116.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.DGVMovimientos.DefaultCellStyle = dataGridViewCellStyle116;
+            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle8.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle8.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle8.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle8.SelectionBackColor = System.Drawing.Color.PaleTurquoise;
+            dataGridViewCellStyle8.SelectionForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.DGVMovimientos.DefaultCellStyle = dataGridViewCellStyle8;
             this.DGVMovimientos.EnableHeadersVisualStyles = false;
             this.DGVMovimientos.Location = new System.Drawing.Point(4, 58);
             this.DGVMovimientos.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.DGVMovimientos.Name = "DGVMovimientos";
             this.DGVMovimientos.RowHeadersVisible = false;
             this.DGVMovimientos.RowHeadersWidth = 62;
-            dataGridViewCellStyle117.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle117.SelectionBackColor = System.Drawing.Color.PaleTurquoise;
-            dataGridViewCellStyle117.SelectionForeColor = System.Drawing.SystemColors.ControlText;
-            this.DGVMovimientos.RowsDefaultCellStyle = dataGridViewCellStyle117;
+            dataGridViewCellStyle9.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle9.SelectionBackColor = System.Drawing.Color.PaleTurquoise;
+            dataGridViewCellStyle9.SelectionForeColor = System.Drawing.SystemColors.ControlText;
+            this.DGVMovimientos.RowsDefaultCellStyle = dataGridViewCellStyle9;
             this.DGVMovimientos.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.DGVMovimientos.Size = new System.Drawing.Size(553, 215);
             this.DGVMovimientos.TabIndex = 7;
+            this.DGVMovimientos.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DGVMovimientos_CellContentClick);
+            this.DGVMovimientos.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dataGridView_CellFormatting);
             // 
             // dataGridViewTextBoxColumn5
             // 
@@ -1591,8 +1559,6 @@
             this.panel13.PerformLayout();
             this.panel12.ResumeLayout(false);
             this.panel12.PerformLayout();
-            this.panel11.ResumeLayout(false);
-            this.panel11.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.DGVVentas)).EndInit();
             this.panel6.ResumeLayout(false);
             this.panel6.PerformLayout();
@@ -1667,14 +1633,11 @@
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel3;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Panel panel13;
-        private System.Windows.Forms.Label LTotal;
+        private System.Windows.Forms.Label LTicketActivos;
         private System.Windows.Forms.Panel panel12;
         private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.Panel panel11;
-        private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.Label LVTicketPromedio;
-        private System.Windows.Forms.Label LVTickets;
-        private System.Windows.Forms.Label LVTotalVentas;
+        private System.Windows.Forms.Label LVTicketCancelados;
+        private System.Windows.Forms.Label LVTicketsActivos;
         private System.Windows.Forms.Label LPagos;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel4;
         private System.Windows.Forms.Panel panel14;

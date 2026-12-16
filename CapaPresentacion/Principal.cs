@@ -53,6 +53,8 @@ namespace WindowsFormsApp1.CapaPresentacion
             {
                 this.SetUpAvailableMenuGerente();
             }
+
+            Session.Iniciar(this.session);
         }
 
         public string GetUsernameSession() 

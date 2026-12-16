@@ -299,6 +299,18 @@
     <Compile Include="CapaPresentacion\ResumenCaja.Designer.cs">
       <DependentUpon>ResumenCaja.cs</DependentUpon>
     </Compile>
+    <Compile Include="CapaPresentacion\Ticket_venta.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CapaPresentacion\Ticket_venta.Designer.cs">
+      <DependentUpon>Ticket_venta.cs</DependentUpon>
+    </Compile>
+    <Compile Include="CapaPresentacion\VerificarUsuario.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CapaPresentacion\VerificarUsuario.Designer.cs">
+      <DependentUpon>VerificarUsuario.cs</DependentUpon>
+    </Compile>
     <Compile Include="DTO\ClienteDTO.cs" />
     <Compile Include="DTO\ReporteComprasDTO.cs" />
     <Compile Include="DTO\ReporteGananciasBrutasDTO.cs" />
@@ -382,6 +394,12 @@
     <EmbeddedResource Include="CapaPresentacion\ResumenCaja.resx">
       <DependentUpon>ResumenCaja.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="CapaPresentacion\Ticket_venta.resx">
+      <DependentUpon>Ticket_venta.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CapaPresentacion\VerificarUsuario.resx">
+      <DependentUpon>VerificarUsuario.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -414,6 +432,9 @@
     <None Include="Imagenes\old-calculator_icon-icons.com_56065.png" />
     <None Include="Imagenes\calculator.png" />
     <None Include="Imagenes\lupa.png" />
+    <Content Include="Plantilla\Plantilla_ticket_venta.html">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Plantilla\Resumen_cerrados.html">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

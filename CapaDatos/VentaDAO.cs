@@ -24,8 +24,25 @@ namespace WindowsFormsApp1.CapaDatos
         {
             context.Ventas.Add(nuevaVenta);
         }
-         
+
         // ---- Para manejar solamente ventas -----
+        public Venta GetVenta(int id_venta)
+        {
+            return context.Ventas.Include(v => v.detalles)
+                                 .Include(v => v.detalles.Select(d => d.producto))
+                                 .Include(v => v.caja)
+                                 .Include(v => v.caja.usuario)
+                                 .Include(v => v.caja.usuario.empleado)
+                                 .Include(v => v.caja.usuario.empleado.persona.persona_fisica)
+                                 .Include(v => v.cliente.persona.persona_fisica)
+                                 .Include(v => v.cliente.persona.persona_juridica)
+                                 .Include(v => v.cliente.persona.direcciones)
+                                 .Include(v => v.cliente.persona.contactos)
+                                 .Include(v => v.pagos)
+                                 .Where(v => v.id_venta == id_venta)
+                                 .FirstOrDefault();
+        }
+
         public List<Venta> GetAllVentas()
         {
             return context.Ventas.Include(v => v.detalles).ToList();
@@ -128,7 +145,7 @@ namespace WindowsFormsApp1.CapaDatos
         }
 
         // -- UPDATE --
-        public void update_centa(Venta datos_modificados)
+        public void update_venta(Venta datos_modificados)
         {
             Venta venta_modificar = context.Ventas.FirstOrDefault(v => v.id_venta == datos_modificados.id_venta);
 
@@ -138,7 +155,7 @@ namespace WindowsFormsApp1.CapaDatos
                 // Esto incluye su estado (por ejemplo, Unchanged, Modified, Deleted, etc.) y sus valores actuales y originales.
                 // CurrentValues --> propiedad de entry que devuelve los valores actuales.
                 // SetValues: este metodo nos permite asignar/modificar valores al entry.  
-                context.Entry(venta_modificar).CurrentValues.SetValues(datos_modificados);
+                this.context.Entry(venta_modificar).CurrentValues.SetValues(datos_modificados);
             }
         }
     }

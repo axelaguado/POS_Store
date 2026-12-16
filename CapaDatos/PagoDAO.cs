@@ -31,7 +31,7 @@ namespace WindowsFormsApp1.CapaDatos
         }
 
         // -- UPDATE --
-        public void update_caja(Pago datos_modificados)
+        public void update_pago(Pago datos_modificados)
         {
             Pago pago_modificar = context.Pagos.FirstOrDefault(p => p.id_pago == datos_modificados.id_pago);
 

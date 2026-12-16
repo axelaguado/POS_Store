@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Ticket @NroTicket</title>
+</head>
+<body style="font-family: Courier, monospace; font-size: 10px; color: #000000; margin: 0; padding: 0;">
+
+    <!-- Cabecera del Comercio -->
+    <table style="width: 100%; border-collapse: collapse;">
+        <tr>
+            <td style="text-align: center; font-size: 14px; font-weight: bold;">MI SUPERMERCADO POS</td>
+        </tr>
+        <tr>
+            <td style="text-align: center; font-size: 9px;">Av. 25 de Mayo 1234 - Formosa</td>
+        </tr>
+        <tr>
+            <td style="text-align: center; font-size: 9px; padding-bottom: 5px; border-bottom: 1px dashed #000000;">CUIT: 30-12345678-9 | IVA Resp. Inscripto</td>
+        </tr>
+    </table>
+
+    <!-- Datos del Ticket y Vendedor -->
+    <table style="width: 100%; border-collapse: collapse; margin-top: 5px; font-size: 9px;">
+        <tr>
+            <td><strong>TICKET NRO:</strong> @NroTicket</td>
+        </tr>
+        <tr>
+            <td><strong>FECHA/HORA:</strong> @FechaHora</td>
+        </tr>
+        <tr>
+            <td style="padding-bottom: 5px; border-bottom: 1px dashed #000000;"><strong>CAJA:</strong> @NroCaja | <strong>VEND:</strong> @Vendedor</td>
+        </tr>
+    </table>
+
+    <!-- Datos del Cliente -->
+    <table style="width: 100%; border-collapse: collapse; margin-top: 5px; font-size: 9px;">
+        <tr>
+            <td><strong>CLIENTE:</strong> @Cliente</td>
+        </tr>
+        <tr>
+            <td><strong>DNI/CUIT:</strong> @Identificacion</td>
+        </tr>
+        <tr>
+            <td><strong>TEL:</strong> @Telefono</td>
+        </tr>
+        <tr>
+            <td style="padding-bottom: 5px; border-bottom: 1px dashed #000000;"><strong>DIR:</strong> @Direccion</td>
+        </tr>
+    </table>
+
+    <!-- Detalle de Productos -->
+    <table style="width: 100%; border-collapse: collapse; margin-top: 5px; font-size: 9px;">
+        <thead>
+            <tr>
+                <th style="text-align: left; border-bottom: 1px dashed #000000; padding-bottom: 3px;">CANT x P.UNIT</th>
+                <th style="text-align: right; border-bottom: 1px dashed #000000; padding-bottom: 3px;">SUBTOTAL</th>
+            </tr>
+        </thead>
+        <tbody>
+            @FilasProductos
+        </tbody>
+    </table>
+
+    <!-- Totales -->
+    <table style="width: 100%; border-collapse: collapse; margin-top: 6px; border-top: 1px dashed #000000; padding-top: 5px;">
+        <tr>
+            <td style="text-align: left; font-size: 12px; font-weight: bold; padding-top: 5px;">TOTAL A PAGAR:</td>
+            <td style="text-align: right; font-size: 12px; font-weight: bold; padding-top: 5px;">@TotalFinal</td>
+        </tr>
+    </table>
+
+    <!-- Pie de Ticket -->
+    <table style="width: 100%; border-collapse: collapse; margin-top: 10px; border-top: 1px dashed #000000;">
+        <tr>
+            <td style="text-align: center; font-size: 8px; padding-top: 5px;">*** DOCUMENTO NO VALIDO COMO FACTURA ***</td>
+        </tr>
+        <tr>
+            <td style="text-align: center; font-size: 9px; font-weight: bold; padding-top: 3px;">¡GRACIAS POR SU COMPRA!</td>
+        </tr>
+    </table>
+
+</body>
+</html>

@@ -33,8 +33,16 @@ namespace WindowsFormsApp1.CapaEntidad
                 string nombreCliente = persona.persona_juridica != null ? persona.persona_juridica.razon_social + ", " + persona.persona_juridica.nombre_comercial : persona.persona_fisica.apellido_persona + ", " + persona.persona_fisica.nombre_persona;
                 return $"{nombreCliente}";
             }
-        } 
+        }
 
+        public long identificacion_cliente
+        {
+            get
+            {
+                long identificacion = persona.persona_juridica != null ? persona.persona_juridica.cuit : persona.persona_fisica.dni_persona;
+                return identificacion;
+            }
+        }
     }
 }
 

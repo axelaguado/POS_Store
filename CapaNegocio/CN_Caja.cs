@@ -113,21 +113,12 @@ namespace WindowsFormsApp1.CapaNegocio
             }
         }
 
-        public async Task<List<Caja>> ObtenerCajas(CancellationToken token, DateTime date, string username)
+        public async Task<List<Caja>> ObtenerCajas(CancellationToken token, string username, DateTime date, bool? estado_caja = null)
         {
             using (var context = new MiDbContext())
             {
                 CajaDAO caja = new CajaDAO(context);
-                return await caja.GetCajas(token, date, username);
-            }
-        }
-
-        public async Task<List<Caja>> ObtenerCajas(CancellationToken token, DateTime date, bool estado_caja, string username)
-        {
-            using (var context = new MiDbContext())
-            {
-                CajaDAO caja = new CajaDAO(context);
-                return await caja.GetCajas(token, date, estado_caja, username);
+                return await caja.GetCajas(token, username, date, estado_caja);
             }
         }
 
