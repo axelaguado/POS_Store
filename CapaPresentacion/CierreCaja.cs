@@ -149,7 +149,6 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.SaldoEsperado.Text = (this.cajaCierre.saldo_inicial + pagos_efectivo + ingresosTotal - egresosTotal).ToString();
 
             this.LVDiferencia.Text = string.Empty;
-
             // Necesito un metodo para calcular saldo. 
         }
 

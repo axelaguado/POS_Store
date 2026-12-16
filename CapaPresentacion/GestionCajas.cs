@@ -54,7 +54,8 @@ namespace WindowsFormsApp1.CapaPresentacion
         {
             if (cajas == null || cajas.Count == 0) return;
 
-            List<Venta> ventas = cajas.SelectMany(c => c.ventas).ToList();
+            // List<Venta> ventas = cajas.SelectMany(c => c.ventas).ToList();
+            List<Venta> ventas = cajas.SelectMany(c => c.ventas).Where(v => v.estado_venta == true).ToList();
             List<Detalle_venta> detalles = ventas.SelectMany(v => v.detalles).ToList();
 
             //Ventas
@@ -88,7 +89,7 @@ namespace WindowsFormsApp1.CapaPresentacion
                 EfectivoApertura = "$ " + caja.saldo_inicial,
                 EfectivoActual = "$ " + (caja.saldo_inicial + cn_caja.ObtenerImportePagosEfectivo(caja) + cn_caja.ObtenerImporteIngresos(caja) - cn_caja.ObtenerMontoEgresos(caja)),
                 Ventas = "$ " + caja.ventas.Where(v => v.estado_venta == true).Sum(v => v.monto_venta),
-                Ganancias = "$ " + (caja.ventas.SelectMany(v => v.detalles).Sum(d => d.subtotal) - caja.ventas.SelectMany(v => v.detalles).Sum(d => (d.precio_costo * d.cantidad_producto))),
+                Ganancias = "$ " + (caja.ventas.Where(v => v.estado_venta == true).SelectMany(v => v.detalles).Sum(d => d.subtotal) - caja.ventas.Where(v => v.estado_venta == true).SelectMany(v => v.detalles).Sum(d => (d.precio_costo * d.cantidad_producto))),
             }).ToList();
 
             return tabla;
