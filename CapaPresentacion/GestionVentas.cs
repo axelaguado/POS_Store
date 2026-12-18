@@ -326,8 +326,6 @@ namespace WindowsFormsApp1.CapaPresentacion
                 {
                     this.carrito.RemoveAt(e.RowIndex);
                     this.loadCarrito();
-                   
-
                 }
             }
         }
@@ -800,6 +798,21 @@ namespace WindowsFormsApp1.CapaPresentacion
             return frm;
         }
 
+        public RegistrarPago DisplayFormRegistrarPago(Venta _venta)
+        {
+            Rectangle area = this.principal.GetAreaPContenido();
+
+            RegistrarPago frm = new RegistrarPago(_venta);
+
+            frm.StartPosition = FormStartPosition.Manual;
+            frm.Location = new Point(
+                area.Left + (area.Width - frm.Width) / 2,
+                area.Top + (area.Height - frm.Height) / 2
+            );
+
+            return frm;
+        }
+
         public GestionCajas DisplayFormGestionCajas()
         {
             Rectangle area = this.principal.GetAreaPContenido();
@@ -846,11 +859,11 @@ namespace WindowsFormsApp1.CapaPresentacion
             return frm;
         }
 
-        public RegistrarPago DisplayFormRegistrarPago(Venta _venta)
+        public Descuento DisplayFormDescuento()
         {
             Rectangle area = this.principal.GetAreaPContenido();
 
-            RegistrarPago frm = new RegistrarPago(_venta);
+            Descuento frm = new Descuento();
 
             frm.StartPosition = FormStartPosition.Manual;
             frm.Location = new Point(
@@ -924,6 +937,7 @@ namespace WindowsFormsApp1.CapaPresentacion
 
             return result;
         }
+         
 
         // Paneles en funcion del estado de caja.
         public void DisplayPanalCajaOn()
@@ -1100,5 +1114,53 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.LoadReloj();
         }
 
+        private void Descuento_Click(object sender, EventArgs e)
+        {
+            Form formBG = this.DisplayFormBackGround();
+
+            // Para poder abrir el formulario de pago voy a tener que Cargar todos los elementos necesarios para la venta y proceder con una validacion de errorProvider.
+            Descuento modal = this.DisplayFormDescuento();
+           
+            modal.OnItemAgregado += (item) => 
+            {
+                try
+                {
+                    int cantidadEnCarrito = this.carrito
+                    .Where(d => d.id_producto == item.id_producto)
+                    .Sum(d => d.cantidad_producto);
+
+                    int cantidadTotalRequerida = cantidadEnCarrito + item.cantidad_producto;
+
+                    CN_Producto cn_producto = new CN_Producto();
+                    Producto producto_verificar = cn_producto.Get_Producto(item.id_producto);
+                    item.producto = producto_verificar;
+
+                    if (producto_verificar != null)
+                    {
+                        if (producto_verificar.stock_producto >= cantidadTotalRequerida)
+                        {
+                            this.carrito.Add(item);
+                            this.loadCarrito();
+                        }
+                        else 
+                        {
+                            MessageBox.Show("El producto no cuenta con el stock suficiente.", "Stock insuficiente", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        }
+                    }
+
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($".", "Stock insuficiente", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            };
+
+            formBG.Show();
+            modal.Owner = formBG;
+
+            modal.ShowDialog();
+
+            formBG.Dispose();
+        }
     }
 }

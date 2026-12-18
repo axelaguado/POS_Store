@@ -191,6 +191,12 @@
     <Compile Include="CapaPresentacion\ConsultarPrecio.Designer.cs">
       <DependentUpon>ConsultarPrecio.cs</DependentUpon>
     </Compile>
+    <Compile Include="CapaPresentacion\Descuento.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CapaPresentacion\Descuento.Designer.cs">
+      <DependentUpon>Descuento.cs</DependentUpon>
+    </Compile>
     <Compile Include="CapaPresentacion\EdicionUsuario.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -339,6 +345,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="CapaPresentacion\ConsultarPrecio.resx">
       <DependentUpon>ConsultarPrecio.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CapaPresentacion\Descuento.resx">
+      <DependentUpon>Descuento.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="CapaPresentacion\Detalle.resx">
       <DependentUpon>Detalle.cs</DependentUpon>

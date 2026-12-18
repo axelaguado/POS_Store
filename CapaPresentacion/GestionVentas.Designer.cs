@@ -220,7 +220,7 @@
             this.TBPrecio.Location = new System.Drawing.Point(346, 52);
             this.TBPrecio.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.TBPrecio.Name = "TBPrecio";
-            this.TBPrecio.Size = new System.Drawing.Size(96, 26);
+            this.TBPrecio.Size = new System.Drawing.Size(120, 26);
             this.TBPrecio.TabIndex = 8;
             this.TBPrecio.Validating += new System.ComponentModel.CancelEventHandler(this.TBPrecio_Validating);
             // 
@@ -250,7 +250,7 @@
             0,
             0});
             this.NUDCantidad.Name = "NUDCantidad";
-            this.NUDCantidad.Size = new System.Drawing.Size(94, 26);
+            this.NUDCantidad.Size = new System.Drawing.Size(120, 26);
             this.NUDCantidad.TabIndex = 6;
             this.NUDCantidad.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             this.NUDCantidad.ThousandsSeparator = true;
@@ -267,7 +267,7 @@
             this.BTNAddCarrito.BackColor = System.Drawing.Color.DarkTurquoise;
             this.BTNAddCarrito.FlatAppearance.BorderSize = 0;
             this.BTNAddCarrito.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTNAddCarrito.Location = new System.Drawing.Point(476, 26);
+            this.BTNAddCarrito.Location = new System.Drawing.Point(497, 26);
             this.BTNAddCarrito.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.BTNAddCarrito.Name = "BTNAddCarrito";
             this.BTNAddCarrito.Size = new System.Drawing.Size(112, 35);
@@ -1077,7 +1077,6 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.button7.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.button7.Enabled = false;
             this.button7.FlatAppearance.BorderColor = System.Drawing.Color.Blue;
             this.button7.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button7.Font = new System.Drawing.Font("Microsoft Sans Serif", 6.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -1088,6 +1087,7 @@
             this.button7.TabIndex = 2;
             this.button7.Text = "F7 - Descuento";
             this.button7.UseVisualStyleBackColor = false;
+            this.button7.Click += new System.EventHandler(this.Descuento_Click);
             // 
             // BTNGestionCajas
             // 
