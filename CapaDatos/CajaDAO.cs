@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Org.BouncyCastle.Asn1.X509;
+using System;
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
@@ -47,13 +48,10 @@ namespace WindowsFormsApp1.CapaDatos
                                 .Include(c => c.movimientos.Select(m => m.tipo_movimiento))
                                 .FirstOrDefault(c => c.estado_caja == true && c.id_caja == id_caja);
         }
-         
-        public async Task<List<Caja>> GetCajas(CancellationToken token, DateTime date, string username)
-        {
-            date = date != null ? date.Date : DateTime.Now.Date;
-            DateTime hasta = date.AddDays(1).AddMilliseconds(-1);
 
-            return await context.Cajas.Include(c => c.ventas)
+        public Caja GetCajaResumen(int id_caja)
+        {
+            return context.Cajas.Include(c => c.ventas)
                                 .Include(c => c.usuario)
                                 .Include(c => c.usuario.empleado)
                                 .Include(c => c.usuario.empleado.persona.persona_fisica)
@@ -67,16 +65,30 @@ namespace WindowsFormsApp1.CapaDatos
                                 .Include(c => c.ventas.Select(v => v.pagos.Select(d => d.metodo)))
                                 .Include(c => c.movimientos)
                                 .Include(c => c.movimientos.Select(m => m.tipo_movimiento))
-                                .Where(c => (c.fecha_apertura >= date && c.fecha_apertura <= hasta) && c.usuario.username.Contains(username))
-                                .ToListAsync(token);
+                                .FirstOrDefault(c => c.id_caja == id_caja);
         }
 
-        public async Task<List<Caja>> GetCajas(CancellationToken token, DateTime date, bool estado_caja, string username)
+        public async Task<List<Caja>> GetCajas(CancellationToken token, string username, DateTime date, bool? estado_caja = null)
         {
+            // UNicametne filtramos por dia.
             date = date != null ? date.Date : DateTime.Now.Date;
             DateTime hasta = date.AddDays(1).AddMilliseconds(-1);
 
-            return await context.Cajas.Include(c => c.ventas)
+            var query = this.context.Cajas.AsNoTracking().AsQueryable();
+
+            if (estado_caja != null) 
+            {
+                query = query.Where(c => c.estado_caja == estado_caja);
+            }
+
+            if (!string.IsNullOrEmpty(username)) 
+            {
+                query = query.Where(c => c.usuario.username == username);
+            }
+
+            query = query.Where(c => c.fecha_apertura >= date && c.fecha_apertura <= hasta);
+
+            return await query.Include(c => c.ventas)
                                 .Include(c => c.usuario)
                                 .Include(c => c.usuario.empleado)
                                 .Include(c => c.usuario.empleado.persona.persona_fisica)
@@ -90,7 +102,6 @@ namespace WindowsFormsApp1.CapaDatos
                                 .Include(c => c.ventas.Select(v => v.pagos.Select(d => d.metodo)))
                                 .Include(c => c.movimientos)
                                 .Include(c => c.movimientos.Select(m => m.tipo_movimiento))
-                                .Where(c => c.estado_caja == estado_caja && c.usuario.username.Contains(username) && (c.fecha_apertura >= date && c.fecha_apertura <= hasta))
                                 .ToListAsync(token);
         }
 

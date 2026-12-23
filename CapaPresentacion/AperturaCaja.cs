@@ -24,11 +24,13 @@ namespace WindowsFormsApp1.CapaPresentacion
         {
             InitializeComponent();
             this.username = _username;
+            this.InitLoad();
         }
 
         public void InitLoad()
         {
-            this.LVFechaApertura.Text = DateTime.Now.ToString();    
+            this.LVFechaApertura.Text = DateTime.Now.ToString();
+            this.Usuario.Text = username;
         }
 
         private void BTNVolver_Click(object sender, EventArgs e)

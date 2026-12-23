@@ -1,19 +1,22 @@
-﻿using System;
+﻿using iTextSharp.text;
+using iTextSharp.tool.xml.html;
+using iTextSharp.tool.xml.html.head;
+using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.InteropServices;
-using System.Text;
-using System.Threading.Tasks;
-using WindowsFormsApp1.CapaDatos;
-using WindowsFormsApp1.CapaEntidad;
 using System.Data.Common;
 using System.Data.SqlClient;
-using System.Windows.Forms;
+using System.Linq;
+using System.Runtime.InteropServices;
 using System.Runtime.Remoting.Messaging;
-using iTextSharp.text;
-using WindowsFormsApp1.DTO;
-using iTextSharp.tool.xml.html.head;
+using System.Text;
 using System.Threading;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using WindowsFormsApp1.CapaDatos;
+using WindowsFormsApp1.CapaEntidad;
+using WindowsFormsApp1.CapaPresentacion;
+using WindowsFormsApp1.DTO;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace WindowsFormsApp1.CapaNegocio
 {
@@ -42,6 +45,8 @@ namespace WindowsFormsApp1.CapaNegocio
 
             _venta.id_caja = _venta.caja.id_caja;
             _venta.caja = null;
+
+            _venta.estado_venta = true; 
 
             VentaDAO venta = new VentaDAO(_context);
             venta.CrearVenta(_venta);
@@ -99,8 +104,6 @@ namespace WindowsFormsApp1.CapaNegocio
                 {
                     try
                     {  
-                        this.GuardarVenta(nuevaVenta, _context);
-
                         // Con el UPDATE condicionado conseguimos que el stock sea consultado al momento de la modificacion.
 
                         // 2.Ejecutamos el UPDATE atómico directamente en SQL
@@ -130,9 +133,13 @@ namespace WindowsFormsApp1.CapaNegocio
                             // detalle.producto = null;
 
                             // Attach a pleno de producto.
-                            ProductoDAO producto = new ProductoDAO(_context);
-                            producto.AttachProducto(detalle.producto);
+                            // ProductoDAO producto = new ProductoDAO(_context);
+                            // producto.AttachProducto(detalle.producto);
+                            // Nulleada cosmica
+                            detalle.producto = null;
                         }
+
+                        this.GuardarVenta(nuevaVenta, _context);
 
                         // Confirmo y hago attach de los metodos de pago?
                         pago.SetConfirmationPay(nuevaVenta.pagos);
@@ -165,7 +172,7 @@ namespace WindowsFormsApp1.CapaNegocio
         public Movimiento_caja GenerarVueltoPago(Venta nuevaVenta) 
         {
             CN_TipoMovimiento tipo = new CN_TipoMovimiento();
-            Tipo_movimiento tipo_egreso = tipo.ObtenerTipo("Vuelto");
+            Tipo_movimiento tipo_egreso = tipo.ObtenerTipo("Egreso");
 
             if(nuevaVenta.pagos.Sum(p => p.importe_pago) > nuevaVenta.monto_venta)
             {
@@ -185,11 +192,102 @@ namespace WindowsFormsApp1.CapaNegocio
             return null;
         }
 
+        public async Task<int> CancelarVenta(Venta _venta) 
+        {
+            // Bloque using tradicional (Sincrónico)
+            using (var _context = new MiDbContext())
+            {
+                VentaDAO ventaDAO = new VentaDAO(_context);
+                PagoDAO pagoDAO = new PagoDAO(_context);
+                MovimientoCajaDAO movimientoDAO = new MovimientoCajaDAO(_context);
+
+                // Iniciar transacción de forma SINCRÓNICA (compatible con versiones viejas)
+                using (var transaction = _context.Database.BeginTransaction())
+                {
+                    try
+                    {
+                        //  1.Venta: Pasa a estado cancelado(estado_venta = false).
+                        _venta.estado_venta = false;
+                        ventaDAO.update_venta(_venta);
+
+                        //  2.Pagos: Todos los pagos asociados pasan a anulados(estado_pago = false).
+                        if (_venta.pagos != null) 
+                        {
+                            foreach (Pago item in _venta.pagos)
+                            {
+                                item.estado_pago = false;
+                                pagoDAO.update_pago(item);
+                            }
+                        }
+
+                        //  3.Vuelto(si hubo): Se anula el movimiento de egreso del vuelto en MovimientosCaja.
+                        //  Vuelto correspondiente a la Venta #8.
+                        Movimiento_caja movimiento = movimientoDAO.GetMovimiento("Vuelto correspondiente a la Venta #" + _venta.id_venta + ".");
+
+                        if (movimiento != null) 
+                        {
+                            movimiento.estado_movimiento = false;
+                            movimientoDAO.UpdateMovimiento(movimiento);
+                        }
+
+                        //  4.Stock: Se suma nuevamente la cantidad vendida al stock de cada Producto del detalle
+                        string sqlUpdate = @"
+                            UPDATE Producto 
+                            SET stock_producto = stock_producto + @cantidad 
+                            WHERE id_producto = @productoId";
+
+                        int filasAfectadas = 0;
+
+                        // A continuacion, esto lo debemos iterar para cada producto en los diferentes detalles. 
+                        if (_venta.detalles != null)
+                        {
+                            foreach (Detalle_venta detalle in _venta.detalles)
+                            {
+                                filasAfectadas = await _context.Database.ExecuteSqlCommandAsync(
+                                sqlUpdate,
+                                new SqlParameter("@cantidad", detalle.cantidad_producto),
+                                new SqlParameter("@productoId", detalle.id_producto)
+                                );
+
+                                // Seria una especi de ROLLBACK
+                                if (filasAfectadas == 0)
+                                {
+                                    transaction.Rollback();
+                                    return 0;
+                                }
+                            }
+                        }
+
+                        await _context.SaveChangesAsync();
+
+                        // Confirmamos la transacción de forma SINCRÓNICA
+                        transaction.Commit();
+                        return 1;
+                    }
+                    catch (Exception ex)
+                    {
+                        transaction.Rollback(); // Sincrónico
+                        throw;
+                    }
+                }
+            }
+        }
+            
+
         public void LoadVentaOnDetalles(Venta _venta)
         {
             foreach (Detalle_venta dv in _venta.detalles)
             {
                 dv.venta = _venta;
+            }
+        }
+
+        public Venta ObtenerVenta(int id_venta) 
+        {
+            using (var context = new MiDbContext()) 
+            { 
+                VentaDAO venta = new VentaDAO(context);
+                return venta.GetVenta(id_venta);
             }
         }
 
@@ -1451,6 +1549,17 @@ namespace WindowsFormsApp1.CapaNegocio
             }
         }
 
+        // ------- Actualizacion
+        public int Actualizar_venta(Venta _venta) 
+        {
+            using (var context = new MiDbContext()) 
+            {
+                VentaDAO venta = new VentaDAO(context);
+                venta.update_venta(_venta);
+                return context.SaveChanges();
+
+            }
+        }
 
         // ------- Funciones asociadas a validacion y errores.
         public Dictionary<string, string> GetErrors()

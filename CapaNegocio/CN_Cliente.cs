@@ -259,6 +259,26 @@ namespace WindowsFormsApp1.CapaNegocio
             }
         }
 
+        public List<ClienteDTO> GetClientesActivos()
+        {
+            using (var context = new MiDbContext())
+            {
+                ClienteDAO cliente = new ClienteDAO(context);
+
+                return cliente.Get_ClientesActive();
+            }
+        }
+
+        public List<ClienteDTO> GetClientesInactivos()
+        {
+            using (var context = new MiDbContext())
+            {
+                ClienteDAO cliente = new ClienteDAO(context);
+
+                return cliente.Get_ClientesInactive();
+            }
+        }
+
         public List<Cliente> AllClientes()
         {
             using (var context = new MiDbContext())
@@ -291,15 +311,24 @@ namespace WindowsFormsApp1.CapaNegocio
             }
         }
 
-        public async Task<List<ClienteDTO>> GetClientes_Identificacion(CancellationToken token, long identificacion) 
+        public async Task<List<ClienteDTO>> GetClientes_Identificacion(CancellationToken token, long identificacion, string tipo_persona, bool? estado = null) 
         {
             using (var context = new MiDbContext())
             {
                 ClienteDAO cliente = new ClienteDAO(context);
 
-                return await cliente.Get_ClientesIdentificacion(token, identificacion); 
+                return await cliente.Get_ClientesIdentificacion(token, identificacion, tipo_persona, estado); 
             }
-        
+        }
+
+        public async Task<List<ClienteDTO>> GetClientes_NombreRazonSocial(CancellationToken token, string nombre, string tipo_persona, bool? estado = null)
+        {
+            using (var context = new MiDbContext())
+            {
+                ClienteDAO cliente = new ClienteDAO(context);
+
+                return await cliente.Get_ClientesNombreRazonSocial(token, nombre, tipo_persona, estado);
+            }
         }
     }
 }

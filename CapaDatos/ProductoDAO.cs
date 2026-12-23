@@ -50,6 +50,16 @@ namespace WindowsFormsApp1.CapaDatos
             return context.Productos.Include(pr => pr.categoria).ToList();
         }
 
+        public List<Producto> GetProductosActive()
+        {
+            return context.Productos.Include(pr => pr.categoria).Where(pr => pr.estado_producto == true).ToList();
+        }
+
+        public List<Producto> GetProductosInactive()
+        {
+            return context.Productos.Include(pr => pr.categoria).Where(pr => pr.estado_producto == false).ToList();
+        }
+
         public List<ProductoDTO> GetProductosDTO()
         {
             return context.Productos.Where(pr => pr.estado_producto == true)
@@ -87,12 +97,37 @@ namespace WindowsFormsApp1.CapaDatos
                                             .ToListAsync(_token);
         }
 
-        public async Task<List<Producto>> GetProductosDTO(CancellationToken _token, string _elemento)
+        public async Task<List<Producto>> GetProductosActiveAsync(CancellationToken _token, string _elemento)
         {
             return await context.Productos.Where( pr => (pr.estado_producto == true) &&
                                                     ( pr.nombre_producto.Contains(_elemento) || pr.contenido_producto.Contains(_elemento) || pr.descripcion_producto.Contains(_elemento)) 
                                                 ) 
                                             .ToListAsync(_token);
+        }
+
+        public async Task<List<Producto>> Get_ProductoNombreSkuAsync(CancellationToken token, int categoria, string producto, bool? estado = null)
+        {
+            var query = this.context.Productos.AsNoTracking().AsQueryable();
+
+            // 2. Filtro por tipo de persona
+            if (categoria > 0)
+            {
+                 query = query.Where(pr => pr.categoria_producto == categoria);
+            }
+
+            if (estado != null)
+            {
+                query = query.Where(pr => pr.estado_producto == estado);
+            }
+
+            if (!string.IsNullOrEmpty(producto))
+            {
+                query = query.Where(pr => pr.nombre_producto.Contains(producto) || pr.contenido_producto.Contains(producto) || pr.descripcion_producto.Contains(producto) || pr.sku_producto.StartsWith(producto));
+            }
+
+            return await query.Include(pr => pr.categoria)
+                                 .OrderBy(pr => pr.marca_producto)
+                                 .ToListAsync(token);
         }
 
         public Producto update_producto(Producto datos_modificados)

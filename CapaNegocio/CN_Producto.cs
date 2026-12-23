@@ -135,6 +135,26 @@ namespace WindowsFormsApp1.CapaNegocio
             }
         }
 
+        public List<Producto> Get_ProductosActivos()
+        {
+            using (var context = new MiDbContext())
+            {
+                // Si pasa la validacion se ejecuta. 
+                ProductoDAO productoDAO = new ProductoDAO(context);
+                return productoDAO.GetProductosActive(); // Retornar el ID del articulop.
+            }
+        }
+
+        public List<Producto> Get_ProductosInactivos()
+        {
+            using (var context = new MiDbContext())
+            {
+                // Si pasa la validacion se ejecuta. 
+                ProductoDAO productoDAO = new ProductoDAO(context);
+                return productoDAO.GetProductosInactive(); // Retornar el ID del articulop.
+            }
+        }
+
         public Producto Get_ProductoSku(string _sku)
         {
             using (var context = new MiDbContext())
@@ -165,13 +185,13 @@ namespace WindowsFormsApp1.CapaNegocio
             }
         }
 
-        public async Task<List<Producto>> Get_ProductosDTO(CancellationToken _token, string _elemento)
+        public async Task<List<Producto>> Get_ProductosActivosAsync(CancellationToken _token, string _elemento)
         {
             using (var context = new MiDbContext())
             {
                 // Si pasa la validacion se ejecuta. 
                 ProductoDAO productoDAO = new ProductoDAO(context);
-                return await productoDAO.GetProductosDTO(_token, _elemento); // Retornar el ID del articulop.
+                return await productoDAO.GetProductosActiveAsync(_token, _elemento); // Retornar el ID del articulop.
             }
         }
 
@@ -192,6 +212,16 @@ namespace WindowsFormsApp1.CapaNegocio
                 // Si pasa la validacion se ejecuta. 
                 ProductoDAO productoDAO = new ProductoDAO(context);
                 return productoDAO.GetProductoDTO(sku); // Retornar el ID del articulop.
+            }
+        }
+
+        public async Task<List<Producto>> GetProducto_NombreSku_Async(CancellationToken token, int categoria, string producto, bool? estado = null)
+        {
+            using (var context = new MiDbContext())
+            {
+                // Si pasa la validacion se ejecuta. 
+                ProductoDAO productoDAO = new ProductoDAO(context);
+                return await productoDAO.Get_ProductoNombreSkuAsync(token, categoria, producto, estado); // Retornar el ID del articulop.
             }
         }
 

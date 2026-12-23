@@ -47,7 +47,18 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.BTNReestablecer.Hide();
             this.LoadTableCategorias();
 
-            this.textBox1.Text = "Buscar por marca, producto o codigo ...";
+            // Ocultamos los elementos segun sus permiso
+            if (!this.principal.TipoUsuarioAutorizado()) 
+            { 
+                this.tableLayoutPanel1.ColumnStyles[0].SizeType = SizeType.AutoSize;
+                // Panel que contiene los elementos de la fila superior.
+                this.tableLayoutPanel2.Visible = false;
+
+                this.tableLayoutPanel1.RowStyles[1].SizeType = SizeType.Percent;
+                this.tableLayoutPanel1.RowStyles[1].Height = 100F;
+
+                this.PEstado.Visible = false;
+            }
         }
 
         public void SetUpAvailableControlsEmpleado() 
@@ -66,7 +77,7 @@ namespace WindowsFormsApp1.CapaPresentacion
                 this.TBSkuProducto
             };
 
-            if (!this.principal.Autorizado()) 
+            if (!this.principal.TipoUsuarioAutorizado()) 
             {
                 foreach (Control ctrl in notAvailable) 
                 {
@@ -126,7 +137,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             // Evitar clics en el encabezado
             if (e.RowIndex < 0) return;
 
-            if (!this.principal.Autorizado()) return;
+            if (!this.principal.TipoUsuarioAutorizado()) return;
 
             // Obtener el nombre de la columna clickeada
             string nombreColumna = dgt.Columns[e.ColumnIndex].Name;
@@ -288,14 +299,31 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.CBCategoriaProducto.DisplayMember = "descripcion_categoria";
             this.CBCategoriaProducto.ValueMember = "id_categoria";
 
-            CN_CategoriaProducto categoria = new CN_CategoriaProducto();
-            List<Categoria_producto> lista = categoria.listarCategoriasActivas();
+            this.CBCategoria.DisplayMember = "descripcion_categoria";
+            this.CBCategoria.ValueMember = "id_categoria";
 
-            if(lista != null) 
+            // Creamos la categoria Todos
+            Categoria_producto categoria_todos = new Categoria_producto();
+            categoria_todos.descripcion_categoria = "Todos";
+            categoria_todos.id_categoria = 0;
+
+            CN_CategoriaProducto categoria = new CN_CategoriaProducto();
+            List<Categoria_producto> lista_registrar = categoria.listarCategoriasActivas();
+            List<Categoria_producto> lista_filtrar = categoria.listarCategorias();
+
+            if (lista_registrar != null && lista_filtrar != null) 
             { 
-                this.CBCategoriaProducto.DataSource = lista; 
+                this.CBCategoriaProducto.DataSource = lista_registrar; 
                 this.CBCategoriaProducto.SelectedIndex = -1;
+
+                lista_filtrar.Add(categoria_todos);
+
+                this.CBCategoria.DataSource = lista_filtrar;
+                this.CBCategoria.SelectedIndex = -1;
             }
+
+            this.CBEstado.SelectedIndex = -1;
+
         }
 
         public void ConfigToolTips() 
@@ -418,45 +446,47 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.dataGridView1.Columns.Clear();
             this.dataGridView1.Rows.Clear();
 
-            _lista = producto.Get_Productos();
+            if (!this.principal.TipoUsuarioAutorizado())
+            {
+                _lista = producto.Get_ProductosActivos();
+            }
+            else 
+            {
+                _lista = producto.Get_Productos();
+            }
 
-            dataGridView1.DataSource = this.LoadTable(_lista);
+            this.dataGridView1.DataSource = this.LoadTable(_lista);
 
-            dataGridView1.Columns["Id_producto"].Visible = false;
-            dataGridView1.Columns["Estado"].Visible = false;
+            this.dataGridView1.Columns["Id_producto"].Visible = false;
+            this.dataGridView1.Columns["Estado"].Visible = false;
 
-            DataGridViewButtonColumn btnColumnEditar = new DataGridViewButtonColumn();
-            btnColumnEditar.Name = "CEditar";
-            btnColumnEditar.HeaderText = "Editar";
-            btnColumnEditar.Text = "Editar";
-            btnColumnEditar.UseColumnTextForButtonValue = true;
-            btnColumnEditar.FlatStyle = FlatStyle.Standard;
-            dataGridView1.Columns.Add(btnColumnEditar);
-            dataGridView1.Columns["CEditar"].HeaderCell.Style.BackColor = Color.Khaki;
-            dataGridView1.Columns["CEditar"].HeaderCell.Style.SelectionBackColor = Color.Khaki;
-
-            DataGridViewButtonColumn btnColumnEstado = new DataGridViewButtonColumn();
-            btnColumnEstado.Name = "CEstado";
-            btnColumnEstado.HeaderText = "Estado";
-            btnColumnEstado.UseColumnTextForButtonValue = true;
-            btnColumnEstado.FlatStyle = FlatStyle.Standard;
-            btnColumnEstado.UseColumnTextForButtonValue = false; // Para poder modificar el texto.
-            dataGridView1.Columns.Add(btnColumnEstado);
-            dataGridView1.Columns["CEstado"].HeaderCell.Style.BackColor = Color.LightGray;
-            dataGridView1.Columns["CEstado"].HeaderCell.Style.SelectionBackColor = Color.LightGray;
+            if (this.principal.TipoUsuarioAutorizado())
+            {
+                this.AddColumnEdit();
+                this.AddColumnState();
+            }
         }
 
         public void LoadTableProductos(List<Producto> _lista)
-        { 
+        {
             this.dataGridView1.DataSource = null;
             this.dataGridView1.Columns.Clear();
             this.dataGridView1.Rows.Clear();
-             
+
             dataGridView1.DataSource = this.LoadTable(_lista);
 
             dataGridView1.Columns["Id_producto"].Visible = false;
             dataGridView1.Columns["Estado"].Visible = false;
 
+            if (this.principal.TipoUsuarioAutorizado()) 
+            {
+                this.AddColumnEdit();
+                this.AddColumnState();
+            } 
+        }
+
+        public void AddColumnEdit()
+        {
             DataGridViewButtonColumn btnColumnEditar = new DataGridViewButtonColumn();
             btnColumnEditar.Name = "CEditar";
             btnColumnEditar.HeaderText = "Editar";
@@ -466,7 +496,10 @@ namespace WindowsFormsApp1.CapaPresentacion
             dataGridView1.Columns.Add(btnColumnEditar);
             dataGridView1.Columns["CEditar"].HeaderCell.Style.BackColor = Color.Khaki;
             dataGridView1.Columns["CEditar"].HeaderCell.Style.SelectionBackColor = Color.Khaki;
+        }
 
+        public void AddColumnState()
+        {
             DataGridViewButtonColumn btnColumnEstado = new DataGridViewButtonColumn();
             btnColumnEstado.Name = "CEstado";
             btnColumnEstado.HeaderText = "Estado";
@@ -477,6 +510,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             dataGridView1.Columns["CEstado"].HeaderCell.Style.BackColor = Color.LightGray;
             dataGridView1.Columns["CEstado"].HeaderCell.Style.SelectionBackColor = Color.LightGray;
         }
+
 
         public object LoadTable(List<Producto> _lista)
         {
@@ -487,6 +521,7 @@ namespace WindowsFormsApp1.CapaPresentacion
                 Producto = producto.nombre_producto,
                 Descripcion = producto.descripcion_producto,
                 Contenido = producto.contenido_producto,
+                Categoria = producto.categoria.descripcion_categoria,
                 Stock = Convert.ToString(producto.stock_producto),
                 PrecioCosto = "$" + Convert.ToString(producto.precio_costo),
                 PrecioVenta = "$" + Convert.ToString(producto.precio_venta),
@@ -512,7 +547,7 @@ namespace WindowsFormsApp1.CapaPresentacion
         private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             // Aplicamos los permisos 
-            if (!this.principal.Autorizado()) return;
+            if (!this.principal.TipoUsuarioAutorizado()) return;
 
             producto_editar = null;
             DataGridView dgt = sender as DataGridView;
@@ -960,6 +995,21 @@ namespace WindowsFormsApp1.CapaPresentacion
 
         private async void textBox1_TextChanged(object sender, EventArgs e)
         {
+            await this.BusquedaProductosFiltrado();
+        }
+
+        private async void BTNBuscar_Click(object sender, EventArgs e)
+        {
+            await this.BusquedaProductosFiltrado();
+        }
+
+        private async void BTNFiltrar_Click(object sender, EventArgs e)
+        {
+            await this.BusquedaProductosFiltrado();
+        }
+
+        private async Task BusquedaProductosFiltrado()
+        {
             cts.Cancel(); // Cancela la consulta anterior si aún está en proceso
             cts = new CancellationTokenSource(); // Crea un nuevo token de cancelación
             var token = cts.Token;
@@ -967,26 +1017,50 @@ namespace WindowsFormsApp1.CapaPresentacion
             CN_Producto producto = new CN_Producto();
             List<Producto> lista = new List<Producto>();
 
-            if (!string.IsNullOrWhiteSpace(this.textBox1.Text) && this.textBox1.Text != "Buscar por marca, producto o codigo ...")
+            int categoria = 0;
+            bool? estado = true;
+
+            bool filter_active_categoria = !string.IsNullOrEmpty(this.CBCategoria.Text) && !string.Equals(this.CBCategoria.Text, "Todos") ? true : false;
+            bool filter_active_estado = false;
+
+            if (this.CBEstado.Visible)
             {
-                try
+                estado = null;
+                filter_active_estado = !string.IsNullOrEmpty(this.CBEstado.Text) && !string.Equals(this.CBEstado.Text, "Todos") ? true : false;
+            }
+
+            if (filter_active_categoria)
+            {
+                categoria = int.TryParse(this.CBCategoria.SelectedValue.ToString(), out int id_categoria)? id_categoria : 0;
+            }
+
+            if (filter_active_estado)
+            {
+                estado = string.Equals(this.CBEstado.Text, "Activos") ? true : false;
+            }
+
+            try
+            {
+
+                if (!string.IsNullOrWhiteSpace(this.TBBuscar.Text) && !string.Equals(this.TBBuscar.Text, "Buscar por marca, producto o codigo ..."))
                 {
-                    this.LoadTableProductos(await producto.Get_Productos(token, this.textBox1.Text));
+                    string producto_nombre_sku = this.TBBuscar.Text;
+                    this.LoadTableProductos(await producto.GetProducto_NombreSku_Async(token, categoria, producto_nombre_sku, estado));
                 }
-                catch (Exception) when (token.IsCancellationRequested)
+                else
                 {
-                    // Atrapa TaskCanceledException, EntityCommandExecutionException, SqlException...
-                    // CUALQUIER error que haya ocurrido porque ESTE token específico fue cancelado.
-                }
-                catch (Exception ex)
-                {
-                    // Solo llega acá si hubo un error REAL cuando el token NO fue cancelado.
-                    MessageBox.Show($"Error al buscar: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    this.LoadTableProductos(await producto.GetProducto_NombreSku_Async(token, categoria, string.Empty, estado));
                 }
             }
-            else
+            catch (Exception) when (token.IsCancellationRequested)
             {
-                this.LoadTableProductos(); 
+                // Atrapa TaskCanceledException, EntityCommandExecutionException, SqlException...
+                // CUALQUIER error que haya ocurrido porque ESTE token específico fue cancelado.
+            }
+            catch (Exception ex)
+            {
+                // Solo llega acá si hubo un error REAL cuando el token NO fue cancelado.
+                MessageBox.Show($"Error al buscar: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -1009,6 +1083,5 @@ namespace WindowsFormsApp1.CapaPresentacion
             }
         }
 
-         
     }
 }

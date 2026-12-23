@@ -45,10 +45,10 @@
             this.LPagos = new System.Windows.Forms.Label();
             this.label15 = new System.Windows.Forms.Label();
             this.MontoTotal = new System.Windows.Forms.Label();
-            this.CantProductos = new System.Windows.Forms.Label();
+            this.UnidadesVendidas = new System.Windows.Forms.Label();
             this.CantVentas = new System.Windows.Forms.Label();
             this.LMontoTotal = new System.Windows.Forms.Label();
-            this.LCantProductos = new System.Windows.Forms.Label();
+            this.LUnidadesVendidas = new System.Windows.Forms.Label();
             this.LCantVentas = new System.Windows.Forms.Label();
             this.LVentas = new System.Windows.Forms.Label();
             this.Egresos = new System.Windows.Forms.Label();
@@ -90,10 +90,10 @@
             this.panel1.Controls.Add(this.LPagos);
             this.panel1.Controls.Add(this.label15);
             this.panel1.Controls.Add(this.MontoTotal);
-            this.panel1.Controls.Add(this.CantProductos);
+            this.panel1.Controls.Add(this.UnidadesVendidas);
             this.panel1.Controls.Add(this.CantVentas);
             this.panel1.Controls.Add(this.LMontoTotal);
-            this.panel1.Controls.Add(this.LCantProductos);
+            this.panel1.Controls.Add(this.LUnidadesVendidas);
             this.panel1.Controls.Add(this.LCantVentas);
             this.panel1.Controls.Add(this.LVentas);
             this.panel1.Controls.Add(this.Egresos);
@@ -284,16 +284,16 @@
             this.MontoTotal.TabIndex = 24;
             this.MontoTotal.Text = "$0";
             // 
-            // CantProductos
+            // UnidadesVendidas
             // 
-            this.CantProductos.AutoSize = true;
-            this.CantProductos.ForeColor = System.Drawing.SystemColors.Control;
-            this.CantProductos.Location = new System.Drawing.Point(375, 454);
-            this.CantProductos.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.CantProductos.Name = "CantProductos";
-            this.CantProductos.Size = new System.Drawing.Size(18, 20);
-            this.CantProductos.TabIndex = 23;
-            this.CantProductos.Text = "0";
+            this.UnidadesVendidas.AutoSize = true;
+            this.UnidadesVendidas.ForeColor = System.Drawing.SystemColors.Control;
+            this.UnidadesVendidas.Location = new System.Drawing.Point(375, 454);
+            this.UnidadesVendidas.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.UnidadesVendidas.Name = "UnidadesVendidas";
+            this.UnidadesVendidas.Size = new System.Drawing.Size(18, 20);
+            this.UnidadesVendidas.TabIndex = 23;
+            this.UnidadesVendidas.Text = "0";
             // 
             // CantVentas
             // 
@@ -317,16 +317,16 @@
             this.LMontoTotal.TabIndex = 21;
             this.LMontoTotal.Text = "Monto Ventas Total ($):";
             // 
-            // LCantProductos
+            // LUnidadesVendidas
             // 
-            this.LCantProductos.AutoSize = true;
-            this.LCantProductos.ForeColor = System.Drawing.SystemColors.Control;
-            this.LCantProductos.Location = new System.Drawing.Point(30, 454);
-            this.LCantProductos.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.LCantProductos.Name = "LCantProductos";
-            this.LCantProductos.Size = new System.Drawing.Size(175, 20);
-            this.LCantProductos.TabIndex = 20;
-            this.LCantProductos.Text = "Cantidad de Productos:";
+            this.LUnidadesVendidas.AutoSize = true;
+            this.LUnidadesVendidas.ForeColor = System.Drawing.SystemColors.Control;
+            this.LUnidadesVendidas.Location = new System.Drawing.Point(30, 454);
+            this.LUnidadesVendidas.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.LUnidadesVendidas.Name = "LUnidadesVendidas";
+            this.LUnidadesVendidas.Size = new System.Drawing.Size(152, 20);
+            this.LUnidadesVendidas.TabIndex = 20;
+            this.LUnidadesVendidas.Text = "Unidades Vendidas:";
             // 
             // LCantVentas
             // 
@@ -569,10 +569,10 @@
         private System.Windows.Forms.Label LPagos;
         private System.Windows.Forms.Label label15;
         private System.Windows.Forms.Label MontoTotal;
-        private System.Windows.Forms.Label CantProductos;
+        private System.Windows.Forms.Label UnidadesVendidas;
         private System.Windows.Forms.Label CantVentas;
         private System.Windows.Forms.Label LMontoTotal;
-        private System.Windows.Forms.Label LCantProductos;
+        private System.Windows.Forms.Label LUnidadesVendidas;
         private System.Windows.Forms.Label LCantVentas;
         private System.Windows.Forms.Label LVentas;
         private System.Windows.Forms.Label LOtros;

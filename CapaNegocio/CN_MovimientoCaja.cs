@@ -67,6 +67,25 @@ namespace WindowsFormsApp1.CapaNegocio
             return 0;
         }
 
+        public Movimiento_caja Obtener_movimiento(int id_movimiento) 
+        {
+            using (var context = new MiDbContext()) 
+            {
+                MovimientoCajaDAO movimientoDAO = new MovimientoCajaDAO(context);
+                return movimientoDAO.GetMovimiento(id_movimiento);
+            }
+        }
+
+        public int Actualizar_movimiento(Movimiento_caja datos_modificados)
+        {
+            using (var context = new MiDbContext())
+            {
+                MovimientoCajaDAO movimientoDAO = new MovimientoCajaDAO(context);
+                movimientoDAO.UpdateMovimiento(datos_modificados);
+                return context.SaveChanges();
+            }
+        }
+
         public Dictionary<string, string> ValidarMovimiento(Movimiento_caja _movimiento)
         {
             this.validacion.Clear();

@@ -96,7 +96,7 @@ namespace WindowsFormsApp1.CapaPresentacion
         public void SetSuccesfulSale()
         {
             // Debemos dejar cargados el Resumen con todos los detalles que teniamos de la venta y nuestro ultimo producto.
-            this.loadResumen(this.carrito.Count - 1);
+            // this.loadResumen(this.carrito.Count);
 
             // Debemos dejar cargado el cliente.
             string identificacion = cliente_seleccionado_venta.persona.persona_fisica != null ? $"{cliente_seleccionado_venta.persona.persona_fisica.dni_persona}" : $"{cliente_seleccionado_venta.persona.persona_juridica.cuit}";
@@ -204,7 +204,6 @@ namespace WindowsFormsApp1.CapaPresentacion
             }
 
             CN_Producto producto = new CN_Producto();
-            decimal.TryParse(this.TBPrecio.Text, out decimal precio);
             int.TryParse(this.NUDCantidad.Text, out int cantidad);
 
             try
@@ -220,18 +219,19 @@ namespace WindowsFormsApp1.CapaPresentacion
                     item.id_producto = productoCargar.id_producto;
 
                     // Cargamos la canitdad dependiendo de si se cargo el precio o la cantidad
+                    /*
                     if (precio > 0 && cantidad == 0 && productoCargar.precio_venta > 0) 
                     { 
                         item.cantidad_producto = Convert.ToInt32(precio / productoCargar.precio_venta); 
                     }
+                    */
 
-                    if (precio == 0 && cantidad > 0 &&  productoCargar.stock_producto > 0)
-                    {
-                        item.cantidad_producto = Convert.ToInt32(this.NUDCantidad.Text);
-                    }
+                    // if (precio == 0 && cantidad > 0 &&  productoCargar.stock_producto > 0)
+                    item.cantidad_producto = Convert.ToInt32(this.NUDCantidad.Text);
+                    
 
                     // Realizamos una consullta al carrito para conocer si ya se encuentra un producto con dicho codigo en el carrito.
-                    int indice = this.carrito.FindIndex(d => d.id_producto == item.id_producto);
+                    int indice = this.carrito.FindIndex(d => d.id_producto == item.id_producto && d.precio_unitario == productoCargar.precio_venta);
 
                     if (indice > -1)
                     {
@@ -256,15 +256,16 @@ namespace WindowsFormsApp1.CapaPresentacion
                         item.precio_unitario = productoCargar.precio_venta;
 
                         // Como manejamos el subtotal en caso de que se cargue el precio directamente
+                        /*
                         if (precio > 0) 
                         {
                             item.subtotal = precio;
                         }
+                        */
 
-                        if (precio == 0)
-                        {
-                            item.subtotal = item.cantidad_producto * item.precio_unitario;
-                        }
+                        // if (precio == 0)
+                        item.subtotal = item.cantidad_producto * item.precio_unitario;
+                        
 
                         // Verificamos el stock.
                         if (item.cantidad_producto > productoCargar.stock_producto || item.cantidad_producto <= 0)
@@ -326,8 +327,6 @@ namespace WindowsFormsApp1.CapaPresentacion
                 {
                     this.carrito.RemoveAt(e.RowIndex);
                     this.loadCarrito();
-                   
-
                 }
             }
         }
@@ -800,6 +799,21 @@ namespace WindowsFormsApp1.CapaPresentacion
             return frm;
         }
 
+        public RegistrarPago DisplayFormRegistrarPago(Venta _venta)
+        {
+            Rectangle area = this.principal.GetAreaPContenido();
+
+            RegistrarPago frm = new RegistrarPago(_venta);
+
+            frm.StartPosition = FormStartPosition.Manual;
+            frm.Location = new Point(
+                area.Left + (area.Width - frm.Width) / 2,
+                area.Top + (area.Height - frm.Height) / 2
+            );
+
+            return frm;
+        }
+
         public GestionCajas DisplayFormGestionCajas()
         {
             Rectangle area = this.principal.GetAreaPContenido();
@@ -846,11 +860,11 @@ namespace WindowsFormsApp1.CapaPresentacion
             return frm;
         }
 
-        public RegistrarPago DisplayFormRegistrarPago(Venta _venta)
+        public Descuento DisplayFormDescuento()
         {
             Rectangle area = this.principal.GetAreaPContenido();
 
-            RegistrarPago frm = new RegistrarPago(_venta);
+            Descuento frm = new Descuento();
 
             frm.StartPosition = FormStartPosition.Manual;
             frm.Location = new Point(
@@ -924,6 +938,7 @@ namespace WindowsFormsApp1.CapaPresentacion
 
             return result;
         }
+         
 
         // Paneles en funcion del estado de caja.
         public void DisplayPanalCajaOn()
@@ -941,72 +956,25 @@ namespace WindowsFormsApp1.CapaPresentacion
         // Validaciones.
         private void NUDCantidad_Validating(object sender, EventArgs e)
         {
-            if (string.IsNullOrEmpty(this.TBPrecio.Text) && !string.IsNullOrEmpty(this.NUDCantidad.Text))
-            {
-                if (!int.TryParse(this.NUDCantidad.Text, out int cantidad))
-                {
-                    errorProvider1.SetError(this.NUDCantidad, "El campo Cantidad debe contener un valor numerico entero.");
-                    this.load_ErrorProviderCarrito = true;
-                }
-                else if (cantidad < 1)
-                {
-                    errorProvider1.SetError(this.NUDCantidad, "El campo Cantidad debe ser mayor a cero.");
-                    this.load_ErrorProviderCarrito = true;
-                }
-                else
-                {
-                    errorProvider1.SetError(this.NUDCantidad, "");
-                }
-            }
-
-            if (string.IsNullOrEmpty(this.TBPrecio.Text) && string.IsNullOrEmpty(this.NUDCantidad.Text))
+           
+            if (string.IsNullOrEmpty(this.NUDCantidad.Text))
             {
                 errorProvider1.SetError(this.NUDCantidad, "El campo Cantidad no puede estar vacio");
                 this.load_ErrorProviderCarrito = true;
             }
-
-            if (!string.IsNullOrEmpty(this.TBPrecio.Text) && !string.IsNullOrEmpty(this.NUDCantidad.Text))
+            else if (!int.TryParse(this.NUDCantidad.Text, out int cantidad))
             {
-                errorProvider1.SetError(this.NUDCantidad, "Debe seleccionar si cargar el Precio o la Cantidad");
+                errorProvider1.SetError(this.NUDCantidad, "El campo Cantidad debe contener un valor numerico entero.");
                 this.load_ErrorProviderCarrito = true;
             }
-        }
-
-        private void TBPrecio_Validating(object sender, EventArgs e)
-        {
-            if (string.IsNullOrEmpty(this.NUDCantidad.Text) && !string.IsNullOrEmpty(this.TBPrecio.Text))
+            else if (cantidad < 1)
             {
-                if (!decimal.TryParse(this.TBPrecio.Text, out decimal precio))
-                {
-                    errorProvider1.SetError(this.TBPrecio, "El campo Precio debe contener un valor numerico.");
-                    this.load_ErrorProviderCarrito = true;
-                }
-                else if (precio <= 0)
-                {
-                    errorProvider1.SetError(this.TBPrecio, "El campo Preciodebe ser mayor a cero.");
-                    this.load_ErrorProviderCarrito = true;
-                }
-                else if (decimal.Round(precio, 2) != precio)
-                {
-                    errorProvider1.SetError(this.TBPrecio, "El campo Precio solo puede contener hasta 2 decimales.");
-                    this.load_ErrorProviderCarrito = true;
-                }
-                else
-                {
-                    errorProvider1.SetError(this.TBPrecio, "");
-                }
-            }
-
-            if (string.IsNullOrEmpty(this.TBPrecio.Text) && string.IsNullOrEmpty(this.NUDCantidad.Text))
-            {
-                errorProvider1.SetError(this.TBPrecio, "El campo Precio no puede estar vacio");
+                errorProvider1.SetError(this.NUDCantidad, "El campo Cantidad debe ser mayor a cero.");
                 this.load_ErrorProviderCarrito = true;
             }
-
-            if (!string.IsNullOrEmpty(this.TBPrecio.Text) && !string.IsNullOrEmpty(this.NUDCantidad.Text))
+            else
             {
-                errorProvider1.SetError(this.TBPrecio, "Debe seleccionar si cargar el Precio o la Cantidad");
-                this.load_ErrorProviderCarrito = true;
+                errorProvider1.SetError(this.NUDCantidad, "");
             }
         }
 
@@ -1100,5 +1068,70 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.LoadReloj();
         }
 
+        private void Descuento_Click(object sender, EventArgs e)
+        {
+            Form formBG = this.DisplayFormBackGround();
+
+            // Para poder abrir el formulario de pago voy a tener que Cargar todos los elementos necesarios para la venta y proceder con una validacion de errorProvider.
+            Descuento modal = this.DisplayFormDescuento();
+           
+            modal.OnItemAgregado += (item) => 
+            {
+                try
+                {
+                    int cantidadEnCarrito = this.carrito
+                    .Where(d => d.id_producto == item.id_producto)
+                    .Sum(d => d.cantidad_producto);
+
+                    int cantidadTotalRequerida = cantidadEnCarrito + item.cantidad_producto;
+
+                    CN_Producto cn_producto = new CN_Producto();
+                    Producto producto_verificar = cn_producto.Get_Producto(item.id_producto);
+                    item.producto = producto_verificar;
+
+                    // Realizamos una consullta al carrito para conocer si ya se encuentra un producto con dicho codigo en el carrito.
+                    int indice = this.carrito.FindIndex(d => d.id_producto == item.id_producto && d.precio_unitario == item.precio_unitario);
+
+                    if (producto_verificar != null)
+                    {
+                        if (producto_verificar.stock_producto >= cantidadTotalRequerida)
+                        {
+                            if (indice > -1)
+                            {
+                                this.carrito[indice].cantidad_producto = this.carrito[indice].cantidad_producto + item.cantidad_producto;
+
+                                // Como manejamos el subtotal en caso de que se cargue el precio directamente
+                                this.carrito[indice].subtotal = this.carrito[indice].cantidad_producto * this.carrito[indice].precio_unitario;
+
+                                this.loadCarrito();
+                                this.loadResumen(indice);
+                            }
+                            else 
+                            { 
+                                this.carrito.Add(item);
+                                this.loadCarrito();
+                                this.loadResumen(this.carrito.Count - 1);
+                            }
+                        }
+                        else 
+                        {
+                            MessageBox.Show("El producto no cuenta con el stock suficiente.", "Stock insuficiente", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        }
+                    }
+
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"{ex.Message}", "Atencion.", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            };
+
+            formBG.Show();
+            modal.Owner = formBG;
+
+            modal.ShowDialog();
+
+            formBG.Dispose();
+        }
     }
 }

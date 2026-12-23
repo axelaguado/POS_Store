@@ -1,4 +1,5 @@
-﻿using iTextSharp.tool.xml.css;
+﻿using iTextSharp.text.pdf.codec.wmf;
+using iTextSharp.tool.xml.css;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -12,6 +13,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Windows.Forms.VisualStyles;
 using WindowsFormsApp1.CapaDatos;
 using WindowsFormsApp1.CapaEntidad;
 using WindowsFormsApp1.CapaNegocio;
@@ -32,22 +34,39 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.cts = new CancellationTokenSource();
             this.LoadInit();
             this.ConfigWindowState();
+            this.SetUpDGVPermisos();
         }
 
         private void LoadInit()
         {
             // Como el form se inicia mostrando el PDatosPFisica y hay cierto comportamiento con respecto a las validaciones
             // Establecemos 
-
             this.PDatosPJuridica.Enabled = false;
 
-            // Controlamos el btn actualizar.
+            // Controlamos el btn actualizar y reestablecer.
             this.BTNActualizar.Hide();
             this.BTNActualizar.Enabled = false;
 
+            this.BTNReestablecer.Hide();
+            this.BTNReestablecer.Enabled = false;
+
+            // Cargamos los datos de los combox box y dgv
             this.LoadTableClientes();
+            this.cargarElementosCB();
         }
-         
+
+        private void cargarElementosCB()
+        {
+            // Combo box piso y depto
+            this.CBPiso.Items.Add("PB");
+            for (int i = 0; i < 100; i++)
+            {
+                this.CBPiso.Items.Add(i + 1);
+                this.CBDepto.Items.Add(i + 1);
+            }
+
+        }
+
         private void LPFisica_Click(object sender, EventArgs e)
         {
             this.PDatosPJuridica.Hide();
@@ -225,31 +244,25 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.dataGridView1.Columns.Clear();
             this.dataGridView1.Rows.Clear();
 
-            _lista = cliente.GetClientes();
+            if (!this.principal.TipoUsuarioAutorizado())
+            {
+                _lista = cliente.GetClientesActivos();
+            }
+            else 
+            { 
+                _lista = cliente.GetClientes();
+            }
 
             dataGridView1.DataSource = this.LoadTable(_lista);
 
             dataGridView1.Columns["Estado"].Visible = false;
 
-            DataGridViewButtonColumn btnColumnEditar = new DataGridViewButtonColumn();
-            btnColumnEditar.Name = "CEditar";
-            btnColumnEditar.HeaderText = "Editar";
-            btnColumnEditar.Text = "Editar";
-            btnColumnEditar.UseColumnTextForButtonValue = true;
-            btnColumnEditar.FlatStyle = FlatStyle.Standard;
-            dataGridView1.Columns.Add(btnColumnEditar);
-            dataGridView1.Columns["CEditar"].HeaderCell.Style.BackColor = Color.Khaki;
-            dataGridView1.Columns["CEditar"].HeaderCell.Style.SelectionBackColor = Color.Khaki;
+            this.AddColumnEdit();
 
-            DataGridViewButtonColumn btnColumnEstado = new DataGridViewButtonColumn();
-            btnColumnEstado.Name = "CEstado";
-            btnColumnEstado.HeaderText = "Estado";  
-            btnColumnEstado.UseColumnTextForButtonValue = true;
-            btnColumnEstado.FlatStyle = FlatStyle.Standard;
-            btnColumnEstado.UseColumnTextForButtonValue = false; // Para poder modificar el texto.
-            dataGridView1.Columns.Add(btnColumnEstado);
-            dataGridView1.Columns["CEstado"].HeaderCell.Style.BackColor = Color.LightGray;
-            dataGridView1.Columns["CEstado"].HeaderCell.Style.SelectionBackColor = Color.LightGray; 
+            if (this.principal.TipoUsuarioAutorizado())
+            {
+                this.AddColumnState();
+            }
         }
 
         public void LoadTableClientes(List<ClienteDTO> lista)
@@ -262,6 +275,16 @@ namespace WindowsFormsApp1.CapaPresentacion
 
             dataGridView1.Columns["Estado"].Visible = false;
 
+            this.AddColumnEdit();
+
+            if (this.principal.TipoUsuarioAutorizado()) 
+            { 
+                this.AddColumnState();
+            }
+        }
+
+        private void AddColumnEdit() 
+        {
             DataGridViewButtonColumn btnColumnEditar = new DataGridViewButtonColumn();
             btnColumnEditar.Name = "CEditar";
             btnColumnEditar.HeaderText = "Editar";
@@ -271,7 +294,10 @@ namespace WindowsFormsApp1.CapaPresentacion
             dataGridView1.Columns.Add(btnColumnEditar);
             dataGridView1.Columns["CEditar"].HeaderCell.Style.BackColor = Color.Khaki;
             dataGridView1.Columns["CEditar"].HeaderCell.Style.SelectionBackColor = Color.Khaki;
+        }
 
+        private void AddColumnState()
+        {
             DataGridViewButtonColumn btnColumnEstado = new DataGridViewButtonColumn();
             btnColumnEstado.Name = "CEstado";
             btnColumnEstado.HeaderText = "Estado";
@@ -319,10 +345,7 @@ namespace WindowsFormsApp1.CapaPresentacion
 
             // Evitar clics en el encabezado.
             if (e.RowIndex < 0) return;
-
-            // Solo usuarios permitidos.
-            if (!this.principal.Autorizado()) return;
-
+             
             // Obtener el nombre de la columna clickeada
             string nombreColumna = dgt.Columns[e.ColumnIndex].Name;
              
@@ -388,8 +411,15 @@ namespace WindowsFormsApp1.CapaPresentacion
 
                             this.BTNRegistrar.Enabled = false;  
                             this.BTNRegistrar.Hide();
+
+                            this.BTNLimpiar.Enabled = false;
+                            this.BTNLimpiar.Hide();
+
                             this.BTNActualizar.Enabled = true;
-                            this.BTNActualizar.Show(); 
+                            this.BTNActualizar.Show();
+
+                            this.BTNReestablecer.Enabled = true;
+                            this.BTNReestablecer.Show();
                         }
                         else
                         {
@@ -489,8 +519,14 @@ namespace WindowsFormsApp1.CapaPresentacion
                     this.BTNActualizar.Hide();
                     this.BTNActualizar.Enabled = false;
 
+                    this.BTNReestablecer.Hide();
+                    this.BTNReestablecer.Enabled = false;
+
                     this.BTNRegistrar.Enabled = true;
-                    this.BTNRegistrar.Show(); 
+                    this.BTNRegistrar.Show();
+
+                    this.BTNLimpiar.Show();
+                    this.BTNLimpiar.Enabled = true;
 
                     this.limpiarForm();
                     this.LoadTableClientes(); 
@@ -674,11 +710,31 @@ namespace WindowsFormsApp1.CapaPresentacion
             _personaFisica.sexo = sexo;   
         }
 
+        private void SetUpDGVPermisos() 
+        {
+            if (!this.principal.TipoUsuarioAutorizado())
+            {
+                // this.dataGridView1.Columns["CEstado"].Visible = false;
+                this.LEstadoFiltrar.Visible = false;
+                this.CBEstado.Visible = false;
+
+                this.PEstadoFiltrar.Visible = false;
+            }
+            else 
+            {
+                this.dataGridView1.Columns["CEstado"].Visible = true;
+                this.LEstadoFiltrar.Visible = true;
+                this.CBEstado.Visible = true;
+            }
+
+
+        }
+
         private void TBBuscar_MouseClick(object sender, MouseEventArgs e)
         {
             System.Windows.Forms.TextBox textBox = sender as System.Windows.Forms.TextBox;
 
-            if (textBox.Text.Equals("Buscar por identificacion ..."))
+            if (textBox.Text.Equals("Buscar por identificacion, nombre o razon social ..."))
             {
                 textBox.Text = "";
             }
@@ -686,34 +742,77 @@ namespace WindowsFormsApp1.CapaPresentacion
 
         private async void TBBuscar_TextChanged(object sender, EventArgs e)
         {
+            await this.BusquedaClientesFIltrada();
+        }
+
+        private async void BTNFiltrar_Click(object sender, EventArgs e)
+        {
+            await this.BusquedaClientesFIltrada();
+        }
+
+        private async Task BusquedaClientesFIltrada() 
+        {
             cts.Cancel(); // Cancela la consulta anterior si aún está en proceso
             cts = new CancellationTokenSource(); // Crea un nuevo token de cancelación
             var token = cts.Token;
 
-            CN_Cliente cliente = new CN_Cliente(); 
+            CN_Cliente cliente = new CN_Cliente();
             List<ClienteDTO> lista = new List<ClienteDTO>();
 
-            if (!string.IsNullOrWhiteSpace(this.TBBuscar.Text))
+            string tipo_persona = string.Empty;
+            bool? estado = true;
+
+            bool filter_active_persona = !string.IsNullOrEmpty(this.CBPersona.Text) && !string.Equals(this.CBPersona.Text, "Todos") ? true : false;
+            bool filter_active_estado = false;
+
+            if (this.CBEstado.Visible)
             {
-                try
+                estado = null;
+                filter_active_estado = !string.IsNullOrEmpty(this.CBEstado.Text) && !string.Equals(this.CBEstado.Text, "Todos") ? true : false;
+            }
+
+            if (filter_active_persona)
+            {
+                tipo_persona = this.CBPersona.Text;
+            }
+
+            if (filter_active_estado)
+            {
+                estado = string.Equals(this.CBEstado.Text, "Activos") ? true : false;
+            }
+
+            try
+            {
+
+                if (!string.IsNullOrWhiteSpace(this.TBBuscar.Text) && !string.Equals(this.TBBuscar.Text, "Buscar por identificacion, nombre o razon social ..."))
                 {
-                    if (int.TryParse(this.TBBuscar.Text, out _))
+                    if (long.TryParse(this.TBBuscar.Text, out long identificacion))
                     {
-                        this.LoadTableClientes(await cliente.GetClientes_Identificacion(token, Convert.ToInt32(this.TBBuscar.Text))); 
-                    } 
+                        this.LoadTableClientes(await cliente.GetClientes_Identificacion(token, identificacion, tipo_persona, estado));
+                    }
+                    else
+                    {
+                        // se supone que va ser un string por nede estariamos buscando por razon social o nombre
+                        string nombre = this.TBBuscar.Text;
+                        this.LoadTableClientes(await cliente.GetClientes_NombreRazonSocial(token, nombre, tipo_persona, estado));
+                    }
                 }
-                catch (Exception) when (token.IsCancellationRequested)
+                else
                 {
-                    // Atrapa TaskCanceledException, EntityCommandExecutionException, SqlException...
-                    // CUALQUIER error que haya ocurrido porque ESTE token específico fue cancelado.
-                }
-                catch (Exception ex)
-                {
-                    // Solo llega acá si hubo un error REAL cuando el token NO fue cancelado.
-                    MessageBox.Show($"Error al buscar: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    this.LoadTableClientes(await cliente.GetClientes_NombreRazonSocial(token, string.Empty, tipo_persona, estado));
                 }
             }
-        } 
+            catch (Exception) when (token.IsCancellationRequested)
+            {
+                // Atrapa TaskCanceledException, EntityCommandExecutionException, SqlException...
+                // CUALQUIER error que haya ocurrido porque ESTE token específico fue cancelado.
+            }
+            catch (Exception ex)
+            {
+                // Solo llega acá si hubo un error REAL cuando el token NO fue cancelado.
+                MessageBox.Show($"Error al buscar: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
 
         // -------------- Validaciones -------------- 
         // Persona Fisica. 
@@ -1065,6 +1164,6 @@ namespace WindowsFormsApp1.CapaPresentacion
             }
         }
 
-        
+         
     }
 }

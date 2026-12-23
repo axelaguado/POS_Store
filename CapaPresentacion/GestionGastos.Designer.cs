@@ -29,12 +29,12 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
             this.panel1 = new System.Windows.Forms.Panel();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.panel7 = new System.Windows.Forms.Panel();
@@ -118,9 +118,10 @@
             this.panel1.BackColor = System.Drawing.Color.DarkSlateGray;
             this.panel1.Controls.Add(this.tableLayoutPanel1);
             this.panel1.Controls.Add(this.panel2);
-            this.panel1.Location = new System.Drawing.Point(12, 12);
+            this.panel1.Location = new System.Drawing.Point(18, 18);
+            this.panel1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(776, 476);
+            this.panel1.Size = new System.Drawing.Size(1164, 732);
             this.panel1.TabIndex = 0;
             // 
             // tableLayoutPanel1
@@ -134,13 +135,14 @@
             this.tableLayoutPanel1.Controls.Add(this.panel7, 0, 0);
             this.tableLayoutPanel1.Controls.Add(this.panel6, 0, 1);
             this.tableLayoutPanel1.Controls.Add(this.panel8, 1, 0);
-            this.tableLayoutPanel1.Location = new System.Drawing.Point(12, 39);
+            this.tableLayoutPanel1.Location = new System.Drawing.Point(18, 60);
+            this.tableLayoutPanel1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
             this.tableLayoutPanel1.RowCount = 2;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(761, 430);
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 31F));
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(1142, 662);
             this.tableLayoutPanel1.TabIndex = 1;
             // 
             // panel7
@@ -162,9 +164,10 @@
             this.panel7.Controls.Add(this.LPeriodo);
             this.panel7.Controls.Add(this.CBPeriodoAño);
             this.panel7.Controls.Add(this.CBPeriodoMes);
-            this.panel7.Location = new System.Drawing.Point(3, 3);
+            this.panel7.Location = new System.Drawing.Point(4, 5);
+            this.panel7.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.panel7.Name = "panel7";
-            this.panel7.Size = new System.Drawing.Size(298, 209);
+            this.panel7.Size = new System.Drawing.Size(448, 321);
             this.panel7.TabIndex = 0;
             // 
             // BTNActualizar
@@ -172,9 +175,10 @@
             this.BTNActualizar.BackColor = System.Drawing.Color.DarkTurquoise;
             this.BTNActualizar.FlatAppearance.BorderSize = 0;
             this.BTNActualizar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTNActualizar.Location = new System.Drawing.Point(170, 183);
+            this.BTNActualizar.Location = new System.Drawing.Point(255, 282);
+            this.BTNActualizar.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.BTNActualizar.Name = "BTNActualizar";
-            this.BTNActualizar.Size = new System.Drawing.Size(67, 23);
+            this.BTNActualizar.Size = new System.Drawing.Size(100, 35);
             this.BTNActualizar.TabIndex = 12;
             this.BTNActualizar.Text = "Actualizar";
             this.BTNActualizar.UseVisualStyleBackColor = false;
@@ -185,9 +189,10 @@
             this.BTNReestablecer.BackColor = System.Drawing.Color.DarkTurquoise;
             this.BTNReestablecer.FlatAppearance.BorderSize = 0;
             this.BTNReestablecer.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTNReestablecer.Location = new System.Drawing.Point(82, 183);
+            this.BTNReestablecer.Location = new System.Drawing.Point(123, 282);
+            this.BTNReestablecer.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.BTNReestablecer.Name = "BTNReestablecer";
-            this.BTNReestablecer.Size = new System.Drawing.Size(82, 23);
+            this.BTNReestablecer.Size = new System.Drawing.Size(123, 35);
             this.BTNReestablecer.TabIndex = 11;
             this.BTNReestablecer.Text = "Reestablecer";
             this.BTNReestablecer.UseVisualStyleBackColor = false;
@@ -198,9 +203,10 @@
             this.BTNAgregarGasto.BackColor = System.Drawing.Color.DarkTurquoise;
             this.BTNAgregarGasto.FlatAppearance.BorderSize = 0;
             this.BTNAgregarGasto.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTNAgregarGasto.Location = new System.Drawing.Point(170, 183);
+            this.BTNAgregarGasto.Location = new System.Drawing.Point(255, 282);
+            this.BTNAgregarGasto.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.BTNAgregarGasto.Name = "BTNAgregarGasto";
-            this.BTNAgregarGasto.Size = new System.Drawing.Size(67, 23);
+            this.BTNAgregarGasto.Size = new System.Drawing.Size(100, 35);
             this.BTNAgregarGasto.TabIndex = 10;
             this.BTNAgregarGasto.Text = "Agregar";
             this.BTNAgregarGasto.UseVisualStyleBackColor = false;
@@ -213,17 +219,19 @@
             this.panel4.BackColor = System.Drawing.Color.DarkTurquoise;
             this.panel4.Controls.Add(this.LRegistrarGasto);
             this.panel4.Location = new System.Drawing.Point(0, 0);
+            this.panel4.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(298, 30);
+            this.panel4.Size = new System.Drawing.Size(448, 46);
             this.panel4.TabIndex = 1;
             // 
             // LRegistrarGasto
             // 
             this.LRegistrarGasto.AutoSize = true;
             this.LRegistrarGasto.Font = new System.Drawing.Font("Tahoma", 9.25F);
-            this.LRegistrarGasto.Location = new System.Drawing.Point(3, 7);
+            this.LRegistrarGasto.Location = new System.Drawing.Point(4, 11);
+            this.LRegistrarGasto.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.LRegistrarGasto.Name = "LRegistrarGasto";
-            this.LRegistrarGasto.Size = new System.Drawing.Size(95, 16);
+            this.LRegistrarGasto.Size = new System.Drawing.Size(138, 23);
             this.LRegistrarGasto.TabIndex = 0;
             this.LRegistrarGasto.Text = "Registrar Gasto";
             // 
@@ -232,9 +240,10 @@
             this.BTNLimpiar.BackColor = System.Drawing.Color.DarkTurquoise;
             this.BTNLimpiar.FlatAppearance.BorderSize = 0;
             this.BTNLimpiar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTNLimpiar.Location = new System.Drawing.Point(97, 183);
+            this.BTNLimpiar.Location = new System.Drawing.Point(146, 282);
+            this.BTNLimpiar.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.BTNLimpiar.Name = "BTNLimpiar";
-            this.BTNLimpiar.Size = new System.Drawing.Size(67, 23);
+            this.BTNLimpiar.Size = new System.Drawing.Size(100, 35);
             this.BTNLimpiar.TabIndex = 9;
             this.BTNLimpiar.Text = "Limpiar";
             this.BTNLimpiar.UseVisualStyleBackColor = false;
@@ -246,9 +255,10 @@
             | System.Windows.Forms.AnchorStyles.Left)));
             this.LMonto.AutoSize = true;
             this.LMonto.ForeColor = System.Drawing.SystemColors.Control;
-            this.LMonto.Location = new System.Drawing.Point(6, 153);
+            this.LMonto.Location = new System.Drawing.Point(9, 235);
+            this.LMonto.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.LMonto.Name = "LMonto";
-            this.LMonto.Size = new System.Drawing.Size(55, 13);
+            this.LMonto.Size = new System.Drawing.Size(81, 20);
             this.LMonto.TabIndex = 8;
             this.LMonto.Text = "Monto ($):";
             // 
@@ -256,9 +266,10 @@
             // 
             this.TBDescripcion.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left)));
-            this.TBDescripcion.Location = new System.Drawing.Point(82, 115);
+            this.TBDescripcion.Location = new System.Drawing.Point(123, 177);
+            this.TBDescripcion.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.TBDescripcion.Name = "TBDescripcion";
-            this.TBDescripcion.Size = new System.Drawing.Size(200, 20);
+            this.TBDescripcion.Size = new System.Drawing.Size(298, 26);
             this.TBDescripcion.TabIndex = 7;
             this.TBDescripcion.Validating += new System.ComponentModel.CancelEventHandler(this.TBDescripcion_Validating);
             // 
@@ -266,9 +277,10 @@
             // 
             this.TBMonto.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left)));
-            this.TBMonto.Location = new System.Drawing.Point(82, 150);
+            this.TBMonto.Location = new System.Drawing.Point(123, 231);
+            this.TBMonto.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.TBMonto.Name = "TBMonto";
-            this.TBMonto.Size = new System.Drawing.Size(200, 20);
+            this.TBMonto.Size = new System.Drawing.Size(298, 26);
             this.TBMonto.TabIndex = 6;
             this.TBMonto.TextChanged += new System.EventHandler(this.TB_TextChanged);
             this.TBMonto.Validating += new System.ComponentModel.CancelEventHandler(this.TBMonto_Validating);
@@ -279,9 +291,10 @@
             | System.Windows.Forms.AnchorStyles.Left)));
             this.LDescipcion.AutoSize = true;
             this.LDescipcion.ForeColor = System.Drawing.SystemColors.Control;
-            this.LDescipcion.Location = new System.Drawing.Point(5, 118);
+            this.LDescipcion.Location = new System.Drawing.Point(8, 182);
+            this.LDescipcion.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.LDescipcion.Name = "LDescipcion";
-            this.LDescipcion.Size = new System.Drawing.Size(66, 13);
+            this.LDescipcion.Size = new System.Drawing.Size(96, 20);
             this.LDescipcion.TabIndex = 5;
             this.LDescipcion.Text = "Descripcion:";
             // 
@@ -290,9 +303,10 @@
             this.CBCategorias.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left)));
             this.CBCategorias.FormattingEnabled = true;
-            this.CBCategorias.Location = new System.Drawing.Point(82, 80);
+            this.CBCategorias.Location = new System.Drawing.Point(123, 123);
+            this.CBCategorias.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.CBCategorias.Name = "CBCategorias";
-            this.CBCategorias.Size = new System.Drawing.Size(200, 21);
+            this.CBCategorias.Size = new System.Drawing.Size(298, 28);
             this.CBCategorias.TabIndex = 4;
             this.CBCategorias.Validating += new System.ComponentModel.CancelEventHandler(this.CBCategorias_Validating);
             // 
@@ -302,9 +316,10 @@
             | System.Windows.Forms.AnchorStyles.Left)));
             this.LCategoria.AutoSize = true;
             this.LCategoria.ForeColor = System.Drawing.SystemColors.Control;
-            this.LCategoria.Location = new System.Drawing.Point(6, 83);
+            this.LCategoria.Location = new System.Drawing.Point(9, 128);
+            this.LCategoria.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.LCategoria.Name = "LCategoria";
-            this.LCategoria.Size = new System.Drawing.Size(55, 13);
+            this.LCategoria.Size = new System.Drawing.Size(82, 20);
             this.LCategoria.TabIndex = 3;
             this.LCategoria.Text = "Categoria:";
             // 
@@ -314,9 +329,10 @@
             | System.Windows.Forms.AnchorStyles.Left)));
             this.LPeriodo.AutoSize = true;
             this.LPeriodo.ForeColor = System.Drawing.SystemColors.Control;
-            this.LPeriodo.Location = new System.Drawing.Point(6, 48);
+            this.LPeriodo.Location = new System.Drawing.Point(9, 74);
+            this.LPeriodo.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.LPeriodo.Name = "LPeriodo";
-            this.LPeriodo.Size = new System.Drawing.Size(46, 13);
+            this.LPeriodo.Size = new System.Drawing.Size(67, 20);
             this.LPeriodo.TabIndex = 2;
             this.LPeriodo.Text = "Periodo:";
             // 
@@ -325,9 +341,10 @@
             this.CBPeriodoAño.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left)));
             this.CBPeriodoAño.FormattingEnabled = true;
-            this.CBPeriodoAño.Location = new System.Drawing.Point(185, 45);
+            this.CBPeriodoAño.Location = new System.Drawing.Point(278, 69);
+            this.CBPeriodoAño.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.CBPeriodoAño.Name = "CBPeriodoAño";
-            this.CBPeriodoAño.Size = new System.Drawing.Size(97, 21);
+            this.CBPeriodoAño.Size = new System.Drawing.Size(144, 28);
             this.CBPeriodoAño.TabIndex = 1;
             this.CBPeriodoAño.Validating += new System.ComponentModel.CancelEventHandler(this.CBPeriodoAño_Validating);
             // 
@@ -336,9 +353,10 @@
             this.CBPeriodoMes.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left)));
             this.CBPeriodoMes.FormattingEnabled = true;
-            this.CBPeriodoMes.Location = new System.Drawing.Point(82, 45);
+            this.CBPeriodoMes.Location = new System.Drawing.Point(123, 69);
+            this.CBPeriodoMes.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.CBPeriodoMes.Name = "CBPeriodoMes";
-            this.CBPeriodoMes.Size = new System.Drawing.Size(97, 21);
+            this.CBPeriodoMes.Size = new System.Drawing.Size(144, 28);
             this.CBPeriodoMes.TabIndex = 0;
             this.CBPeriodoMes.Validating += new System.ComponentModel.CancelEventHandler(this.CBPeriodoMes_Validating);
             // 
@@ -352,9 +370,10 @@
             this.panel6.Controls.Add(this.panel3);
             this.panel6.Controls.Add(this.TBNuevaCategoria);
             this.panel6.Controls.Add(this.label1);
-            this.panel6.Location = new System.Drawing.Point(3, 218);
+            this.panel6.Location = new System.Drawing.Point(4, 336);
+            this.panel6.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.panel6.Name = "panel6";
-            this.panel6.Size = new System.Drawing.Size(298, 209);
+            this.panel6.Size = new System.Drawing.Size(448, 321);
             this.panel6.TabIndex = 0;
             // 
             // DGVCategorias
@@ -371,37 +390,39 @@
             this.DGVCategorias.BackgroundColor = System.Drawing.Color.PaleTurquoise;
             this.DGVCategorias.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.DGVCategorias.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle10.BackColor = System.Drawing.Color.DarkTurquoise;
-            dataGridViewCellStyle10.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle10.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle10.SelectionBackColor = System.Drawing.Color.DarkTurquoise;
-            dataGridViewCellStyle10.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle10.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.DGVCategorias.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle10;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.DarkTurquoise;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.DarkTurquoise;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.DGVCategorias.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.DGVCategorias.ColumnHeadersHeight = 21;
             this.DGVCategorias.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.DGVCategorias.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.CCategoria,
             this.CEstado});
             this.DGVCategorias.EnableHeadersVisualStyles = false;
-            this.DGVCategorias.Location = new System.Drawing.Point(6, 79);
+            this.DGVCategorias.Location = new System.Drawing.Point(9, 122);
+            this.DGVCategorias.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.DGVCategorias.Name = "DGVCategorias";
-            dataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle11.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle11.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle11.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle11.SelectionBackColor = System.Drawing.Color.PaleTurquoise;
-            dataGridViewCellStyle11.SelectionForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle11.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.DGVCategorias.RowHeadersDefaultCellStyle = dataGridViewCellStyle11;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.PaleTurquoise;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.DGVCategorias.RowHeadersDefaultCellStyle = dataGridViewCellStyle2;
             this.DGVCategorias.RowHeadersVisible = false;
-            dataGridViewCellStyle12.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle12.SelectionBackColor = System.Drawing.Color.PaleTurquoise;
-            dataGridViewCellStyle12.SelectionForeColor = System.Drawing.SystemColors.ControlText;
-            this.DGVCategorias.RowsDefaultCellStyle = dataGridViewCellStyle12;
+            this.DGVCategorias.RowHeadersWidth = 62;
+            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.PaleTurquoise;
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.ControlText;
+            this.DGVCategorias.RowsDefaultCellStyle = dataGridViewCellStyle3;
             this.DGVCategorias.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.DGVCategorias.Size = new System.Drawing.Size(287, 127);
+            this.DGVCategorias.Size = new System.Drawing.Size(431, 194);
             this.DGVCategorias.TabIndex = 3;
             this.DGVCategorias.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DGVCategorias_CellContentClick);
             this.DGVCategorias.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dataGridView1_CellFormatting);
@@ -409,11 +430,13 @@
             // CCategoria
             // 
             this.CCategoria.HeaderText = "Categoria";
+            this.CCategoria.MinimumWidth = 8;
             this.CCategoria.Name = "CCategoria";
             // 
             // CEstado
             // 
             this.CEstado.HeaderText = "Estado";
+            this.CEstado.MinimumWidth = 8;
             this.CEstado.Name = "CEstado";
             // 
             // BTNAgregarCategoria
@@ -421,9 +444,10 @@
             this.BTNAgregarCategoria.BackColor = System.Drawing.Color.DarkTurquoise;
             this.BTNAgregarCategoria.FlatAppearance.BorderSize = 0;
             this.BTNAgregarCategoria.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTNAgregarCategoria.Location = new System.Drawing.Point(215, 51);
+            this.BTNAgregarCategoria.Location = new System.Drawing.Point(322, 78);
+            this.BTNAgregarCategoria.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.BTNAgregarCategoria.Name = "BTNAgregarCategoria";
-            this.BTNAgregarCategoria.Size = new System.Drawing.Size(67, 23);
+            this.BTNAgregarCategoria.Size = new System.Drawing.Size(100, 35);
             this.BTNAgregarCategoria.TabIndex = 2;
             this.BTNAgregarCategoria.Text = "Agregar";
             this.BTNAgregarCategoria.UseVisualStyleBackColor = false;
@@ -435,26 +459,29 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panel3.BackColor = System.Drawing.Color.DarkTurquoise;
             this.panel3.Controls.Add(this.LCategorias);
-            this.panel3.Location = new System.Drawing.Point(3, 0);
+            this.panel3.Location = new System.Drawing.Point(4, 0);
+            this.panel3.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(295, 30);
+            this.panel3.Size = new System.Drawing.Size(443, 46);
             this.panel3.TabIndex = 0;
             // 
             // LCategorias
             // 
             this.LCategorias.AutoSize = true;
             this.LCategorias.Font = new System.Drawing.Font("Tahoma", 9.25F);
-            this.LCategorias.Location = new System.Drawing.Point(3, 7);
+            this.LCategorias.Location = new System.Drawing.Point(4, 11);
+            this.LCategorias.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.LCategorias.Name = "LCategorias";
-            this.LCategorias.Size = new System.Drawing.Size(68, 16);
+            this.LCategorias.Size = new System.Drawing.Size(97, 23);
             this.LCategorias.TabIndex = 1;
             this.LCategorias.Text = "Categorias";
             // 
             // TBNuevaCategoria
             // 
-            this.TBNuevaCategoria.Location = new System.Drawing.Point(6, 53);
+            this.TBNuevaCategoria.Location = new System.Drawing.Point(9, 82);
+            this.TBNuevaCategoria.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.TBNuevaCategoria.Name = "TBNuevaCategoria";
-            this.TBNuevaCategoria.Size = new System.Drawing.Size(203, 20);
+            this.TBNuevaCategoria.Size = new System.Drawing.Size(302, 26);
             this.TBNuevaCategoria.TabIndex = 1;
             this.TBNuevaCategoria.Validating += new System.ComponentModel.CancelEventHandler(this.TBNuevaCategoria_Validating);
             // 
@@ -462,9 +489,10 @@
             // 
             this.label1.AutoSize = true;
             this.label1.ForeColor = System.Drawing.SystemColors.Control;
-            this.label1.Location = new System.Drawing.Point(5, 37);
+            this.label1.Location = new System.Drawing.Point(8, 57);
+            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(90, 13);
+            this.label1.Size = new System.Drawing.Size(131, 20);
             this.label1.TabIndex = 0;
             this.label1.Text = "Nueva Categoria:";
             // 
@@ -487,10 +515,11 @@
             this.panel8.Controls.Add(this.BTNFiltrar);
             this.panel8.Controls.Add(this.DGVGastos);
             this.panel8.Controls.Add(this.panel5);
-            this.panel8.Location = new System.Drawing.Point(307, 3);
+            this.panel8.Location = new System.Drawing.Point(460, 5);
+            this.panel8.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.panel8.Name = "panel8";
             this.tableLayoutPanel1.SetRowSpan(this.panel8, 2);
-            this.panel8.Size = new System.Drawing.Size(451, 424);
+            this.panel8.Size = new System.Drawing.Size(678, 652);
             this.panel8.TabIndex = 0;
             // 
             // BTNLimpiarFiltro
@@ -498,9 +527,10 @@
             this.BTNLimpiarFiltro.BackColor = System.Drawing.Color.Silver;
             this.BTNLimpiarFiltro.FlatAppearance.BorderSize = 0;
             this.BTNLimpiarFiltro.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTNLimpiarFiltro.Location = new System.Drawing.Point(372, 86);
+            this.BTNLimpiarFiltro.Location = new System.Drawing.Point(558, 132);
+            this.BTNLimpiarFiltro.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.BTNLimpiarFiltro.Name = "BTNLimpiarFiltro";
-            this.BTNLimpiarFiltro.Size = new System.Drawing.Size(57, 23);
+            this.BTNLimpiarFiltro.Size = new System.Drawing.Size(86, 35);
             this.BTNLimpiarFiltro.TabIndex = 16;
             this.BTNLimpiarFiltro.Text = "Limpiar";
             this.BTNLimpiarFiltro.UseVisualStyleBackColor = false;
@@ -510,9 +540,10 @@
             // 
             this.label7.AutoSize = true;
             this.label7.ForeColor = System.Drawing.SystemColors.Control;
-            this.label7.Location = new System.Drawing.Point(3, 91);
+            this.label7.Location = new System.Drawing.Point(4, 140);
+            this.label7.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(38, 13);
+            this.label7.Size = new System.Drawing.Size(56, 20);
             this.label7.TabIndex = 15;
             this.label7.Text = "Hasta:";
             // 
@@ -520,26 +551,29 @@
             // 
             this.label6.AutoSize = true;
             this.label6.ForeColor = System.Drawing.SystemColors.Control;
-            this.label6.Location = new System.Drawing.Point(3, 64);
+            this.label6.Location = new System.Drawing.Point(4, 98);
+            this.label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(41, 13);
+            this.label6.Size = new System.Drawing.Size(60, 20);
             this.label6.TabIndex = 14;
             this.label6.Text = "Desde:";
             // 
             // CBHastaPeriodoAño
             // 
             this.CBHastaPeriodoAño.FormattingEnabled = true;
-            this.CBHastaPeriodoAño.Location = new System.Drawing.Point(121, 88);
+            this.CBHastaPeriodoAño.Location = new System.Drawing.Point(182, 135);
+            this.CBHastaPeriodoAño.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.CBHastaPeriodoAño.Name = "CBHastaPeriodoAño";
-            this.CBHastaPeriodoAño.Size = new System.Drawing.Size(65, 21);
+            this.CBHastaPeriodoAño.Size = new System.Drawing.Size(96, 28);
             this.CBHastaPeriodoAño.TabIndex = 13;
             // 
             // CBHastaPeriodoMes
             // 
             this.CBHastaPeriodoMes.FormattingEnabled = true;
-            this.CBHastaPeriodoMes.Location = new System.Drawing.Point(50, 88);
+            this.CBHastaPeriodoMes.Location = new System.Drawing.Point(75, 135);
+            this.CBHastaPeriodoMes.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.CBHastaPeriodoMes.Name = "CBHastaPeriodoMes";
-            this.CBHastaPeriodoMes.Size = new System.Drawing.Size(65, 21);
+            this.CBHastaPeriodoMes.Size = new System.Drawing.Size(96, 28);
             this.CBHastaPeriodoMes.TabIndex = 12;
             // 
             // tableLayoutPanel2
@@ -552,12 +586,13 @@
             this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel2.Controls.Add(this.panel9, 0, 0);
             this.tableLayoutPanel2.Controls.Add(this.panel10, 1, 0);
-            this.tableLayoutPanel2.Location = new System.Drawing.Point(6, 361);
+            this.tableLayoutPanel2.Location = new System.Drawing.Point(9, 555);
+            this.tableLayoutPanel2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.tableLayoutPanel2.Name = "tableLayoutPanel2";
             this.tableLayoutPanel2.RowCount = 1;
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 60F));
-            this.tableLayoutPanel2.Size = new System.Drawing.Size(445, 60);
+            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 92F));
+            this.tableLayoutPanel2.Size = new System.Drawing.Size(670, 92);
             this.tableLayoutPanel2.TabIndex = 11;
             // 
             // panel9
@@ -567,9 +602,10 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panel9.Controls.Add(this.LTotalPeriodoActual);
             this.panel9.Controls.Add(this.LGastoPeriodoActual);
-            this.panel9.Location = new System.Drawing.Point(3, 3);
+            this.panel9.Location = new System.Drawing.Point(4, 5);
+            this.panel9.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.panel9.Name = "panel9";
-            this.panel9.Size = new System.Drawing.Size(216, 54);
+            this.panel9.Size = new System.Drawing.Size(327, 82);
             this.panel9.TabIndex = 0;
             // 
             // LTotalPeriodoActual
@@ -577,9 +613,10 @@
             this.LTotalPeriodoActual.AutoSize = true;
             this.LTotalPeriodoActual.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LTotalPeriodoActual.ForeColor = System.Drawing.SystemColors.Control;
-            this.LTotalPeriodoActual.Location = new System.Drawing.Point(52, 30);
+            this.LTotalPeriodoActual.Location = new System.Drawing.Point(78, 46);
+            this.LTotalPeriodoActual.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.LTotalPeriodoActual.Name = "LTotalPeriodoActual";
-            this.LTotalPeriodoActual.Size = new System.Drawing.Size(45, 16);
+            this.LTotalPeriodoActual.Size = new System.Drawing.Size(68, 24);
             this.LTotalPeriodoActual.TabIndex = 2;
             this.LTotalPeriodoActual.Text = "$ - - -";
             // 
@@ -588,9 +625,10 @@
             this.LGastoPeriodoActual.AutoSize = true;
             this.LGastoPeriodoActual.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LGastoPeriodoActual.ForeColor = System.Drawing.SystemColors.Control;
-            this.LGastoPeriodoActual.Location = new System.Drawing.Point(3, 5);
+            this.LGastoPeriodoActual.Location = new System.Drawing.Point(4, 8);
+            this.LGastoPeriodoActual.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.LGastoPeriodoActual.Name = "LGastoPeriodoActual";
-            this.LGastoPeriodoActual.Size = new System.Drawing.Size(181, 16);
+            this.LGastoPeriodoActual.Size = new System.Drawing.Size(277, 24);
             this.LGastoPeriodoActual.TabIndex = 1;
             this.LGastoPeriodoActual.Text = "Gasto total periodo actual:";
             // 
@@ -601,9 +639,10 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panel10.Controls.Add(this.LTotalFiltrado);
             this.panel10.Controls.Add(this.LGastoPeriodoFiltrado);
-            this.panel10.Location = new System.Drawing.Point(225, 3);
+            this.panel10.Location = new System.Drawing.Point(339, 5);
+            this.panel10.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.panel10.Name = "panel10";
-            this.panel10.Size = new System.Drawing.Size(217, 54);
+            this.panel10.Size = new System.Drawing.Size(327, 82);
             this.panel10.TabIndex = 1;
             // 
             // LTotalFiltrado
@@ -611,9 +650,10 @@
             this.LTotalFiltrado.AutoSize = true;
             this.LTotalFiltrado.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LTotalFiltrado.ForeColor = System.Drawing.SystemColors.Control;
-            this.LTotalFiltrado.Location = new System.Drawing.Point(52, 30);
+            this.LTotalFiltrado.Location = new System.Drawing.Point(78, 46);
+            this.LTotalFiltrado.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.LTotalFiltrado.Name = "LTotalFiltrado";
-            this.LTotalFiltrado.Size = new System.Drawing.Size(45, 16);
+            this.LTotalFiltrado.Size = new System.Drawing.Size(68, 24);
             this.LTotalFiltrado.TabIndex = 2;
             this.LTotalFiltrado.Text = "$ - - -";
             // 
@@ -622,27 +662,30 @@
             this.LGastoPeriodoFiltrado.AutoSize = true;
             this.LGastoPeriodoFiltrado.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LGastoPeriodoFiltrado.ForeColor = System.Drawing.SystemColors.Control;
-            this.LGastoPeriodoFiltrado.Location = new System.Drawing.Point(3, 5);
+            this.LGastoPeriodoFiltrado.Location = new System.Drawing.Point(4, 8);
+            this.LGastoPeriodoFiltrado.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.LGastoPeriodoFiltrado.Name = "LGastoPeriodoFiltrado";
-            this.LGastoPeriodoFiltrado.Size = new System.Drawing.Size(188, 16);
+            this.LGastoPeriodoFiltrado.Size = new System.Drawing.Size(289, 24);
             this.LGastoPeriodoFiltrado.TabIndex = 0;
             this.LGastoPeriodoFiltrado.Text = "Gasto total periodo filtrado:";
             // 
             // CBFiltroCategoria
             // 
             this.CBFiltroCategoria.FormattingEnabled = true;
-            this.CBFiltroCategoria.Location = new System.Drawing.Point(220, 56);
+            this.CBFiltroCategoria.Location = new System.Drawing.Point(330, 86);
+            this.CBFiltroCategoria.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.CBFiltroCategoria.Name = "CBFiltroCategoria";
-            this.CBFiltroCategoria.Size = new System.Drawing.Size(124, 21);
+            this.CBFiltroCategoria.Size = new System.Drawing.Size(184, 28);
             this.CBFiltroCategoria.TabIndex = 10;
             // 
             // label3
             // 
             this.label3.AutoSize = true;
             this.label3.ForeColor = System.Drawing.SystemColors.Control;
-            this.label3.Location = new System.Drawing.Point(217, 33);
+            this.label3.Location = new System.Drawing.Point(326, 51);
+            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(55, 13);
+            this.label3.Size = new System.Drawing.Size(82, 20);
             this.label3.TabIndex = 9;
             this.label3.Text = "Categoria:";
             // 
@@ -650,26 +693,29 @@
             // 
             this.label2.AutoSize = true;
             this.label2.ForeColor = System.Drawing.SystemColors.Control;
-            this.label2.Location = new System.Drawing.Point(50, 33);
+            this.label2.Location = new System.Drawing.Point(75, 51);
+            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(46, 13);
+            this.label2.Size = new System.Drawing.Size(67, 20);
             this.label2.TabIndex = 8;
             this.label2.Text = "Periodo:";
             // 
             // CBDesdePeriodoAño
             // 
             this.CBDesdePeriodoAño.FormattingEnabled = true;
-            this.CBDesdePeriodoAño.Location = new System.Drawing.Point(121, 56);
+            this.CBDesdePeriodoAño.Location = new System.Drawing.Point(182, 86);
+            this.CBDesdePeriodoAño.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.CBDesdePeriodoAño.Name = "CBDesdePeriodoAño";
-            this.CBDesdePeriodoAño.Size = new System.Drawing.Size(65, 21);
+            this.CBDesdePeriodoAño.Size = new System.Drawing.Size(96, 28);
             this.CBDesdePeriodoAño.TabIndex = 7;
             // 
             // CBDesdePeriodoMes
             // 
             this.CBDesdePeriodoMes.FormattingEnabled = true;
-            this.CBDesdePeriodoMes.Location = new System.Drawing.Point(50, 56);
+            this.CBDesdePeriodoMes.Location = new System.Drawing.Point(75, 86);
+            this.CBDesdePeriodoMes.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.CBDesdePeriodoMes.Name = "CBDesdePeriodoMes";
-            this.CBDesdePeriodoMes.Size = new System.Drawing.Size(65, 21);
+            this.CBDesdePeriodoMes.Size = new System.Drawing.Size(96, 28);
             this.CBDesdePeriodoMes.TabIndex = 6;
             // 
             // BTNFiltrar
@@ -677,9 +723,10 @@
             this.BTNFiltrar.BackColor = System.Drawing.Color.Silver;
             this.BTNFiltrar.FlatAppearance.BorderSize = 0;
             this.BTNFiltrar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTNFiltrar.Location = new System.Drawing.Point(372, 54);
+            this.BTNFiltrar.Location = new System.Drawing.Point(558, 83);
+            this.BTNFiltrar.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.BTNFiltrar.Name = "BTNFiltrar";
-            this.BTNFiltrar.Size = new System.Drawing.Size(57, 23);
+            this.BTNFiltrar.Size = new System.Drawing.Size(86, 35);
             this.BTNFiltrar.TabIndex = 5;
             this.BTNFiltrar.Text = "Filtrar";
             this.BTNFiltrar.UseVisualStyleBackColor = false;
@@ -699,14 +746,14 @@
             this.DGVGastos.BackgroundColor = System.Drawing.Color.PaleTurquoise;
             this.DGVGastos.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.DGVGastos.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle7.BackColor = System.Drawing.Color.DarkTurquoise;
-            dataGridViewCellStyle7.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle7.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.Color.DarkTurquoise;
-            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.DGVGastos.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = System.Drawing.Color.DarkTurquoise;
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.DarkTurquoise;
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.DGVGastos.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
             this.DGVGastos.ColumnHeadersHeight = 21;
             this.DGVGastos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.DGVGastos.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -716,23 +763,25 @@
             this.CMonto,
             this.dataGridViewTextBoxColumn2});
             this.DGVGastos.EnableHeadersVisualStyles = false;
-            this.DGVGastos.Location = new System.Drawing.Point(6, 115);
+            this.DGVGastos.Location = new System.Drawing.Point(9, 177);
+            this.DGVGastos.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.DGVGastos.Name = "DGVGastos";
-            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle8.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle8.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle8.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle8.SelectionBackColor = System.Drawing.Color.PaleTurquoise;
-            dataGridViewCellStyle8.SelectionForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.DGVGastos.RowHeadersDefaultCellStyle = dataGridViewCellStyle8;
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle5.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.Color.PaleTurquoise;
+            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.DGVGastos.RowHeadersDefaultCellStyle = dataGridViewCellStyle5;
             this.DGVGastos.RowHeadersVisible = false;
-            dataGridViewCellStyle9.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle9.SelectionBackColor = System.Drawing.Color.PaleTurquoise;
-            dataGridViewCellStyle9.SelectionForeColor = System.Drawing.SystemColors.ControlText;
-            this.DGVGastos.RowsDefaultCellStyle = dataGridViewCellStyle9;
+            this.DGVGastos.RowHeadersWidth = 62;
+            dataGridViewCellStyle6.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.Color.PaleTurquoise;
+            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.ControlText;
+            this.DGVGastos.RowsDefaultCellStyle = dataGridViewCellStyle6;
             this.DGVGastos.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.DGVGastos.Size = new System.Drawing.Size(445, 243);
+            this.DGVGastos.Size = new System.Drawing.Size(670, 374);
             this.DGVGastos.TabIndex = 4;
             this.DGVGastos.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellClick);
             this.DGVGastos.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dataGridView1_CellFormatting);
@@ -740,26 +789,31 @@
             // CPeriodo
             // 
             this.CPeriodo.HeaderText = "Periodo";
+            this.CPeriodo.MinimumWidth = 8;
             this.CPeriodo.Name = "CPeriodo";
             // 
             // dataGridViewTextBoxColumn1
             // 
             this.dataGridViewTextBoxColumn1.HeaderText = "Categoria";
+            this.dataGridViewTextBoxColumn1.MinimumWidth = 8;
             this.dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
             // 
             // CDescripcion
             // 
             this.CDescripcion.HeaderText = "Descripcion";
+            this.CDescripcion.MinimumWidth = 8;
             this.CDescripcion.Name = "CDescripcion";
             // 
             // CMonto
             // 
             this.CMonto.HeaderText = "Monto";
+            this.CMonto.MinimumWidth = 8;
             this.CMonto.Name = "CMonto";
             // 
             // dataGridViewTextBoxColumn2
             // 
             this.dataGridViewTextBoxColumn2.HeaderText = "Estado";
+            this.dataGridViewTextBoxColumn2.MinimumWidth = 8;
             this.dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
             // 
             // panel5
@@ -769,17 +823,19 @@
             this.panel5.BackColor = System.Drawing.Color.DarkTurquoise;
             this.panel5.Controls.Add(this.LGastos);
             this.panel5.Location = new System.Drawing.Point(0, 0);
+            this.panel5.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(451, 30);
+            this.panel5.Size = new System.Drawing.Size(678, 46);
             this.panel5.TabIndex = 0;
             // 
             // LGastos
             // 
             this.LGastos.AutoSize = true;
             this.LGastos.Font = new System.Drawing.Font("Tahoma", 9.25F);
-            this.LGastos.Location = new System.Drawing.Point(3, 7);
+            this.LGastos.Location = new System.Drawing.Point(4, 11);
+            this.LGastos.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.LGastos.Name = "LGastos";
-            this.LGastos.Size = new System.Drawing.Size(93, 16);
+            this.LGastos.Size = new System.Drawing.Size(135, 23);
             this.LGastos.TabIndex = 2;
             this.LGastos.Text = "Lista de Gastos";
             // 
@@ -790,17 +846,19 @@
             this.panel2.BackColor = System.Drawing.Color.DarkTurquoise;
             this.panel2.Controls.Add(this.LTItulo);
             this.panel2.Location = new System.Drawing.Point(0, 0);
+            this.panel2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(776, 33);
+            this.panel2.Size = new System.Drawing.Size(1164, 51);
             this.panel2.TabIndex = 0;
             // 
             // LTItulo
             // 
             this.LTItulo.AutoSize = true;
             this.LTItulo.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.LTItulo.Location = new System.Drawing.Point(3, 8);
+            this.LTItulo.Location = new System.Drawing.Point(4, 12);
+            this.LTItulo.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.LTItulo.Name = "LTItulo";
-            this.LTItulo.Size = new System.Drawing.Size(106, 18);
+            this.LTItulo.Size = new System.Drawing.Size(161, 28);
             this.LTItulo.TabIndex = 0;
             this.LTItulo.Text = "Gestion Gastos";
             // 
@@ -810,14 +868,15 @@
             // 
             // GestionGastos
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
             this.AutoScrollMinSize = new System.Drawing.Size(776, 476);
             this.BackColor = System.Drawing.Color.DimGray;
-            this.ClientSize = new System.Drawing.Size(800, 500);
+            this.ClientSize = new System.Drawing.Size(1200, 769);
             this.Controls.Add(this.panel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "GestionGastos";
             this.Text = "GestionGastos";
             this.panel1.ResumeLayout(false);

@@ -78,6 +78,168 @@ namespace WindowsFormsApp1.CapaDatos
             }
         }
 
+        // Restore con copia temp para evitar errores de permisos de widnows
+        public void RestoreConPermisos(string rutaBak, int posicionFile = 1)
+        {
+            string nombreBaseDestino = "db_distribucion";
+
+            // 1. Cambiamos la conexión a 'master' para no bloquear la base que vamos a restaurar
+            var builder = new SqlConnectionStringBuilder(this.context.Database.Connection.ConnectionString)
+            {
+                InitialCatalog = "master"
+            };
+
+            using (SqlConnection conexion = new SqlConnection(builder.ConnectionString))
+            {
+                conexion.Open();
+
+                // Creamos la copia temporal en esa carpeta segura
+                string carpetaPublica = Environment.GetFolderPath(Environment.SpecialFolder.CommonDocuments);
+                string rutaTemporal = Path.Combine(carpetaPublica, $"temp_restore_{Guid.NewGuid()}.bak");
+                File.Copy(rutaBak, rutaTemporal, true);
+
+                try
+                {
+                    // 3. Leemos los nombres lógicos internos del archivo .bak temporal (Data y Log)
+                    string logicalData = "";
+                    string logicalLog = "";
+
+                    using (SqlCommand cmdFileList = new SqlCommand("RESTORE FILELISTONLY FROM DISK = @RutaBak;", conexion))
+                    {
+                        cmdFileList.Parameters.Add("@RutaBak", SqlDbType.NVarChar, 500).Value = rutaTemporal;
+
+                        using (SqlDataReader reader = cmdFileList.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                string tipo = reader["Type"].ToString(); // 'D' = Data (.mdf), 'L' = Log (.ldf)
+                                string nombreLogico = reader["LogicalName"].ToString();
+
+                                if (tipo == "D") logicalData = nombreLogico;
+                                else if (tipo == "L") logicalLog = nombreLogico;
+                            }
+                        }
+                    }
+
+                    // 4. Verificamos si la base de datos ya existe en este servidor y obtenemos sus rutas físicas
+                    string rutaMdfDestino = "";
+                    string rutaLdfDestino = "";
+                    bool baseExiste = false;
+
+                    string queryRutasActuales = @"
+                        SELECT type_desc, physical_name 
+                        FROM sys.master_files 
+                        WHERE database_id = DB_ID(@NombreBD);";
+
+                    using (SqlCommand cmdRutas = new SqlCommand(queryRutasActuales, conexion))
+                    {
+                        cmdRutas.Parameters.Add("@NombreBD", SqlDbType.NVarChar, 128).Value = nombreBaseDestino;
+
+                        using (SqlDataReader reader = cmdRutas.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                baseExiste = true;
+                                string tipo = reader["type_desc"].ToString(); // 'ROWS' (.mdf) o 'LOG' (.ldf)
+                                string rutaFisica = reader["physical_name"].ToString();
+
+                                if (tipo == "ROWS") rutaMdfDestino = rutaFisica;
+                                else if (tipo == "LOG") rutaLdfDestino = rutaFisica;
+                            }
+                        }
+                    }
+
+                    // 5. Si la base NO existe (instalación nueva), usamos las carpetas por defecto del servidor
+                    if (!baseExiste)
+                    {
+                        string queryDefaultPaths = @"
+                            SELECT 
+                            SERVERPROPERTY('InstanceDefaultDataPath'), 
+                            SERVERPROPERTY('InstanceDefaultLogPath');";
+
+                        using (SqlCommand cmdDefaults = new SqlCommand(queryDefaultPaths, conexion))
+                        using (SqlDataReader reader = cmdDefaults.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                string dirData = reader[0].ToString();
+                                string dirLog = reader[1].ToString();
+
+                                rutaMdfDestino = Path.Combine(dirData, $"{nombreBaseDestino}.mdf");
+                                rutaLdfDestino = Path.Combine(dirLog, $"{nombreBaseDestino}_log.ldf");
+                            }
+                        }
+                    }
+
+                    // 6. Construimos y ejecutamos el Restore con cierre de conexiones activas
+                    StringBuilder queryRestore = new StringBuilder();
+
+                    if (baseExiste)
+                    {
+                        queryRestore.AppendLine($@"
+                        BEGIN TRY
+                            ALTER DATABASE [{nombreBaseDestino}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+
+                            RESTORE DATABASE [{nombreBaseDestino}]
+                             FROM DISK = @RutaBak
+                             WITH FILE = @Posicion,
+                             MOVE @LogicalData TO @RutaMdf,
+                             MOVE @LogicalLog  TO @RutaLdf,
+                             REPLACE,
+                             RECOVERY,
+                             STATS = 10;
+
+                            ALTER DATABASE [{nombreBaseDestino}] SET MULTI_USER;
+                        END TRY
+                        BEGIN CATCH
+                            IF EXISTS (SELECT 1 FROM sys.databases WHERE name = '{nombreBaseDestino}' AND user_access_desc = 'SINGLE_USER')
+                                ALTER DATABASE [{nombreBaseDestino}] SET MULTI_USER;
+                                THROW;
+                        END CATCH;");
+                    }
+                    else
+                    {
+                        queryRestore.AppendLine($@"
+                            RESTORE DATABASE [{nombreBaseDestino}]
+                            FROM DISK = @RutaBak
+                            WITH FILE = @Posicion,
+                            MOVE @LogicalData TO @RutaMdf,
+                            MOVE @LogicalLog  TO @RutaLdf,
+                            REPLACE,
+                            RECOVERY,
+                            STATS = 10;");
+                    }
+
+                    using (SqlCommand cmdRestore = new SqlCommand(queryRestore.ToString(), conexion))
+                    {
+                        cmdRestore.CommandType = CommandType.Text;
+                        cmdRestore.CommandTimeout = 0;
+
+                        cmdRestore.Parameters.Add("@RutaBak", SqlDbType.NVarChar, 500).Value = rutaTemporal;
+                        cmdRestore.Parameters.Add("@Posicion", SqlDbType.Int).Value = posicionFile;
+                        cmdRestore.Parameters.Add("@LogicalData", SqlDbType.NVarChar, 128).Value = logicalData;
+                        cmdRestore.Parameters.Add("@RutaMdf", SqlDbType.NVarChar, 500).Value = rutaMdfDestino;
+                        cmdRestore.Parameters.Add("@LogicalLog", SqlDbType.NVarChar, 128).Value = logicalLog;
+                        cmdRestore.Parameters.Add("@RutaLdf", SqlDbType.NVarChar, 500).Value = rutaLdfDestino;
+
+                        cmdRestore.ExecuteNonQuery();
+
+                        SqlConnection.ClearAllPools();
+                    }
+                }
+                finally
+                {
+                    // 7. Eliminamos siempre el archivo temporal al finalizar
+                    if (File.Exists(rutaTemporal))
+                    {
+                        File.Delete(rutaTemporal);
+                    }
+                }
+            }
+        }
+
+
+
         // RESTORE con reubicacion
         public void Restore(string rutaBak, int posicionFile = 1)
         {

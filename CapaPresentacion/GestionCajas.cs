@@ -24,23 +24,23 @@ namespace WindowsFormsApp1.CapaPresentacion
         public GestionCajas(GestionVentas _actual)
         {
             InitializeComponent();
-            this.cts = new CancellationTokenSource();   
+            this.cts = new CancellationTokenSource();
             this.actual = _actual;
             this.LoadInit();
         }
 
-        public async void LoadInit() 
+        public async void LoadInit()
         {
             this.cts.Cancel();
             this.cts = new CancellationTokenSource();
             var token = this.cts.Token;
 
             CN_Caja cn_caja = new CN_Caja();
-            List<Caja> cajas = new List<Caja>();    
+            List<Caja> cajas = new List<Caja>();
 
             try
             {
-                cajas = await cn_caja.ObtenerCajas(token, DateTime.Now, string.Empty);
+                cajas = await cn_caja.ObtenerCajas(token, string.Empty, DateTime.Now, null);
                 this.SetUpDGVCajas(cajas);
                 this.LoadPanelInfo(cajas);
             }
@@ -50,11 +50,12 @@ namespace WindowsFormsApp1.CapaPresentacion
             }
         }
 
-        public void LoadPanelInfo(List<Caja> cajas) 
+        public void LoadPanelInfo(List<Caja> cajas)
         {
             if (cajas == null || cajas.Count == 0) return;
 
-            List<Venta> ventas = cajas.SelectMany(c => c.ventas).ToList();
+            // List<Venta> ventas = cajas.SelectMany(c => c.ventas).ToList();
+            List<Venta> ventas = cajas.SelectMany(c => c.ventas).Where(v => v.estado_venta == true).ToList();
             List<Detalle_venta> detalles = ventas.SelectMany(v => v.detalles).ToList();
 
             //Ventas
@@ -75,7 +76,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.LVCerradas.Text = cerradas.ToString();
         }
 
-        public object LoadCajas(List<Caja> cajas) 
+        public object LoadCajas(List<Caja> cajas)
         {
             CN_Caja cn_caja = new CN_Caja();
 
@@ -86,39 +87,39 @@ namespace WindowsFormsApp1.CapaPresentacion
                 Apertura = caja.fecha_apertura.ToShortDateString() + " - " + caja.fecha_apertura.ToShortTimeString(),
                 Estado = caja.estado_caja == true ? "Abierta" : "Cerrada",
                 EfectivoApertura = "$ " + caja.saldo_inicial,
-                EfectivoActual = "$ " + (caja.saldo_inicial + caja.ventas.SelectMany(v => v.pagos).Where(p => p.metodo.descripcion_metodo == "Efectivo").Sum(p => p.importe_pago) + cn_caja.ObtenerImporteIngresos(caja) - cn_caja.ObtenerMontoEgresos(caja) - cn_caja.ObtenerMontoVueltos(caja)),
-                Ventas = "$ " + caja.ventas.Sum(v => v.monto_venta),
-                Ganancias = "$ " + ( caja.ventas.SelectMany(v => v.detalles).Sum(d => d.subtotal) - caja.ventas.SelectMany(v => v.detalles).Sum(d => (d.precio_costo * d.cantidad_producto))),
+                EfectivoActual = "$ " + (caja.saldo_inicial + cn_caja.ObtenerImportePagosEfectivo(caja) + cn_caja.ObtenerImporteIngresos(caja) - cn_caja.ObtenerMontoEgresos(caja)),
+                Ventas = "$ " + caja.ventas.Where(v => v.estado_venta == true).Sum(v => v.monto_venta),
+                Ganancias = "$ " + (caja.ventas.Where(v => v.estado_venta == true).SelectMany(v => v.detalles).Sum(d => d.subtotal) - caja.ventas.Where(v => v.estado_venta == true).SelectMany(v => v.detalles).Sum(d => (d.precio_costo * d.cantidad_producto))),
             }).ToList();
 
             return tabla;
         }
-         
+
         public void SetUpDGVCajas(List<Caja> cajas)
-        { 
+        {
             this.DGVCajas.DataSource = null;
             this.DGVCajas.Columns.Clear();
             this.DGVCajas.Rows.Clear();
 
             this.DGVCajas.DataSource = LoadCajas(cajas);
 
-            DataGridViewButtonColumn btnColumnCancelar = new DataGridViewButtonColumn();
-            btnColumnCancelar.Name = "CAccion";
-            btnColumnCancelar.HeaderText = "Accion";
-            btnColumnCancelar.Text = "Accion";
-            btnColumnCancelar.UseColumnTextForButtonValue = true;
-            btnColumnCancelar.FlatStyle = FlatStyle.Standard;
-            this.DGVCajas.Columns.Add(btnColumnCancelar);
-            this.DGVCajas.Columns["CAccion"].HeaderCell.Style.BackColor = Color.LightCoral;
-            this.DGVCajas.Columns["CAccion"].HeaderCell.Style.SelectionBackColor = Color.LightCoral; 
+            DataGridViewButtonColumn btnColumnResumen = new DataGridViewButtonColumn();
+            btnColumnResumen.Name = "CResumen";
+            btnColumnResumen.HeaderText = "Resumen";
+            btnColumnResumen.Text = "Ver Resumen";
+            btnColumnResumen.UseColumnTextForButtonValue = true;
+            btnColumnResumen.FlatStyle = FlatStyle.Standard;
+            this.DGVCajas.Columns.Add(btnColumnResumen);
+            this.DGVCajas.Columns["CResumen"].HeaderCell.Style.BackColor = Color.LightGreen;
+            this.DGVCajas.Columns["CResumen"].HeaderCell.Style.SelectionBackColor = Color.LightGreen;
         }
-         
+
         private void BTVolver_Click(object sender, EventArgs e)
         {
             this.actual.principal.AbrirFormHijo(this.actual);
         }
 
-        public async Task FIltrarCajas() 
+        public async Task FIltrarCajas()
         {
             this.cts.Cancel();
             this.cts = new CancellationTokenSource();
@@ -126,24 +127,24 @@ namespace WindowsFormsApp1.CapaPresentacion
 
             CN_Caja cn_caja = new CN_Caja();
 
+            bool? estado = null;
+
+            bool filter_estado_activo = !string.IsNullOrEmpty(this.CBEstado.Text) && !string.Equals(this.CBEstado.Text, "Todos") ? true : false;
+
+            if (filter_estado_activo)
+            {
+                estado = string.Equals(this.CBEstado.Text, "Activos") ? true : false;
+            }
+
             try
             {
-                string username = this.TBBusqueda.Text == "Buscar por usuario.." ? string.Empty : this.TBBusqueda.Text;
+                string username = string.IsNullOrEmpty(this.TBBusqueda.Text) || string.Equals(this.TBBusqueda.Text, "Buscar por usuario ...") ? string.Empty : this.TBBusqueda.Text;
                 DateTime date = this.dateTimePicker1.Value.Date;
-                bool estado_caja = true;
 
+                List<Caja> cajas_filtradas = await cn_caja.ObtenerCajas(token, username, date, estado);
 
-                if (this.comboBox1.SelectedIndex > 0)
-                {
-                    if (this.comboBox1.SelectedIndex == 1) estado_caja = true;
-                    if (this.comboBox1.SelectedIndex == 2) estado_caja = false;
-
-                    this.SetUpDGVCajas(await cn_caja.ObtenerCajas(token, date, estado_caja, username));
-                    return;
-                }
-
-                this.SetUpDGVCajas(await cn_caja.ObtenerCajas(token, date, username));
-
+                this.SetUpDGVCajas(cajas_filtradas);
+                this.LoadPanelInfo(cajas_filtradas);
             }
             catch (Exception) when (token.IsCancellationRequested)
             {
@@ -159,7 +160,7 @@ namespace WindowsFormsApp1.CapaPresentacion
 
         private async void TBBusqueda_TextChanged(object sender, EventArgs e)
         {
-             await this.FIltrarCajas();   
+            await this.FIltrarCajas();
         }
 
         private async void BTNFiltrarCajas_Click(object sender, EventArgs e)
@@ -169,11 +170,65 @@ namespace WindowsFormsApp1.CapaPresentacion
 
         private void TBBusqueda_MouseClick(object sender, MouseEventArgs e)
         {
-            if (this.TBBusqueda.Text.Equals("Buscar por identificacion ..."))
+            if (this.TBBusqueda.Text.Equals("Buscar por usuario ..."))
             {
                 this.TBBusqueda.Text = "";
             }
         }
 
+        private void DGVCajas_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            DataGridView dgt = sender as DataGridView;
+
+            // Evitar clics en el encabezado.
+            if (e.RowIndex < 0) return;
+
+            // Obtener el nombre de la columna clickeada
+            string nombreColumna = dgt.Columns[e.ColumnIndex].Name;
+
+            // Obtener el índice de la fila seleccionada
+            int filaIndex = e.RowIndex;
+
+            // Obtenemos la identificaicon de la caja para poder ver el resumen
+            string caja = Convert.ToString(dgt.Rows[filaIndex].Cells["Caja"].Value);
+            int.TryParse(caja, out int id_caja);
+
+            // Dependiendo de la columna, ejecutar acciones
+            if (nombreColumna == "CResumen")
+            {
+                DialogResult confirmacionEditar = MessageBox.Show(
+                    "¿Esta seguro que desea ver el ersumen de esta caja?",
+                    "Confirmación.",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning
+                );
+
+                if (confirmacionEditar == DialogResult.Yes)
+                {
+                    if (id_caja <= 0)
+                    {
+                        MessageBox.Show("No se puede mostrar el resumen de la caja seleccionada.", "Atencion.", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+
+                    CN_Caja cn_caja = new CN_Caja();
+                    Caja caja_encontrada = cn_caja.ObtenerCajaResumen(id_caja);
+
+                    if (caja_encontrada != null)
+                    {
+                        ResumenCaja resumen = new ResumenCaja(caja_encontrada, this);
+                        resumen.OnVolver += () => this.actual.principal.AbrirFormHijo(this);
+                        this.actual.principal.AbrirFormHijo(resumen);
+                    }
+                    else 
+                    {
+                        MessageBox.Show("No se puede mostrar el resumen de la caja seleccionada.", "Atencion.", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+
+
+            }
+        }
+
     }
 }
+

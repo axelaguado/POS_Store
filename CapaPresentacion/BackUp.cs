@@ -91,7 +91,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             {
                 if (!string.IsNullOrEmpty(backup_selected)) 
                 { 
-                    cn_backup.Restore(backup_selected);
+                    cn_backup.RestoreConPermisos(backup_selected);
 
                     MessageBox.Show("La copia de seguridad fue restaurada con exito.", "Copia Restaurada.", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 } 

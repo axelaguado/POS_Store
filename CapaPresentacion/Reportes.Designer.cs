@@ -30,16 +30,16 @@ namespace WindowsFormsApp1.CapaPresentacion
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend4 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
             System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
             System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
             System.Windows.Forms.DataVisualization.Charting.Legend legend3 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
             System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend4 = new System.Windows.Forms.DataVisualization.Charting.Legend();
             this.panel1 = new System.Windows.Forms.Panel();
             this.TLPGanancias = new System.Windows.Forms.TableLayoutPanel();
             this.panel18 = new System.Windows.Forms.Panel();
@@ -66,38 +66,6 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.label11 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
             this.label13 = new System.Windows.Forms.Label();
-            this.TLPGastosCompras = new System.Windows.Forms.TableLayoutPanel();
-            this.panel12 = new System.Windows.Forms.Panel();
-            this.BTNGastosComprasAdelante = new System.Windows.Forms.Button();
-            this.BTNGastosComprasAtras = new System.Windows.Forms.Button();
-            this.chart3 = new System.Windows.Forms.DataVisualization.Charting.Chart();
-            this.panel11 = new System.Windows.Forms.Panel();
-            this.tableLayoutPanel3 = new System.Windows.Forms.TableLayoutPanel();
-            this.panel17 = new System.Windows.Forms.Panel();
-            this.LMontoGastosEgresos = new System.Windows.Forms.Label();
-            this.panel13 = new System.Windows.Forms.Panel();
-            this.tableLayoutPanel4 = new System.Windows.Forms.TableLayoutPanel();
-            this.panel16 = new System.Windows.Forms.Panel();
-            this.LGestosComprasHasta = new System.Windows.Forms.Label();
-            this.BTNFiltrarGastosCompras = new System.Windows.Forms.Button();
-            this.CBMesHastaGastoCompra = new System.Windows.Forms.ComboBox();
-            this.CBAnioHastaGastoCompra = new System.Windows.Forms.ComboBox();
-            this.panel15 = new System.Windows.Forms.Panel();
-            this.LGestosComprasDesde = new System.Windows.Forms.Label();
-            this.CBMesDesdeGastoCompra = new System.Windows.Forms.ComboBox();
-            this.CBAnioDesdeGastoCompra = new System.Windows.Forms.ComboBox();
-            this.CBGranularidadGastosCompras = new System.Windows.Forms.ComboBox();
-            this.panel14 = new System.Windows.Forms.Panel();
-            this.label7 = new System.Windows.Forms.Label();
-            this.LMes = new System.Windows.Forms.Label();
-            this.LAño = new System.Windows.Forms.Label();
-            this.panel3 = new System.Windows.Forms.Panel();
-            this.BTNGanancias = new System.Windows.Forms.Button();
-            this.BTNGastosCompras = new System.Windows.Forms.Button();
-            this.LReportes = new System.Windows.Forms.Label();
-            this.BTNVentas = new System.Windows.Forms.Button();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.LTitulo = new System.Windows.Forms.Label();
             this.TLPVentas = new System.Windows.Forms.TableLayoutPanel();
             this.panel4 = new System.Windows.Forms.Panel();
             this.BTNAtras = new System.Windows.Forms.Button();
@@ -140,6 +108,39 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.label2 = new System.Windows.Forms.Label();
             this.DTPFiltroDesde = new System.Windows.Forms.DateTimePicker();
             this.label3 = new System.Windows.Forms.Label();
+            this.TLPGastosCompras = new System.Windows.Forms.TableLayoutPanel();
+            this.panel12 = new System.Windows.Forms.Panel();
+            this.BTNGastosComprasAdelante = new System.Windows.Forms.Button();
+            this.BTNGastosComprasAtras = new System.Windows.Forms.Button();
+            this.chart3 = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            this.panel11 = new System.Windows.Forms.Panel();
+            this.tableLayoutPanel3 = new System.Windows.Forms.TableLayoutPanel();
+            this.panel17 = new System.Windows.Forms.Panel();
+            this.LMontoGastosEgresos = new System.Windows.Forms.Label();
+            this.panel13 = new System.Windows.Forms.Panel();
+            this.tableLayoutPanel4 = new System.Windows.Forms.TableLayoutPanel();
+            this.panel16 = new System.Windows.Forms.Panel();
+            this.LGestosComprasHasta = new System.Windows.Forms.Label();
+            this.BTNFiltrarGastosCompras = new System.Windows.Forms.Button();
+            this.CBMesHastaGastoCompra = new System.Windows.Forms.ComboBox();
+            this.CBAnioHastaGastoCompra = new System.Windows.Forms.ComboBox();
+            this.panel15 = new System.Windows.Forms.Panel();
+            this.LGestosComprasDesde = new System.Windows.Forms.Label();
+            this.CBMesDesdeGastoCompra = new System.Windows.Forms.ComboBox();
+            this.CBAnioDesdeGastoCompra = new System.Windows.Forms.ComboBox();
+            this.CBGranularidadGastosCompras = new System.Windows.Forms.ComboBox();
+            this.panel14 = new System.Windows.Forms.Panel();
+            this.label7 = new System.Windows.Forms.Label();
+            this.LMes = new System.Windows.Forms.Label();
+            this.LAño = new System.Windows.Forms.Label();
+            this.panel3 = new System.Windows.Forms.Panel();
+            this.BTNGanancias = new System.Windows.Forms.Button();
+            this.BTNGastosCompras = new System.Windows.Forms.Button();
+            this.LReportes = new System.Windows.Forms.Label();
+            this.BTNVentas = new System.Windows.Forms.Button();
+            this.panel2 = new System.Windows.Forms.Panel();
+            this.LTitulo = new System.Windows.Forms.Label();
+            this.tableLayoutPanel5 = new System.Windows.Forms.TableLayoutPanel();
             this.panel1.SuspendLayout();
             this.TLPGanancias.SuspendLayout();
             this.panel18.SuspendLayout();
@@ -152,19 +153,6 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.panel22.SuspendLayout();
             this.panel23.SuspendLayout();
             this.panel24.SuspendLayout();
-            this.TLPGastosCompras.SuspendLayout();
-            this.panel12.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.chart3)).BeginInit();
-            this.panel11.SuspendLayout();
-            this.tableLayoutPanel3.SuspendLayout();
-            this.panel17.SuspendLayout();
-            this.panel13.SuspendLayout();
-            this.tableLayoutPanel4.SuspendLayout();
-            this.panel16.SuspendLayout();
-            this.panel15.SuspendLayout();
-            this.panel14.SuspendLayout();
-            this.panel3.SuspendLayout();
-            this.panel2.SuspendLayout();
             this.TLPVentas.SuspendLayout();
             this.panel4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).BeginInit();
@@ -179,6 +167,20 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.tableLayoutPanel2.SuspendLayout();
             this.panel10.SuspendLayout();
             this.panel9.SuspendLayout();
+            this.TLPGastosCompras.SuspendLayout();
+            this.panel12.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.chart3)).BeginInit();
+            this.panel11.SuspendLayout();
+            this.tableLayoutPanel3.SuspendLayout();
+            this.panel17.SuspendLayout();
+            this.panel13.SuspendLayout();
+            this.tableLayoutPanel4.SuspendLayout();
+            this.panel16.SuspendLayout();
+            this.panel15.SuspendLayout();
+            this.panel14.SuspendLayout();
+            this.panel3.SuspendLayout();
+            this.panel2.SuspendLayout();
+            this.tableLayoutPanel5.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel1
@@ -186,7 +188,9 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.panel1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.panel1.AutoScroll = true;
             this.panel1.BackColor = System.Drawing.Color.DarkSlateGray;
+            this.panel1.Controls.Add(this.tableLayoutPanel5);
             this.panel1.Controls.Add(this.TLPGanancias);
             this.panel1.Controls.Add(this.TLPVentas);
             this.panel1.Controls.Add(this.TLPGastosCompras);
@@ -194,20 +198,19 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.panel1.Controls.Add(this.panel2);
             this.panel1.Location = new System.Drawing.Point(13, 13);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(775, 425);
+            this.panel1.Size = new System.Drawing.Size(805, 1095);
             this.panel1.TabIndex = 0;
             // 
             // TLPGanancias
             // 
-            this.TLPGanancias.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.TLPGanancias.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.TLPGanancias.ColumnCount = 2;
             this.TLPGanancias.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.TLPGanancias.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.TLPGanancias.Controls.Add(this.panel18, 0, 2);
             this.TLPGanancias.Controls.Add(this.panel19, 0, 0);
-            this.TLPGanancias.Location = new System.Drawing.Point(9, 90);
+            this.TLPGanancias.Location = new System.Drawing.Point(8, 107);
             this.TLPGanancias.Margin = new System.Windows.Forms.Padding(2);
             this.TLPGanancias.Name = "TLPGanancias";
             this.TLPGanancias.RowCount = 6;
@@ -217,7 +220,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.TLPGanancias.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.66667F));
             this.TLPGanancias.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.66667F));
             this.TLPGanancias.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.66667F));
-            this.TLPGanancias.Size = new System.Drawing.Size(760, 324);
+            this.TLPGanancias.Size = new System.Drawing.Size(784, 464);
             this.TLPGanancias.TabIndex = 8;
             // 
             // panel18
@@ -230,11 +233,11 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.panel18.Controls.Add(this.BTNAdelanteGanancias);
             this.panel18.Controls.Add(this.BTNAtrasGanancias);
             this.panel18.Controls.Add(this.chart4);
-            this.panel18.Location = new System.Drawing.Point(2, 108);
+            this.panel18.Location = new System.Drawing.Point(2, 156);
             this.panel18.Margin = new System.Windows.Forms.Padding(2);
             this.panel18.Name = "panel18";
             this.TLPGanancias.SetRowSpan(this.panel18, 4);
-            this.panel18.Size = new System.Drawing.Size(756, 214);
+            this.panel18.Size = new System.Drawing.Size(780, 306);
             this.panel18.TabIndex = 1;
             // 
             // BTNAdelanteGanancias
@@ -243,7 +246,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.BTNAdelanteGanancias.BackColor = System.Drawing.Color.DarkTurquoise;
             this.BTNAdelanteGanancias.FlatAppearance.BorderSize = 0;
             this.BTNAdelanteGanancias.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTNAdelanteGanancias.Location = new System.Drawing.Point(736, 88);
+            this.BTNAdelanteGanancias.Location = new System.Drawing.Point(760, 134);
             this.BTNAdelanteGanancias.Margin = new System.Windows.Forms.Padding(2);
             this.BTNAdelanteGanancias.Name = "BTNAdelanteGanancias";
             this.BTNAdelanteGanancias.Size = new System.Drawing.Size(16, 23);
@@ -258,7 +261,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.BTNAtrasGanancias.BackColor = System.Drawing.Color.DarkTurquoise;
             this.BTNAtrasGanancias.FlatAppearance.BorderSize = 0;
             this.BTNAtrasGanancias.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTNAtrasGanancias.Location = new System.Drawing.Point(2, 88);
+            this.BTNAtrasGanancias.Location = new System.Drawing.Point(2, 134);
             this.BTNAtrasGanancias.Margin = new System.Windows.Forms.Padding(2);
             this.BTNAtrasGanancias.Name = "BTNAtrasGanancias";
             this.BTNAtrasGanancias.Size = new System.Drawing.Size(16, 23);
@@ -274,13 +277,13 @@ namespace WindowsFormsApp1.CapaPresentacion
             | System.Windows.Forms.AnchorStyles.Right)));
             this.chart4.BackColor = System.Drawing.Color.Teal;
             this.chart4.BorderlineColor = System.Drawing.SystemColors.Control;
-            legend1.Name = "Legend1";
-            this.chart4.Legends.Add(legend1);
+            legend2.Name = "Legend1";
+            this.chart4.Legends.Add(legend2);
             this.chart4.Location = new System.Drawing.Point(25, 4);
             this.chart4.Margin = new System.Windows.Forms.Padding(2);
             this.chart4.Name = "chart4";
             this.chart4.Palette = System.Windows.Forms.DataVisualization.Charting.ChartColorPalette.None;
-            this.chart4.Size = new System.Drawing.Size(708, 207);
+            this.chart4.Size = new System.Drawing.Size(732, 299);
             this.chart4.TabIndex = 0;
             this.chart4.Text = "chart4";
             // 
@@ -295,7 +298,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.panel19.Margin = new System.Windows.Forms.Padding(2);
             this.panel19.Name = "panel19";
             this.TLPGanancias.SetRowSpan(this.panel19, 2);
-            this.panel19.Size = new System.Drawing.Size(756, 102);
+            this.panel19.Size = new System.Drawing.Size(780, 150);
             this.panel19.TabIndex = 0;
             // 
             // tableLayoutPanel6
@@ -315,7 +318,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.tableLayoutPanel6.RowCount = 2;
             this.tableLayoutPanel6.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50.52632F));
             this.tableLayoutPanel6.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 49.47368F));
-            this.tableLayoutPanel6.Size = new System.Drawing.Size(749, 95);
+            this.tableLayoutPanel6.Size = new System.Drawing.Size(773, 143);
             this.tableLayoutPanel6.TabIndex = 12;
             // 
             // panel20
@@ -327,7 +330,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.panel20.Location = new System.Drawing.Point(2, 2);
             this.panel20.Margin = new System.Windows.Forms.Padding(2);
             this.panel20.Name = "panel20";
-            this.panel20.Size = new System.Drawing.Size(220, 44);
+            this.panel20.Size = new System.Drawing.Size(227, 68);
             this.panel20.TabIndex = 1;
             // 
             // LTituloGanancias
@@ -340,7 +343,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.LTituloGanancias.Location = new System.Drawing.Point(-1, 3);
             this.LTituloGanancias.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.LTituloGanancias.Name = "LTituloGanancias";
-            this.LTituloGanancias.Size = new System.Drawing.Size(153, 16);
+            this.LTituloGanancias.Size = new System.Drawing.Size(218, 25);
             this.LTituloGanancias.TabIndex = 0;
             this.LTituloGanancias.Text = "Monto de Ganancias:";
             // 
@@ -351,11 +354,11 @@ namespace WindowsFormsApp1.CapaPresentacion
             | System.Windows.Forms.AnchorStyles.Right)));
             this.tableLayoutPanel6.SetColumnSpan(this.panel21, 2);
             this.panel21.Controls.Add(this.tableLayoutPanel7);
-            this.panel21.Location = new System.Drawing.Point(226, 2);
+            this.panel21.Location = new System.Drawing.Point(233, 2);
             this.panel21.Margin = new System.Windows.Forms.Padding(2);
             this.panel21.Name = "panel21";
             this.tableLayoutPanel6.SetRowSpan(this.panel21, 2);
-            this.panel21.Size = new System.Drawing.Size(521, 91);
+            this.panel21.Size = new System.Drawing.Size(538, 139);
             this.panel21.TabIndex = 0;
             // 
             // tableLayoutPanel7
@@ -376,7 +379,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.tableLayoutPanel7.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
             this.tableLayoutPanel7.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
             this.tableLayoutPanel7.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
-            this.tableLayoutPanel7.Size = new System.Drawing.Size(517, 102);
+            this.tableLayoutPanel7.Size = new System.Drawing.Size(534, 150);
             this.tableLayoutPanel7.TabIndex = 0;
             // 
             // panel22
@@ -389,10 +392,10 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.panel22.Controls.Add(this.BTNFIltrarGanancias);
             this.panel22.Controls.Add(this.CBHastaMesGanancias);
             this.panel22.Controls.Add(this.CBHastaAñoGanancias);
-            this.panel22.Location = new System.Drawing.Point(2, 70);
+            this.panel22.Location = new System.Drawing.Point(2, 100);
             this.panel22.Margin = new System.Windows.Forms.Padding(2);
             this.panel22.Name = "panel22";
-            this.panel22.Size = new System.Drawing.Size(513, 30);
+            this.panel22.Size = new System.Drawing.Size(530, 48);
             this.panel22.TabIndex = 2;
             // 
             // label9
@@ -402,7 +405,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.label9.Location = new System.Drawing.Point(2, 5);
             this.label9.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(38, 13);
+            this.label9.Size = new System.Drawing.Size(56, 20);
             this.label9.TabIndex = 2;
             this.label9.Text = "Hasta:";
             // 
@@ -427,7 +430,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.CBHastaMesGanancias.Location = new System.Drawing.Point(51, 2);
             this.CBHastaMesGanancias.Margin = new System.Windows.Forms.Padding(2);
             this.CBHastaMesGanancias.Name = "CBHastaMesGanancias";
-            this.CBHastaMesGanancias.Size = new System.Drawing.Size(101, 21);
+            this.CBHastaMesGanancias.Size = new System.Drawing.Size(101, 28);
             this.CBHastaMesGanancias.TabIndex = 3;
             // 
             // CBHastaAñoGanancias
@@ -438,7 +441,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.CBHastaAñoGanancias.Margin = new System.Windows.Forms.Padding(2);
             this.CBHastaAñoGanancias.MaxDropDownItems = 6;
             this.CBHastaAñoGanancias.Name = "CBHastaAñoGanancias";
-            this.CBHastaAñoGanancias.Size = new System.Drawing.Size(80, 21);
+            this.CBHastaAñoGanancias.Size = new System.Drawing.Size(80, 28);
             this.CBHastaAñoGanancias.TabIndex = 5;
             // 
             // panel23
@@ -451,10 +454,10 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.panel23.Controls.Add(this.CBDesdeMesGanancias);
             this.panel23.Controls.Add(this.CBDesdeAñoGanancias);
             this.panel23.Controls.Add(this.CBGranularidadGanancias);
-            this.panel23.Location = new System.Drawing.Point(2, 36);
+            this.panel23.Location = new System.Drawing.Point(2, 51);
             this.panel23.Margin = new System.Windows.Forms.Padding(2);
             this.panel23.Name = "panel23";
-            this.panel23.Size = new System.Drawing.Size(513, 30);
+            this.panel23.Size = new System.Drawing.Size(530, 45);
             this.panel23.TabIndex = 1;
             // 
             // label10
@@ -464,7 +467,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.label10.Location = new System.Drawing.Point(2, 7);
             this.label10.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(41, 13);
+            this.label10.Size = new System.Drawing.Size(60, 20);
             this.label10.TabIndex = 1;
             this.label10.Text = "Desde:";
             // 
@@ -474,7 +477,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.CBDesdeMesGanancias.Location = new System.Drawing.Point(51, 7);
             this.CBDesdeMesGanancias.Margin = new System.Windows.Forms.Padding(2);
             this.CBDesdeMesGanancias.Name = "CBDesdeMesGanancias";
-            this.CBDesdeMesGanancias.Size = new System.Drawing.Size(101, 21);
+            this.CBDesdeMesGanancias.Size = new System.Drawing.Size(101, 28);
             this.CBDesdeMesGanancias.TabIndex = 4;
             // 
             // CBDesdeAñoGanancias
@@ -485,7 +488,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.CBDesdeAñoGanancias.Margin = new System.Windows.Forms.Padding(2);
             this.CBDesdeAñoGanancias.MaxDropDownItems = 6;
             this.CBDesdeAñoGanancias.Name = "CBDesdeAñoGanancias";
-            this.CBDesdeAñoGanancias.Size = new System.Drawing.Size(80, 21);
+            this.CBDesdeAñoGanancias.Size = new System.Drawing.Size(80, 28);
             this.CBDesdeAñoGanancias.TabIndex = 6;
             // 
             // CBGranularidadGanancias
@@ -500,7 +503,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.CBGranularidadGanancias.Location = new System.Drawing.Point(264, 7);
             this.CBGranularidadGanancias.Margin = new System.Windows.Forms.Padding(2);
             this.CBGranularidadGanancias.Name = "CBGranularidadGanancias";
-            this.CBGranularidadGanancias.Size = new System.Drawing.Size(102, 21);
+            this.CBGranularidadGanancias.Size = new System.Drawing.Size(102, 28);
             this.CBGranularidadGanancias.TabIndex = 10;
             // 
             // panel24
@@ -515,7 +518,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.panel24.Location = new System.Drawing.Point(2, 2);
             this.panel24.Margin = new System.Windows.Forms.Padding(2);
             this.panel24.Name = "panel24";
-            this.panel24.Size = new System.Drawing.Size(513, 30);
+            this.panel24.Size = new System.Drawing.Size(530, 45);
             this.panel24.TabIndex = 0;
             // 
             // label11
@@ -523,10 +526,10 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.label11.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.label11.AutoSize = true;
             this.label11.ForeColor = System.Drawing.SystemColors.Control;
-            this.label11.Location = new System.Drawing.Point(261, 17);
+            this.label11.Location = new System.Drawing.Point(261, 32);
             this.label11.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(72, 13);
+            this.label11.Size = new System.Drawing.Size(107, 20);
             this.label11.TabIndex = 11;
             this.label11.Text = "Acumular por:";
             // 
@@ -535,10 +538,10 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.label12.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.label12.AutoSize = true;
             this.label12.ForeColor = System.Drawing.SystemColors.Control;
-            this.label12.Location = new System.Drawing.Point(49, 17);
+            this.label12.Location = new System.Drawing.Point(49, 32);
             this.label12.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(27, 13);
+            this.label12.Size = new System.Drawing.Size(39, 20);
             this.label12.TabIndex = 7;
             this.label12.Text = "Mes";
             // 
@@ -547,430 +550,12 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.label13.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.label13.AutoSize = true;
             this.label13.ForeColor = System.Drawing.SystemColors.Control;
-            this.label13.Location = new System.Drawing.Point(163, 17);
+            this.label13.Location = new System.Drawing.Point(163, 32);
             this.label13.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(26, 13);
+            this.label13.Size = new System.Drawing.Size(38, 20);
             this.label13.TabIndex = 8;
             this.label13.Text = "Año";
-            // 
-            // TLPGastosCompras
-            // 
-            this.TLPGastosCompras.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.TLPGastosCompras.ColumnCount = 2;
-            this.TLPGastosCompras.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.TLPGastosCompras.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.TLPGastosCompras.Controls.Add(this.panel12, 0, 2);
-            this.TLPGastosCompras.Controls.Add(this.panel11, 0, 0);
-            this.TLPGastosCompras.Location = new System.Drawing.Point(9, 91);
-            this.TLPGastosCompras.Name = "TLPGastosCompras";
-            this.TLPGastosCompras.RowCount = 6;
-            this.TLPGastosCompras.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.66667F));
-            this.TLPGastosCompras.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.66667F));
-            this.TLPGastosCompras.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 17.14286F));
-            this.TLPGastosCompras.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 15.91837F));
-            this.TLPGastosCompras.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.66667F));
-            this.TLPGastosCompras.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.66667F));
-            this.TLPGastosCompras.Size = new System.Drawing.Size(757, 323);
-            this.TLPGastosCompras.TabIndex = 7;
-            // 
-            // panel12
-            // 
-            this.panel12.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.panel12.BackColor = System.Drawing.Color.Teal;
-            this.TLPGastosCompras.SetColumnSpan(this.panel12, 2);
-            this.panel12.Controls.Add(this.BTNGastosComprasAdelante);
-            this.panel12.Controls.Add(this.BTNGastosComprasAtras);
-            this.panel12.Controls.Add(this.chart3);
-            this.panel12.Location = new System.Drawing.Point(3, 109);
-            this.panel12.Name = "panel12";
-            this.TLPGastosCompras.SetRowSpan(this.panel12, 4);
-            this.panel12.Size = new System.Drawing.Size(751, 211);
-            this.panel12.TabIndex = 1;
-            // 
-            // BTNGastosComprasAdelante
-            // 
-            this.BTNGastosComprasAdelante.Anchor = System.Windows.Forms.AnchorStyles.Right;
-            this.BTNGastosComprasAdelante.BackColor = System.Drawing.Color.DarkTurquoise;
-            this.BTNGastosComprasAdelante.FlatAppearance.BorderSize = 0;
-            this.BTNGastosComprasAdelante.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTNGastosComprasAdelante.Location = new System.Drawing.Point(732, 102);
-            this.BTNGastosComprasAdelante.Name = "BTNGastosComprasAdelante";
-            this.BTNGastosComprasAdelante.Size = new System.Drawing.Size(16, 23);
-            this.BTNGastosComprasAdelante.TabIndex = 3;
-            this.BTNGastosComprasAdelante.Text = ">>";
-            this.BTNGastosComprasAdelante.UseVisualStyleBackColor = false;
-            this.BTNGastosComprasAdelante.Click += new System.EventHandler(this.BTNGastosComprasAdelante_Click);
-            // 
-            // BTNGastosComprasAtras
-            // 
-            this.BTNGastosComprasAtras.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.BTNGastosComprasAtras.BackColor = System.Drawing.Color.DarkTurquoise;
-            this.BTNGastosComprasAtras.FlatAppearance.BorderSize = 0;
-            this.BTNGastosComprasAtras.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTNGastosComprasAtras.Location = new System.Drawing.Point(3, 102);
-            this.BTNGastosComprasAtras.Name = "BTNGastosComprasAtras";
-            this.BTNGastosComprasAtras.Size = new System.Drawing.Size(16, 23);
-            this.BTNGastosComprasAtras.TabIndex = 2;
-            this.BTNGastosComprasAtras.Text = "<<";
-            this.BTNGastosComprasAtras.UseVisualStyleBackColor = false;
-            this.BTNGastosComprasAtras.Click += new System.EventHandler(this.BTNGastosComprasAtras_Click);
-            // 
-            // chart3
-            // 
-            this.chart3.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.chart3.BackColor = System.Drawing.Color.Teal;
-            this.chart3.BorderlineColor = System.Drawing.SystemColors.Control;
-            legend4.Name = "Legend1";
-            this.chart3.Legends.Add(legend4);
-            this.chart3.Location = new System.Drawing.Point(15, 2);
-            this.chart3.Margin = new System.Windows.Forms.Padding(2);
-            this.chart3.Name = "chart3";
-            this.chart3.Palette = System.Windows.Forms.DataVisualization.Charting.ChartColorPalette.None;
-            this.chart3.Size = new System.Drawing.Size(704, 204);
-            this.chart3.TabIndex = 0;
-            this.chart3.Text = "chart3";
-            // 
-            // panel11
-            // 
-            this.panel11.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.TLPGastosCompras.SetColumnSpan(this.panel11, 2);
-            this.panel11.Controls.Add(this.tableLayoutPanel3);
-            this.panel11.Location = new System.Drawing.Point(3, 3);
-            this.panel11.Name = "panel11";
-            this.TLPGastosCompras.SetRowSpan(this.panel11, 2);
-            this.panel11.Size = new System.Drawing.Size(751, 100);
-            this.panel11.TabIndex = 0;
-            // 
-            // tableLayoutPanel3
-            // 
-            this.tableLayoutPanel3.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.tableLayoutPanel3.ColumnCount = 3;
-            this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30F));
-            this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 40F));
-            this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30F));
-            this.tableLayoutPanel3.Controls.Add(this.panel17, 0, 0);
-            this.tableLayoutPanel3.Controls.Add(this.panel13, 1, 0);
-            this.tableLayoutPanel3.Location = new System.Drawing.Point(3, 4);
-            this.tableLayoutPanel3.Name = "tableLayoutPanel3";
-            this.tableLayoutPanel3.RowCount = 2;
-            this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50.52632F));
-            this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 49.47368F));
-            this.tableLayoutPanel3.Size = new System.Drawing.Size(745, 93);
-            this.tableLayoutPanel3.TabIndex = 12;
-            // 
-            // panel17
-            // 
-            this.panel17.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.panel17.Controls.Add(this.LMontoGastosEgresos);
-            this.panel17.Location = new System.Drawing.Point(3, 3);
-            this.panel17.Name = "panel17";
-            this.panel17.Size = new System.Drawing.Size(217, 40);
-            this.panel17.TabIndex = 1;
-            // 
-            // LMontoGastosEgresos
-            // 
-            this.LMontoGastosEgresos.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.LMontoGastosEgresos.AutoSize = true;
-            this.LMontoGastosEgresos.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold);
-            this.LMontoGastosEgresos.ForeColor = System.Drawing.SystemColors.Control;
-            this.LMontoGastosEgresos.Location = new System.Drawing.Point(-2, 4);
-            this.LMontoGastosEgresos.Name = "LMontoGastosEgresos";
-            this.LMontoGastosEgresos.Size = new System.Drawing.Size(206, 16);
-            this.LMontoGastosEgresos.TabIndex = 0;
-            this.LMontoGastosEgresos.Text = "Monto de Gastos y Compras:";
-            // 
-            // panel13
-            // 
-            this.panel13.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.tableLayoutPanel3.SetColumnSpan(this.panel13, 2);
-            this.panel13.Controls.Add(this.tableLayoutPanel4);
-            this.panel13.Location = new System.Drawing.Point(226, 3);
-            this.panel13.Name = "panel13";
-            this.tableLayoutPanel3.SetRowSpan(this.panel13, 2);
-            this.panel13.Size = new System.Drawing.Size(516, 87);
-            this.panel13.TabIndex = 0;
-            // 
-            // tableLayoutPanel4
-            // 
-            this.tableLayoutPanel4.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.tableLayoutPanel4.ColumnCount = 2;
-            this.tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel4.Controls.Add(this.panel16, 0, 2);
-            this.tableLayoutPanel4.Controls.Add(this.panel15, 0, 1);
-            this.tableLayoutPanel4.Controls.Add(this.panel14, 0, 0);
-            this.tableLayoutPanel4.Location = new System.Drawing.Point(0, 3);
-            this.tableLayoutPanel4.Name = "tableLayoutPanel4";
-            this.tableLayoutPanel4.RowCount = 3;
-            this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
-            this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
-            this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
-            this.tableLayoutPanel4.Size = new System.Drawing.Size(512, 83);
-            this.tableLayoutPanel4.TabIndex = 0;
-            // 
-            // panel16
-            // 
-            this.panel16.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.tableLayoutPanel4.SetColumnSpan(this.panel16, 2);
-            this.panel16.Controls.Add(this.LGestosComprasHasta);
-            this.panel16.Controls.Add(this.BTNFiltrarGastosCompras);
-            this.panel16.Controls.Add(this.CBMesHastaGastoCompra);
-            this.panel16.Controls.Add(this.CBAnioHastaGastoCompra);
-            this.panel16.Location = new System.Drawing.Point(3, 57);
-            this.panel16.Name = "panel16";
-            this.panel16.Size = new System.Drawing.Size(506, 23);
-            this.panel16.TabIndex = 2;
-            // 
-            // LGestosComprasHasta
-            // 
-            this.LGestosComprasHasta.AutoSize = true;
-            this.LGestosComprasHasta.ForeColor = System.Drawing.SystemColors.Control;
-            this.LGestosComprasHasta.Location = new System.Drawing.Point(3, 8);
-            this.LGestosComprasHasta.Name = "LGestosComprasHasta";
-            this.LGestosComprasHasta.Size = new System.Drawing.Size(38, 13);
-            this.LGestosComprasHasta.TabIndex = 2;
-            this.LGestosComprasHasta.Text = "Hasta:";
-            // 
-            // BTNFiltrarGastosCompras
-            // 
-            this.BTNFiltrarGastosCompras.BackColor = System.Drawing.Color.Gray;
-            this.BTNFiltrarGastosCompras.FlatAppearance.BorderSize = 0;
-            this.BTNFiltrarGastosCompras.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTNFiltrarGastosCompras.ForeColor = System.Drawing.SystemColors.Control;
-            this.BTNFiltrarGastosCompras.Location = new System.Drawing.Point(251, 1);
-            this.BTNFiltrarGastosCompras.Name = "BTNFiltrarGastosCompras";
-            this.BTNFiltrarGastosCompras.Size = new System.Drawing.Size(91, 23);
-            this.BTNFiltrarGastosCompras.TabIndex = 9;
-            this.BTNFiltrarGastosCompras.Text = "Filtrar";
-            this.BTNFiltrarGastosCompras.UseVisualStyleBackColor = false;
-            this.BTNFiltrarGastosCompras.Click += new System.EventHandler(this.BTNFiltrarGastosCompras_Click);
-            // 
-            // CBMesHastaGastoCompra
-            // 
-            this.CBMesHastaGastoCompra.FormattingEnabled = true;
-            this.CBMesHastaGastoCompra.Location = new System.Drawing.Point(50, 3);
-            this.CBMesHastaGastoCompra.Name = "CBMesHastaGastoCompra";
-            this.CBMesHastaGastoCompra.Size = new System.Drawing.Size(91, 21);
-            this.CBMesHastaGastoCompra.TabIndex = 3;
-            // 
-            // CBAnioHastaGastoCompra
-            // 
-            this.CBAnioHastaGastoCompra.FormattingEnabled = true;
-            this.CBAnioHastaGastoCompra.IntegralHeight = false;
-            this.CBAnioHastaGastoCompra.Location = new System.Drawing.Point(153, 3);
-            this.CBAnioHastaGastoCompra.MaxDropDownItems = 6;
-            this.CBAnioHastaGastoCompra.Name = "CBAnioHastaGastoCompra";
-            this.CBAnioHastaGastoCompra.Size = new System.Drawing.Size(79, 21);
-            this.CBAnioHastaGastoCompra.TabIndex = 5;
-            // 
-            // panel15
-            // 
-            this.panel15.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.tableLayoutPanel4.SetColumnSpan(this.panel15, 2);
-            this.panel15.Controls.Add(this.LGestosComprasDesde);
-            this.panel15.Controls.Add(this.CBMesDesdeGastoCompra);
-            this.panel15.Controls.Add(this.CBAnioDesdeGastoCompra);
-            this.panel15.Controls.Add(this.CBGranularidadGastosCompras);
-            this.panel15.Location = new System.Drawing.Point(3, 30);
-            this.panel15.Name = "panel15";
-            this.panel15.Size = new System.Drawing.Size(506, 21);
-            this.panel15.TabIndex = 1;
-            // 
-            // LGestosComprasDesde
-            // 
-            this.LGestosComprasDesde.AutoSize = true;
-            this.LGestosComprasDesde.ForeColor = System.Drawing.SystemColors.Control;
-            this.LGestosComprasDesde.Location = new System.Drawing.Point(3, 8);
-            this.LGestosComprasDesde.Name = "LGestosComprasDesde";
-            this.LGestosComprasDesde.Size = new System.Drawing.Size(41, 13);
-            this.LGestosComprasDesde.TabIndex = 1;
-            this.LGestosComprasDesde.Text = "Desde:";
-            // 
-            // CBMesDesdeGastoCompra
-            // 
-            this.CBMesDesdeGastoCompra.FormattingEnabled = true;
-            this.CBMesDesdeGastoCompra.Location = new System.Drawing.Point(50, 3);
-            this.CBMesDesdeGastoCompra.Name = "CBMesDesdeGastoCompra";
-            this.CBMesDesdeGastoCompra.Size = new System.Drawing.Size(91, 21);
-            this.CBMesDesdeGastoCompra.TabIndex = 4;
-            // 
-            // CBAnioDesdeGastoCompra
-            // 
-            this.CBAnioDesdeGastoCompra.FormattingEnabled = true;
-            this.CBAnioDesdeGastoCompra.IntegralHeight = false;
-            this.CBAnioDesdeGastoCompra.Location = new System.Drawing.Point(153, 3);
-            this.CBAnioDesdeGastoCompra.MaxDropDownItems = 6;
-            this.CBAnioDesdeGastoCompra.Name = "CBAnioDesdeGastoCompra";
-            this.CBAnioDesdeGastoCompra.Size = new System.Drawing.Size(79, 21);
-            this.CBAnioDesdeGastoCompra.TabIndex = 6;
-            // 
-            // CBGranularidadGastosCompras
-            // 
-            this.CBGranularidadGastosCompras.BackColor = System.Drawing.SystemColors.Control;
-            this.CBGranularidadGastosCompras.FormattingEnabled = true;
-            this.CBGranularidadGastosCompras.Items.AddRange(new object[] {
-            "Mensual",
-            "Trimestral",
-            "Semestral",
-            "Anual"});
-            this.CBGranularidadGastosCompras.Location = new System.Drawing.Point(251, 3);
-            this.CBGranularidadGastosCompras.Name = "CBGranularidadGastosCompras";
-            this.CBGranularidadGastosCompras.Size = new System.Drawing.Size(91, 21);
-            this.CBGranularidadGastosCompras.TabIndex = 10;
-            // 
-            // panel14
-            // 
-            this.panel14.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.tableLayoutPanel4.SetColumnSpan(this.panel14, 2);
-            this.panel14.Controls.Add(this.label7);
-            this.panel14.Controls.Add(this.LMes);
-            this.panel14.Controls.Add(this.LAño);
-            this.panel14.Location = new System.Drawing.Point(3, 3);
-            this.panel14.Name = "panel14";
-            this.panel14.Size = new System.Drawing.Size(506, 21);
-            this.panel14.TabIndex = 0;
-            // 
-            // label7
-            // 
-            this.label7.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.label7.AutoSize = true;
-            this.label7.ForeColor = System.Drawing.SystemColors.Control;
-            this.label7.Location = new System.Drawing.Point(248, 8);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(72, 13);
-            this.label7.TabIndex = 11;
-            this.label7.Text = "Acumular por:";
-            // 
-            // LMes
-            // 
-            this.LMes.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.LMes.AutoSize = true;
-            this.LMes.ForeColor = System.Drawing.SystemColors.Control;
-            this.LMes.Location = new System.Drawing.Point(47, 8);
-            this.LMes.Name = "LMes";
-            this.LMes.Size = new System.Drawing.Size(27, 13);
-            this.LMes.TabIndex = 7;
-            this.LMes.Text = "Mes";
-            // 
-            // LAño
-            // 
-            this.LAño.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.LAño.AutoSize = true;
-            this.LAño.ForeColor = System.Drawing.SystemColors.Control;
-            this.LAño.Location = new System.Drawing.Point(150, 8);
-            this.LAño.Name = "LAño";
-            this.LAño.Size = new System.Drawing.Size(26, 13);
-            this.LAño.TabIndex = 8;
-            this.LAño.Text = "Año";
-            // 
-            // panel3
-            // 
-            this.panel3.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.panel3.Controls.Add(this.BTNGanancias);
-            this.panel3.Controls.Add(this.BTNGastosCompras);
-            this.panel3.Controls.Add(this.LReportes);
-            this.panel3.Controls.Add(this.BTNVentas);
-            this.panel3.Location = new System.Drawing.Point(7, 39);
-            this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(760, 46);
-            this.panel3.TabIndex = 0;
-            // 
-            // BTNGanancias
-            // 
-            this.BTNGanancias.BackColor = System.Drawing.Color.DarkTurquoise;
-            this.BTNGanancias.FlatAppearance.BorderSize = 0;
-            this.BTNGanancias.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTNGanancias.Location = new System.Drawing.Point(245, 19);
-            this.BTNGanancias.Name = "BTNGanancias";
-            this.BTNGanancias.Size = new System.Drawing.Size(75, 23);
-            this.BTNGanancias.TabIndex = 3;
-            this.BTNGanancias.Text = "Ganancias";
-            this.BTNGanancias.UseVisualStyleBackColor = false;
-            this.BTNGanancias.Click += new System.EventHandler(this.BTNGanancias_Click);
-            // 
-            // BTNGastosCompras
-            // 
-            this.BTNGastosCompras.AutoSize = true;
-            this.BTNGastosCompras.BackColor = System.Drawing.Color.DarkTurquoise;
-            this.BTNGastosCompras.FlatAppearance.BorderSize = 0;
-            this.BTNGastosCompras.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTNGastosCompras.Location = new System.Drawing.Point(90, 19);
-            this.BTNGastosCompras.Name = "BTNGastosCompras";
-            this.BTNGastosCompras.Size = new System.Drawing.Size(147, 23);
-            this.BTNGastosCompras.TabIndex = 2;
-            this.BTNGastosCompras.Text = "Gastos / Compras";
-            this.BTNGastosCompras.UseVisualStyleBackColor = false;
-            this.BTNGastosCompras.Click += new System.EventHandler(this.BTNGastosCompras_Click);
-            // 
-            // LReportes
-            // 
-            this.LReportes.AutoSize = true;
-            this.LReportes.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.LReportes.ForeColor = System.Drawing.SystemColors.Control;
-            this.LReportes.Location = new System.Drawing.Point(7, 0);
-            this.LReportes.Name = "LReportes";
-            this.LReportes.Size = new System.Drawing.Size(75, 16);
-            this.LReportes.TabIndex = 1;
-            this.LReportes.Text = "Reportes:";
-            // 
-            // BTNVentas
-            // 
-            this.BTNVentas.BackColor = System.Drawing.Color.DarkTurquoise;
-            this.BTNVentas.FlatAppearance.BorderSize = 0;
-            this.BTNVentas.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTNVentas.Location = new System.Drawing.Point(7, 19);
-            this.BTNVentas.Name = "BTNVentas";
-            this.BTNVentas.Size = new System.Drawing.Size(75, 23);
-            this.BTNVentas.TabIndex = 0;
-            this.BTNVentas.Text = "Ventas";
-            this.BTNVentas.UseVisualStyleBackColor = false;
-            this.BTNVentas.Click += new System.EventHandler(this.BTNVentas_Click);
-            // 
-            // panel2
-            // 
-            this.panel2.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.panel2.BackColor = System.Drawing.Color.DarkTurquoise;
-            this.panel2.Controls.Add(this.LTitulo);
-            this.panel2.Location = new System.Drawing.Point(0, 0);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(775, 33);
-            this.panel2.TabIndex = 0;
-            // 
-            // LTitulo
-            // 
-            this.LTitulo.AutoSize = true;
-            this.LTitulo.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.LTitulo.Location = new System.Drawing.Point(3, 7);
-            this.LTitulo.Name = "LTitulo";
-            this.LTitulo.Size = new System.Drawing.Size(71, 19);
-            this.LTitulo.TabIndex = 0;
-            this.LTitulo.Text = "Reportes";
             // 
             // TLPVentas
             // 
@@ -981,11 +566,8 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.TLPVentas.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.TLPVentas.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.TLPVentas.Controls.Add(this.panel4, 0, 1);
-            this.TLPVentas.Controls.Add(this.panel8, 1, 3);
-            this.TLPVentas.Controls.Add(this.panel7, 1, 1);
-            this.TLPVentas.Controls.Add(this.tableLayoutPanel1, 1, 0);
             this.TLPVentas.Controls.Add(this.tableLayoutPanel2, 0, 0);
-            this.TLPVentas.Location = new System.Drawing.Point(9, 86);
+            this.TLPVentas.Location = new System.Drawing.Point(7, 102);
             this.TLPVentas.Name = "TLPVentas";
             this.TLPVentas.RowCount = 4;
             this.TLPVentas.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
@@ -993,7 +575,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.TLPVentas.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
             this.TLPVentas.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
             this.TLPVentas.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-            this.TLPVentas.Size = new System.Drawing.Size(760, 325);
+            this.TLPVentas.Size = new System.Drawing.Size(790, 468);
             this.TLPVentas.TabIndex = 1;
             // 
             // panel4
@@ -1002,13 +584,14 @@ namespace WindowsFormsApp1.CapaPresentacion
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panel4.BackColor = System.Drawing.Color.Teal;
+            this.TLPVentas.SetColumnSpan(this.panel4, 2);
             this.panel4.Controls.Add(this.BTNAtras);
             this.panel4.Controls.Add(this.BTNAdelante);
             this.panel4.Controls.Add(this.chart1);
-            this.panel4.Location = new System.Drawing.Point(3, 84);
+            this.panel4.Location = new System.Drawing.Point(3, 120);
             this.panel4.Name = "panel4";
             this.TLPVentas.SetRowSpan(this.panel4, 3);
-            this.panel4.Size = new System.Drawing.Size(374, 238);
+            this.panel4.Size = new System.Drawing.Size(784, 345);
             this.panel4.TabIndex = 1;
             // 
             // BTNAtras
@@ -1017,7 +600,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.BTNAtras.BackColor = System.Drawing.Color.DarkTurquoise;
             this.BTNAtras.FlatAppearance.BorderSize = 0;
             this.BTNAtras.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTNAtras.Location = new System.Drawing.Point(3, 110);
+            this.BTNAtras.Location = new System.Drawing.Point(3, 163);
             this.BTNAtras.Name = "BTNAtras";
             this.BTNAtras.Size = new System.Drawing.Size(16, 23);
             this.BTNAtras.TabIndex = 1;
@@ -1031,7 +614,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.BTNAdelante.BackColor = System.Drawing.Color.DarkTurquoise;
             this.BTNAdelante.FlatAppearance.BorderSize = 0;
             this.BTNAdelante.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTNAdelante.Location = new System.Drawing.Point(354, 110);
+            this.BTNAdelante.Location = new System.Drawing.Point(764, 163);
             this.BTNAdelante.Name = "BTNAdelante";
             this.BTNAdelante.Size = new System.Drawing.Size(16, 23);
             this.BTNAdelante.TabIndex = 2;
@@ -1045,17 +628,17 @@ namespace WindowsFormsApp1.CapaPresentacion
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.chart1.BackColor = System.Drawing.Color.Teal;
-            chartArea1.Name = "ChartArea1";
-            this.chart1.ChartAreas.Add(chartArea1);
-            legend2.Name = "Legend1";
-            this.chart1.Legends.Add(legend2);
+            chartArea2.Name = "ChartArea1";
+            this.chart1.ChartAreas.Add(chartArea2);
+            legend3.Name = "Legend1";
+            this.chart1.Legends.Add(legend3);
             this.chart1.Location = new System.Drawing.Point(15, 2);
             this.chart1.Margin = new System.Windows.Forms.Padding(2);
             this.chart1.Name = "chart1";
             this.chart1.Palette = System.Windows.Forms.DataVisualization.Charting.ChartColorPalette.None;
             this.chart1.PaletteCustomColors = new System.Drawing.Color[] {
         System.Drawing.Color.Red};
-            this.chart1.Size = new System.Drawing.Size(330, 238);
+            this.chart1.Size = new System.Drawing.Size(740, 338);
             this.chart1.TabIndex = 0;
             this.chart1.Text = "chart1";
             // 
@@ -1065,23 +648,24 @@ namespace WindowsFormsApp1.CapaPresentacion
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panel8.BackColor = System.Drawing.Color.Teal;
+            this.tableLayoutPanel5.SetColumnSpan(this.panel8, 2);
             this.panel8.Controls.Add(this.LVTotalTickets);
             this.panel8.Controls.Add(this.LVMontoPromedioTicket);
             this.panel8.Controls.Add(this.LMontoPromedioTicket);
             this.panel8.Controls.Add(this.LTotalTickets);
             this.panel8.Controls.Add(this.label6);
-            this.panel8.Location = new System.Drawing.Point(383, 246);
+            this.panel8.Location = new System.Drawing.Point(3, 378);
             this.panel8.Name = "panel8";
-            this.panel8.Size = new System.Drawing.Size(374, 76);
+            this.panel8.Size = new System.Drawing.Size(784, 119);
             this.panel8.TabIndex = 5;
             // 
             // LVTotalTickets
             // 
             this.LVTotalTickets.AutoSize = true;
             this.LVTotalTickets.ForeColor = System.Drawing.SystemColors.Control;
-            this.LVTotalTickets.Location = new System.Drawing.Point(156, 27);
+            this.LVTotalTickets.Location = new System.Drawing.Point(242, 27);
             this.LVTotalTickets.Name = "LVTotalTickets";
-            this.LVTotalTickets.Size = new System.Drawing.Size(10, 13);
+            this.LVTotalTickets.Size = new System.Drawing.Size(14, 20);
             this.LVTotalTickets.TabIndex = 7;
             this.LVTotalTickets.Text = "-";
             // 
@@ -1089,9 +673,9 @@ namespace WindowsFormsApp1.CapaPresentacion
             // 
             this.LVMontoPromedioTicket.AutoSize = true;
             this.LVMontoPromedioTicket.ForeColor = System.Drawing.SystemColors.Control;
-            this.LVMontoPromedioTicket.Location = new System.Drawing.Point(156, 50);
+            this.LVMontoPromedioTicket.Location = new System.Drawing.Point(242, 50);
             this.LVMontoPromedioTicket.Name = "LVMontoPromedioTicket";
-            this.LVMontoPromedioTicket.Size = new System.Drawing.Size(10, 13);
+            this.LVMontoPromedioTicket.Size = new System.Drawing.Size(14, 20);
             this.LVMontoPromedioTicket.TabIndex = 6;
             this.LVMontoPromedioTicket.Text = "-";
             // 
@@ -1101,7 +685,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.LMontoPromedioTicket.ForeColor = System.Drawing.SystemColors.Control;
             this.LMontoPromedioTicket.Location = new System.Drawing.Point(3, 50);
             this.LMontoPromedioTicket.Name = "LMontoPromedioTicket";
-            this.LMontoPromedioTicket.Size = new System.Drawing.Size(133, 13);
+            this.LMontoPromedioTicket.Size = new System.Drawing.Size(197, 20);
             this.LMontoPromedioTicket.TabIndex = 5;
             this.LMontoPromedioTicket.Text = "Monto promedio por ticket:";
             // 
@@ -1111,7 +695,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.LTotalTickets.ForeColor = System.Drawing.SystemColors.Control;
             this.LTotalTickets.Location = new System.Drawing.Point(3, 27);
             this.LTotalTickets.Name = "LTotalTickets";
-            this.LTotalTickets.Size = new System.Drawing.Size(87, 13);
+            this.LTotalTickets.Size = new System.Drawing.Size(124, 20);
             this.LTotalTickets.TabIndex = 4;
             this.LTotalTickets.Text = "Total de Tickets:";
             // 
@@ -1122,7 +706,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.label6.ForeColor = System.Drawing.SystemColors.Control;
             this.label6.Location = new System.Drawing.Point(3, 0);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(62, 16);
+            this.label6.Size = new System.Drawing.Size(89, 25);
             this.label6.TabIndex = 3;
             this.label6.Text = "Tickets:";
             // 
@@ -1132,12 +716,13 @@ namespace WindowsFormsApp1.CapaPresentacion
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panel7.BackColor = System.Drawing.Color.Teal;
+            this.tableLayoutPanel5.SetColumnSpan(this.panel7, 2);
             this.panel7.Controls.Add(this.chart2);
             this.panel7.Controls.Add(this.DGVVentas);
-            this.panel7.Location = new System.Drawing.Point(383, 84);
+            this.panel7.Location = new System.Drawing.Point(3, 128);
             this.panel7.Name = "panel7";
-            this.TLPVentas.SetRowSpan(this.panel7, 2);
-            this.panel7.Size = new System.Drawing.Size(374, 156);
+            this.tableLayoutPanel5.SetRowSpan(this.panel7, 2);
+            this.panel7.Size = new System.Drawing.Size(784, 244);
             this.panel7.TabIndex = 4;
             // 
             // chart2
@@ -1147,11 +732,11 @@ namespace WindowsFormsApp1.CapaPresentacion
             | System.Windows.Forms.AnchorStyles.Right)));
             this.chart2.BackColor = System.Drawing.Color.Teal;
             this.chart2.BorderlineColor = System.Drawing.Color.Teal;
-            chartArea2.Name = "ChartArea1";
-            this.chart2.ChartAreas.Add(chartArea2);
-            legend3.Name = "Legend1";
-            this.chart2.Legends.Add(legend3);
-            this.chart2.Location = new System.Drawing.Point(2, 2);
+            chartArea1.Name = "ChartArea1";
+            this.chart2.ChartAreas.Add(chartArea1);
+            legend1.Name = "Legend1";
+            this.chart2.Legends.Add(legend1);
+            this.chart2.Location = new System.Drawing.Point(3, 3);
             this.chart2.Margin = new System.Windows.Forms.Padding(2);
             this.chart2.Name = "chart2";
             this.chart2.Palette = System.Windows.Forms.DataVisualization.Charting.ChartColorPalette.SeaGreen;
@@ -1160,7 +745,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             series1.Legend = "Legend1";
             series1.Name = "Series1";
             this.chart2.Series.Add(series1);
-            this.chart2.Size = new System.Drawing.Size(368, 151);
+            this.chart2.Size = new System.Drawing.Size(778, 241);
             this.chart2.TabIndex = 6;
             this.chart2.Text = "chart2";
             this.chart2.Visible = false;
@@ -1214,7 +799,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.ControlText;
             this.DGVVentas.RowsDefaultCellStyle = dataGridViewCellStyle3;
             this.DGVVentas.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.DGVVentas.Size = new System.Drawing.Size(368, 150);
+            this.DGVVentas.Size = new System.Drawing.Size(778, 238);
             this.DGVVentas.TabIndex = 5;
             // 
             // CPeriodo
@@ -1253,16 +838,17 @@ namespace WindowsFormsApp1.CapaPresentacion
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.tableLayoutPanel1.ColumnCount = 1;
+            this.tableLayoutPanel5.SetColumnSpan(this.tableLayoutPanel1, 2);
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
             this.tableLayoutPanel1.Controls.Add(this.panel5, 0, 1);
             this.tableLayoutPanel1.Controls.Add(this.panel6, 0, 0);
-            this.tableLayoutPanel1.Location = new System.Drawing.Point(383, 3);
+            this.tableLayoutPanel1.Location = new System.Drawing.Point(3, 3);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
             this.tableLayoutPanel1.RowCount = 2;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(374, 75);
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(784, 119);
             this.tableLayoutPanel1.TabIndex = 10;
             // 
             // panel5
@@ -1274,9 +860,9 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.panel5.Controls.Add(this.LPeriodo);
             this.panel5.Controls.Add(this.BTNAdelantePVentaPor);
             this.panel5.Controls.Add(this.BTNAtrasPVentaPor);
-            this.panel5.Location = new System.Drawing.Point(3, 40);
+            this.panel5.Location = new System.Drawing.Point(3, 62);
             this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(368, 32);
+            this.panel5.Size = new System.Drawing.Size(778, 54);
             this.panel5.TabIndex = 4;
             // 
             // LPeriodoDesdeHasta
@@ -1284,9 +870,9 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.LPeriodoDesdeHasta.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.LPeriodoDesdeHasta.AutoSize = true;
             this.LPeriodoDesdeHasta.ForeColor = System.Drawing.SystemColors.Control;
-            this.LPeriodoDesdeHasta.Location = new System.Drawing.Point(123, 8);
+            this.LPeriodoDesdeHasta.Location = new System.Drawing.Point(328, 8);
             this.LPeriodoDesdeHasta.Name = "LPeriodoDesdeHasta";
-            this.LPeriodoDesdeHasta.Size = new System.Drawing.Size(132, 13);
+            this.LPeriodoDesdeHasta.Size = new System.Drawing.Size(182, 20);
             this.LPeriodoDesdeHasta.TabIndex = 6;
             this.LPeriodoDesdeHasta.Text = "00/00/0000 - 00/00/0000";
             // 
@@ -1295,9 +881,9 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.LPeriodo.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.LPeriodo.AutoSize = true;
             this.LPeriodo.ForeColor = System.Drawing.SystemColors.Control;
-            this.LPeriodo.Location = new System.Drawing.Point(163, 8);
+            this.LPeriodo.Location = new System.Drawing.Point(368, 8);
             this.LPeriodo.Name = "LPeriodo";
-            this.LPeriodo.Size = new System.Drawing.Size(65, 13);
+            this.LPeriodo.Size = new System.Drawing.Size(89, 20);
             this.LPeriodo.TabIndex = 5;
             this.LPeriodo.Text = "00/00/0000";
             // 
@@ -1307,7 +893,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.BTNAdelantePVentaPor.BackColor = System.Drawing.Color.DarkTurquoise;
             this.BTNAdelantePVentaPor.FlatAppearance.BorderSize = 0;
             this.BTNAdelantePVentaPor.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTNAdelantePVentaPor.Location = new System.Drawing.Point(352, 3);
+            this.BTNAdelantePVentaPor.Location = new System.Drawing.Point(762, 3);
             this.BTNAdelantePVentaPor.Name = "BTNAdelantePVentaPor";
             this.BTNAdelantePVentaPor.Size = new System.Drawing.Size(16, 23);
             this.BTNAdelantePVentaPor.TabIndex = 4;
@@ -1337,7 +923,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.panel6.Controls.Add(this.label4);
             this.panel6.Location = new System.Drawing.Point(3, 3);
             this.panel6.Name = "panel6";
-            this.panel6.Size = new System.Drawing.Size(368, 31);
+            this.panel6.Size = new System.Drawing.Size(778, 53);
             this.panel6.TabIndex = 3;
             // 
             // flowLayoutPanel1
@@ -1345,7 +931,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.flowLayoutPanel1.Controls.Add(this.BTNVentasPorEmpleado);
             this.flowLayoutPanel1.Controls.Add(this.BTNVentasPorProducto);
             this.flowLayoutPanel1.Controls.Add(this.BTNVentasPorCategoria);
-            this.flowLayoutPanel1.Location = new System.Drawing.Point(89, 1);
+            this.flowLayoutPanel1.Location = new System.Drawing.Point(127, 1);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
             this.flowLayoutPanel1.Size = new System.Drawing.Size(276, 27);
             this.flowLayoutPanel1.TabIndex = 2;
@@ -1397,7 +983,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.label4.ForeColor = System.Drawing.SystemColors.Control;
             this.label4.Location = new System.Drawing.Point(-3, 2);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(86, 16);
+            this.label4.Size = new System.Drawing.Size(124, 25);
             this.label4.TabIndex = 2;
             this.label4.Text = "Ventas por:";
             // 
@@ -1407,6 +993,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.tableLayoutPanel2.ColumnCount = 2;
+            this.TLPVentas.SetColumnSpan(this.tableLayoutPanel2, 2);
             this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel2.Controls.Add(this.panel10, 1, 0);
@@ -1416,7 +1003,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.tableLayoutPanel2.RowCount = 1;
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 75F));
-            this.tableLayoutPanel2.Size = new System.Drawing.Size(374, 75);
+            this.tableLayoutPanel2.Size = new System.Drawing.Size(784, 111);
             this.tableLayoutPanel2.TabIndex = 9;
             // 
             // panel10
@@ -1427,9 +1014,9 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.panel10.Controls.Add(this.BTNFiltrar);
             this.panel10.Controls.Add(this.label1);
             this.panel10.Controls.Add(this.CBGranularidad);
-            this.panel10.Location = new System.Drawing.Point(190, 3);
+            this.panel10.Location = new System.Drawing.Point(395, 3);
             this.panel10.Name = "panel10";
-            this.panel10.Size = new System.Drawing.Size(181, 69);
+            this.panel10.Size = new System.Drawing.Size(386, 105);
             this.panel10.TabIndex = 1;
             // 
             // BTNFiltrar
@@ -1452,7 +1039,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.label1.ForeColor = System.Drawing.SystemColors.Control;
             this.label1.Location = new System.Drawing.Point(3, 4);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(72, 13);
+            this.label1.Size = new System.Drawing.Size(107, 20);
             this.label1.TabIndex = 1;
             this.label1.Text = "Acumular por:";
             // 
@@ -1468,7 +1055,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             "Anual"});
             this.CBGranularidad.Location = new System.Drawing.Point(6, 19);
             this.CBGranularidad.Name = "CBGranularidad";
-            this.CBGranularidad.Size = new System.Drawing.Size(116, 21);
+            this.CBGranularidad.Size = new System.Drawing.Size(116, 28);
             this.CBGranularidad.TabIndex = 0;
             // 
             // panel9
@@ -1483,7 +1070,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.panel9.Controls.Add(this.label3);
             this.panel9.Location = new System.Drawing.Point(3, 3);
             this.panel9.Name = "panel9";
-            this.panel9.Size = new System.Drawing.Size(181, 69);
+            this.panel9.Size = new System.Drawing.Size(386, 105);
             this.panel9.TabIndex = 0;
             // 
             // label5
@@ -1493,7 +1080,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.label5.ForeColor = System.Drawing.SystemColors.Control;
             this.label5.Location = new System.Drawing.Point(3, 1);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(127, 16);
+            this.label5.Size = new System.Drawing.Size(183, 25);
             this.label5.TabIndex = 6;
             this.label5.Text = "Monto de Ventas:";
             // 
@@ -1502,7 +1089,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.DTPFiltroHasta.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.DTPFiltroHasta.Location = new System.Drawing.Point(51, 44);
             this.DTPFiltroHasta.Name = "DTPFiltroHasta";
-            this.DTPFiltroHasta.Size = new System.Drawing.Size(108, 20);
+            this.DTPFiltroHasta.Size = new System.Drawing.Size(108, 26);
             this.DTPFiltroHasta.TabIndex = 5;
             // 
             // label2
@@ -1511,7 +1098,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.label2.ForeColor = System.Drawing.SystemColors.Control;
             this.label2.Location = new System.Drawing.Point(4, 24);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(41, 13);
+            this.label2.Size = new System.Drawing.Size(60, 20);
             this.label2.TabIndex = 2;
             this.label2.Text = "Desde:";
             // 
@@ -1520,7 +1107,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.DTPFiltroDesde.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.DTPFiltroDesde.Location = new System.Drawing.Point(51, 17);
             this.DTPFiltroDesde.Name = "DTPFiltroDesde";
-            this.DTPFiltroDesde.Size = new System.Drawing.Size(108, 20);
+            this.DTPFiltroDesde.Size = new System.Drawing.Size(108, 26);
             this.DTPFiltroDesde.TabIndex = 4;
             // 
             // label3
@@ -1529,16 +1116,454 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.label3.ForeColor = System.Drawing.SystemColors.Control;
             this.label3.Location = new System.Drawing.Point(4, 45);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(38, 13);
+            this.label3.Size = new System.Drawing.Size(56, 20);
             this.label3.TabIndex = 3;
             this.label3.Text = "Hasta:";
             // 
+            // TLPGastosCompras
+            // 
+            this.TLPGastosCompras.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.TLPGastosCompras.ColumnCount = 2;
+            this.TLPGastosCompras.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.TLPGastosCompras.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.TLPGastosCompras.Controls.Add(this.panel12, 0, 2);
+            this.TLPGastosCompras.Controls.Add(this.panel11, 0, 0);
+            this.TLPGastosCompras.Location = new System.Drawing.Point(8, 102);
+            this.TLPGastosCompras.Name = "TLPGastosCompras";
+            this.TLPGastosCompras.RowCount = 6;
+            this.TLPGastosCompras.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.66667F));
+            this.TLPGastosCompras.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.66667F));
+            this.TLPGastosCompras.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 17.14286F));
+            this.TLPGastosCompras.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 15.91837F));
+            this.TLPGastosCompras.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.66667F));
+            this.TLPGastosCompras.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.66667F));
+            this.TLPGastosCompras.Size = new System.Drawing.Size(784, 469);
+            this.TLPGastosCompras.TabIndex = 7;
+            // 
+            // panel12
+            // 
+            this.panel12.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.panel12.BackColor = System.Drawing.Color.Teal;
+            this.TLPGastosCompras.SetColumnSpan(this.panel12, 2);
+            this.panel12.Controls.Add(this.BTNGastosComprasAdelante);
+            this.panel12.Controls.Add(this.BTNGastosComprasAtras);
+            this.panel12.Controls.Add(this.chart3);
+            this.panel12.Location = new System.Drawing.Point(3, 159);
+            this.panel12.Name = "panel12";
+            this.TLPGastosCompras.SetRowSpan(this.panel12, 4);
+            this.panel12.Size = new System.Drawing.Size(778, 307);
+            this.panel12.TabIndex = 1;
+            // 
+            // BTNGastosComprasAdelante
+            // 
+            this.BTNGastosComprasAdelante.Anchor = System.Windows.Forms.AnchorStyles.Right;
+            this.BTNGastosComprasAdelante.BackColor = System.Drawing.Color.DarkTurquoise;
+            this.BTNGastosComprasAdelante.FlatAppearance.BorderSize = 0;
+            this.BTNGastosComprasAdelante.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTNGastosComprasAdelante.Location = new System.Drawing.Point(759, 150);
+            this.BTNGastosComprasAdelante.Name = "BTNGastosComprasAdelante";
+            this.BTNGastosComprasAdelante.Size = new System.Drawing.Size(16, 23);
+            this.BTNGastosComprasAdelante.TabIndex = 3;
+            this.BTNGastosComprasAdelante.Text = ">>";
+            this.BTNGastosComprasAdelante.UseVisualStyleBackColor = false;
+            this.BTNGastosComprasAdelante.Click += new System.EventHandler(this.BTNGastosComprasAdelante_Click);
+            // 
+            // BTNGastosComprasAtras
+            // 
+            this.BTNGastosComprasAtras.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.BTNGastosComprasAtras.BackColor = System.Drawing.Color.DarkTurquoise;
+            this.BTNGastosComprasAtras.FlatAppearance.BorderSize = 0;
+            this.BTNGastosComprasAtras.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTNGastosComprasAtras.Location = new System.Drawing.Point(3, 150);
+            this.BTNGastosComprasAtras.Name = "BTNGastosComprasAtras";
+            this.BTNGastosComprasAtras.Size = new System.Drawing.Size(16, 23);
+            this.BTNGastosComprasAtras.TabIndex = 2;
+            this.BTNGastosComprasAtras.Text = "<<";
+            this.BTNGastosComprasAtras.UseVisualStyleBackColor = false;
+            this.BTNGastosComprasAtras.Click += new System.EventHandler(this.BTNGastosComprasAtras_Click);
+            // 
+            // chart3
+            // 
+            this.chart3.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.chart3.BackColor = System.Drawing.Color.Teal;
+            this.chart3.BorderlineColor = System.Drawing.SystemColors.Control;
+            legend4.Name = "Legend1";
+            this.chart3.Legends.Add(legend4);
+            this.chart3.Location = new System.Drawing.Point(15, 2);
+            this.chart3.Margin = new System.Windows.Forms.Padding(2);
+            this.chart3.Name = "chart3";
+            this.chart3.Palette = System.Windows.Forms.DataVisualization.Charting.ChartColorPalette.None;
+            this.chart3.Size = new System.Drawing.Size(731, 300);
+            this.chart3.TabIndex = 0;
+            this.chart3.Text = "chart3";
+            // 
+            // panel11
+            // 
+            this.panel11.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.TLPGastosCompras.SetColumnSpan(this.panel11, 2);
+            this.panel11.Controls.Add(this.tableLayoutPanel3);
+            this.panel11.Location = new System.Drawing.Point(3, 3);
+            this.panel11.Name = "panel11";
+            this.TLPGastosCompras.SetRowSpan(this.panel11, 2);
+            this.panel11.Size = new System.Drawing.Size(778, 150);
+            this.panel11.TabIndex = 0;
+            // 
+            // tableLayoutPanel3
+            // 
+            this.tableLayoutPanel3.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.tableLayoutPanel3.ColumnCount = 3;
+            this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30F));
+            this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 40F));
+            this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30F));
+            this.tableLayoutPanel3.Controls.Add(this.panel17, 0, 0);
+            this.tableLayoutPanel3.Controls.Add(this.panel13, 1, 0);
+            this.tableLayoutPanel3.Location = new System.Drawing.Point(3, 4);
+            this.tableLayoutPanel3.Name = "tableLayoutPanel3";
+            this.tableLayoutPanel3.RowCount = 2;
+            this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50.52632F));
+            this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 49.47368F));
+            this.tableLayoutPanel3.Size = new System.Drawing.Size(772, 143);
+            this.tableLayoutPanel3.TabIndex = 12;
+            // 
+            // panel17
+            // 
+            this.panel17.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.panel17.Controls.Add(this.LMontoGastosEgresos);
+            this.panel17.Location = new System.Drawing.Point(3, 3);
+            this.panel17.Name = "panel17";
+            this.panel17.Size = new System.Drawing.Size(225, 66);
+            this.panel17.TabIndex = 1;
+            // 
+            // LMontoGastosEgresos
+            // 
+            this.LMontoGastosEgresos.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.LMontoGastosEgresos.AutoSize = true;
+            this.LMontoGastosEgresos.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold);
+            this.LMontoGastosEgresos.ForeColor = System.Drawing.SystemColors.Control;
+            this.LMontoGastosEgresos.Location = new System.Drawing.Point(-2, 4);
+            this.LMontoGastosEgresos.Name = "LMontoGastosEgresos";
+            this.LMontoGastosEgresos.Size = new System.Drawing.Size(293, 25);
+            this.LMontoGastosEgresos.TabIndex = 0;
+            this.LMontoGastosEgresos.Text = "Monto de Gastos y Compras:";
+            // 
+            // panel13
+            // 
+            this.panel13.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.tableLayoutPanel3.SetColumnSpan(this.panel13, 2);
+            this.panel13.Controls.Add(this.tableLayoutPanel4);
+            this.panel13.Location = new System.Drawing.Point(234, 3);
+            this.panel13.Name = "panel13";
+            this.tableLayoutPanel3.SetRowSpan(this.panel13, 2);
+            this.panel13.Size = new System.Drawing.Size(535, 137);
+            this.panel13.TabIndex = 0;
+            // 
+            // tableLayoutPanel4
+            // 
+            this.tableLayoutPanel4.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.tableLayoutPanel4.ColumnCount = 2;
+            this.tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel4.Controls.Add(this.panel16, 0, 2);
+            this.tableLayoutPanel4.Controls.Add(this.panel15, 0, 1);
+            this.tableLayoutPanel4.Controls.Add(this.panel14, 0, 0);
+            this.tableLayoutPanel4.Location = new System.Drawing.Point(0, 3);
+            this.tableLayoutPanel4.Name = "tableLayoutPanel4";
+            this.tableLayoutPanel4.RowCount = 3;
+            this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
+            this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
+            this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
+            this.tableLayoutPanel4.Size = new System.Drawing.Size(531, 133);
+            this.tableLayoutPanel4.TabIndex = 0;
+            // 
+            // panel16
+            // 
+            this.panel16.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.tableLayoutPanel4.SetColumnSpan(this.panel16, 2);
+            this.panel16.Controls.Add(this.LGestosComprasHasta);
+            this.panel16.Controls.Add(this.BTNFiltrarGastosCompras);
+            this.panel16.Controls.Add(this.CBMesHastaGastoCompra);
+            this.panel16.Controls.Add(this.CBAnioHastaGastoCompra);
+            this.panel16.Location = new System.Drawing.Point(3, 91);
+            this.panel16.Name = "panel16";
+            this.panel16.Size = new System.Drawing.Size(525, 39);
+            this.panel16.TabIndex = 2;
+            // 
+            // LGestosComprasHasta
+            // 
+            this.LGestosComprasHasta.AutoSize = true;
+            this.LGestosComprasHasta.ForeColor = System.Drawing.SystemColors.Control;
+            this.LGestosComprasHasta.Location = new System.Drawing.Point(3, 8);
+            this.LGestosComprasHasta.Name = "LGestosComprasHasta";
+            this.LGestosComprasHasta.Size = new System.Drawing.Size(56, 20);
+            this.LGestosComprasHasta.TabIndex = 2;
+            this.LGestosComprasHasta.Text = "Hasta:";
+            // 
+            // BTNFiltrarGastosCompras
+            // 
+            this.BTNFiltrarGastosCompras.BackColor = System.Drawing.Color.Gray;
+            this.BTNFiltrarGastosCompras.FlatAppearance.BorderSize = 0;
+            this.BTNFiltrarGastosCompras.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTNFiltrarGastosCompras.ForeColor = System.Drawing.SystemColors.Control;
+            this.BTNFiltrarGastosCompras.Location = new System.Drawing.Point(251, 1);
+            this.BTNFiltrarGastosCompras.Name = "BTNFiltrarGastosCompras";
+            this.BTNFiltrarGastosCompras.Size = new System.Drawing.Size(91, 23);
+            this.BTNFiltrarGastosCompras.TabIndex = 9;
+            this.BTNFiltrarGastosCompras.Text = "Filtrar";
+            this.BTNFiltrarGastosCompras.UseVisualStyleBackColor = false;
+            this.BTNFiltrarGastosCompras.Click += new System.EventHandler(this.BTNFiltrarGastosCompras_Click);
+            // 
+            // CBMesHastaGastoCompra
+            // 
+            this.CBMesHastaGastoCompra.FormattingEnabled = true;
+            this.CBMesHastaGastoCompra.Location = new System.Drawing.Point(50, 3);
+            this.CBMesHastaGastoCompra.Name = "CBMesHastaGastoCompra";
+            this.CBMesHastaGastoCompra.Size = new System.Drawing.Size(91, 28);
+            this.CBMesHastaGastoCompra.TabIndex = 3;
+            // 
+            // CBAnioHastaGastoCompra
+            // 
+            this.CBAnioHastaGastoCompra.FormattingEnabled = true;
+            this.CBAnioHastaGastoCompra.IntegralHeight = false;
+            this.CBAnioHastaGastoCompra.Location = new System.Drawing.Point(153, 3);
+            this.CBAnioHastaGastoCompra.MaxDropDownItems = 6;
+            this.CBAnioHastaGastoCompra.Name = "CBAnioHastaGastoCompra";
+            this.CBAnioHastaGastoCompra.Size = new System.Drawing.Size(79, 28);
+            this.CBAnioHastaGastoCompra.TabIndex = 5;
+            // 
+            // panel15
+            // 
+            this.panel15.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.tableLayoutPanel4.SetColumnSpan(this.panel15, 2);
+            this.panel15.Controls.Add(this.LGestosComprasDesde);
+            this.panel15.Controls.Add(this.CBMesDesdeGastoCompra);
+            this.panel15.Controls.Add(this.CBAnioDesdeGastoCompra);
+            this.panel15.Controls.Add(this.CBGranularidadGastosCompras);
+            this.panel15.Location = new System.Drawing.Point(3, 47);
+            this.panel15.Name = "panel15";
+            this.panel15.Size = new System.Drawing.Size(525, 38);
+            this.panel15.TabIndex = 1;
+            // 
+            // LGestosComprasDesde
+            // 
+            this.LGestosComprasDesde.AutoSize = true;
+            this.LGestosComprasDesde.ForeColor = System.Drawing.SystemColors.Control;
+            this.LGestosComprasDesde.Location = new System.Drawing.Point(3, 8);
+            this.LGestosComprasDesde.Name = "LGestosComprasDesde";
+            this.LGestosComprasDesde.Size = new System.Drawing.Size(60, 20);
+            this.LGestosComprasDesde.TabIndex = 1;
+            this.LGestosComprasDesde.Text = "Desde:";
+            // 
+            // CBMesDesdeGastoCompra
+            // 
+            this.CBMesDesdeGastoCompra.FormattingEnabled = true;
+            this.CBMesDesdeGastoCompra.Location = new System.Drawing.Point(50, 3);
+            this.CBMesDesdeGastoCompra.Name = "CBMesDesdeGastoCompra";
+            this.CBMesDesdeGastoCompra.Size = new System.Drawing.Size(91, 28);
+            this.CBMesDesdeGastoCompra.TabIndex = 4;
+            // 
+            // CBAnioDesdeGastoCompra
+            // 
+            this.CBAnioDesdeGastoCompra.FormattingEnabled = true;
+            this.CBAnioDesdeGastoCompra.IntegralHeight = false;
+            this.CBAnioDesdeGastoCompra.Location = new System.Drawing.Point(153, 3);
+            this.CBAnioDesdeGastoCompra.MaxDropDownItems = 6;
+            this.CBAnioDesdeGastoCompra.Name = "CBAnioDesdeGastoCompra";
+            this.CBAnioDesdeGastoCompra.Size = new System.Drawing.Size(79, 28);
+            this.CBAnioDesdeGastoCompra.TabIndex = 6;
+            // 
+            // CBGranularidadGastosCompras
+            // 
+            this.CBGranularidadGastosCompras.BackColor = System.Drawing.SystemColors.Control;
+            this.CBGranularidadGastosCompras.FormattingEnabled = true;
+            this.CBGranularidadGastosCompras.Items.AddRange(new object[] {
+            "Mensual",
+            "Trimestral",
+            "Semestral",
+            "Anual"});
+            this.CBGranularidadGastosCompras.Location = new System.Drawing.Point(251, 3);
+            this.CBGranularidadGastosCompras.Name = "CBGranularidadGastosCompras";
+            this.CBGranularidadGastosCompras.Size = new System.Drawing.Size(91, 28);
+            this.CBGranularidadGastosCompras.TabIndex = 10;
+            // 
+            // panel14
+            // 
+            this.panel14.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.tableLayoutPanel4.SetColumnSpan(this.panel14, 2);
+            this.panel14.Controls.Add(this.label7);
+            this.panel14.Controls.Add(this.LMes);
+            this.panel14.Controls.Add(this.LAño);
+            this.panel14.Location = new System.Drawing.Point(3, 3);
+            this.panel14.Name = "panel14";
+            this.panel14.Size = new System.Drawing.Size(525, 38);
+            this.panel14.TabIndex = 0;
+            // 
+            // label7
+            // 
+            this.label7.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.label7.AutoSize = true;
+            this.label7.ForeColor = System.Drawing.SystemColors.Control;
+            this.label7.Location = new System.Drawing.Point(248, 25);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(107, 20);
+            this.label7.TabIndex = 11;
+            this.label7.Text = "Acumular por:";
+            // 
+            // LMes
+            // 
+            this.LMes.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.LMes.AutoSize = true;
+            this.LMes.ForeColor = System.Drawing.SystemColors.Control;
+            this.LMes.Location = new System.Drawing.Point(47, 25);
+            this.LMes.Name = "LMes";
+            this.LMes.Size = new System.Drawing.Size(39, 20);
+            this.LMes.TabIndex = 7;
+            this.LMes.Text = "Mes";
+            // 
+            // LAño
+            // 
+            this.LAño.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.LAño.AutoSize = true;
+            this.LAño.ForeColor = System.Drawing.SystemColors.Control;
+            this.LAño.Location = new System.Drawing.Point(150, 25);
+            this.LAño.Name = "LAño";
+            this.LAño.Size = new System.Drawing.Size(38, 20);
+            this.LAño.TabIndex = 8;
+            this.LAño.Text = "Año";
+            // 
+            // panel3
+            // 
+            this.panel3.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.panel3.Controls.Add(this.BTNGanancias);
+            this.panel3.Controls.Add(this.BTNGastosCompras);
+            this.panel3.Controls.Add(this.LReportes);
+            this.panel3.Controls.Add(this.BTNVentas);
+            this.panel3.Location = new System.Drawing.Point(7, 39);
+            this.panel3.Name = "panel3";
+            this.panel3.Size = new System.Drawing.Size(790, 46);
+            this.panel3.TabIndex = 0;
+            // 
+            // BTNGanancias
+            // 
+            this.BTNGanancias.BackColor = System.Drawing.Color.DarkTurquoise;
+            this.BTNGanancias.FlatAppearance.BorderSize = 0;
+            this.BTNGanancias.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTNGanancias.Location = new System.Drawing.Point(246, 20);
+            this.BTNGanancias.Name = "BTNGanancias";
+            this.BTNGanancias.Size = new System.Drawing.Size(75, 23);
+            this.BTNGanancias.TabIndex = 3;
+            this.BTNGanancias.Text = "Ganancias";
+            this.BTNGanancias.UseVisualStyleBackColor = false;
+            this.BTNGanancias.Click += new System.EventHandler(this.BTNGanancias_Click);
+            // 
+            // BTNGastosCompras
+            // 
+            this.BTNGastosCompras.BackColor = System.Drawing.Color.DarkTurquoise;
+            this.BTNGastosCompras.FlatAppearance.BorderSize = 0;
+            this.BTNGastosCompras.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTNGastosCompras.Location = new System.Drawing.Point(92, 20);
+            this.BTNGastosCompras.Name = "BTNGastosCompras";
+            this.BTNGastosCompras.Size = new System.Drawing.Size(147, 23);
+            this.BTNGastosCompras.TabIndex = 2;
+            this.BTNGastosCompras.Text = "Gastos / Compras";
+            this.BTNGastosCompras.UseVisualStyleBackColor = false;
+            this.BTNGastosCompras.Click += new System.EventHandler(this.BTNGastosCompras_Click);
+            // 
+            // LReportes
+            // 
+            this.LReportes.AutoSize = true;
+            this.LReportes.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.LReportes.ForeColor = System.Drawing.SystemColors.Control;
+            this.LReportes.Location = new System.Drawing.Point(7, 0);
+            this.LReportes.Name = "LReportes";
+            this.LReportes.Size = new System.Drawing.Size(105, 25);
+            this.LReportes.TabIndex = 1;
+            this.LReportes.Text = "Reportes:";
+            // 
+            // BTNVentas
+            // 
+            this.BTNVentas.BackColor = System.Drawing.Color.DarkTurquoise;
+            this.BTNVentas.FlatAppearance.BorderSize = 0;
+            this.BTNVentas.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTNVentas.Location = new System.Drawing.Point(11, 20);
+            this.BTNVentas.Name = "BTNVentas";
+            this.BTNVentas.Size = new System.Drawing.Size(75, 23);
+            this.BTNVentas.TabIndex = 0;
+            this.BTNVentas.Text = "Ventas";
+            this.BTNVentas.UseVisualStyleBackColor = false;
+            this.BTNVentas.Click += new System.EventHandler(this.BTNVentas_Click);
+            // 
+            // panel2
+            // 
+            this.panel2.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.panel2.BackColor = System.Drawing.Color.DarkTurquoise;
+            this.panel2.Controls.Add(this.LTitulo);
+            this.panel2.Location = new System.Drawing.Point(0, 0);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(805, 33);
+            this.panel2.TabIndex = 0;
+            // 
+            // LTitulo
+            // 
+            this.LTitulo.AutoSize = true;
+            this.LTitulo.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.LTitulo.Location = new System.Drawing.Point(3, 7);
+            this.LTitulo.Name = "LTitulo";
+            this.LTitulo.Size = new System.Drawing.Size(108, 29);
+            this.LTitulo.TabIndex = 0;
+            this.LTitulo.Text = "Reportes";
+            // 
+            // tableLayoutPanel5
+            // 
+            this.tableLayoutPanel5.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.tableLayoutPanel5.ColumnCount = 2;
+            this.tableLayoutPanel5.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel5.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel5.Controls.Add(this.panel7, 0, 1);
+            this.tableLayoutPanel5.Controls.Add(this.tableLayoutPanel1, 0, 0);
+            this.tableLayoutPanel5.Controls.Add(this.panel8, 0, 3);
+            this.tableLayoutPanel5.Location = new System.Drawing.Point(7, 576);
+            this.tableLayoutPanel5.Name = "tableLayoutPanel5";
+            this.tableLayoutPanel5.RowCount = 4;
+            this.tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel5.Size = new System.Drawing.Size(790, 500);
+            this.tableLayoutPanel5.TabIndex = 9;
+            // 
             // Reportes
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
+            this.AutoScroll = true;
+            this.AutoScrollMinSize = new System.Drawing.Size(830, 1120);
             this.BackColor = System.Drawing.Color.DimGray;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(800, 790);
             this.Controls.Add(this.panel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "Reportes";
@@ -1560,25 +1585,6 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.panel23.PerformLayout();
             this.panel24.ResumeLayout(false);
             this.panel24.PerformLayout();
-            this.TLPGastosCompras.ResumeLayout(false);
-            this.panel12.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.chart3)).EndInit();
-            this.panel11.ResumeLayout(false);
-            this.tableLayoutPanel3.ResumeLayout(false);
-            this.panel17.ResumeLayout(false);
-            this.panel17.PerformLayout();
-            this.panel13.ResumeLayout(false);
-            this.tableLayoutPanel4.ResumeLayout(false);
-            this.panel16.ResumeLayout(false);
-            this.panel16.PerformLayout();
-            this.panel15.ResumeLayout(false);
-            this.panel15.PerformLayout();
-            this.panel14.ResumeLayout(false);
-            this.panel14.PerformLayout();
-            this.panel3.ResumeLayout(false);
-            this.panel3.PerformLayout();
-            this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
             this.TLPVentas.ResumeLayout(false);
             this.panel4.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).EndInit();
@@ -1598,6 +1604,26 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.panel10.PerformLayout();
             this.panel9.ResumeLayout(false);
             this.panel9.PerformLayout();
+            this.TLPGastosCompras.ResumeLayout(false);
+            this.panel12.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.chart3)).EndInit();
+            this.panel11.ResumeLayout(false);
+            this.tableLayoutPanel3.ResumeLayout(false);
+            this.panel17.ResumeLayout(false);
+            this.panel17.PerformLayout();
+            this.panel13.ResumeLayout(false);
+            this.tableLayoutPanel4.ResumeLayout(false);
+            this.panel16.ResumeLayout(false);
+            this.panel16.PerformLayout();
+            this.panel15.ResumeLayout(false);
+            this.panel15.PerformLayout();
+            this.panel14.ResumeLayout(false);
+            this.panel14.PerformLayout();
+            this.panel3.ResumeLayout(false);
+            this.panel3.PerformLayout();
+            this.panel2.ResumeLayout(false);
+            this.panel2.PerformLayout();
+            this.tableLayoutPanel5.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -1704,5 +1730,6 @@ namespace WindowsFormsApp1.CapaPresentacion
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.Label label12;
         private System.Windows.Forms.Label label13;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel5;
     }
 }

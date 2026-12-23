@@ -31,9 +31,9 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Detalle));
             this.panel1 = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
-            this.BCerrar = new System.Windows.Forms.PictureBox();
             this.LNroPedido = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.LFechaConfirmacion = new System.Windows.Forms.Label();
             this.LEstado = new System.Windows.Forms.Label();
             this.LFechaPedido = new System.Windows.Forms.Label();
             this.LCodPostal = new System.Windows.Forms.Label();
@@ -53,13 +53,13 @@
             this.CCantidad = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panel4 = new System.Windows.Forms.Panel();
             this.BTNDescargar = new System.Windows.Forms.Button();
-            this.LFechaConfirmacion = new System.Windows.Forms.Label();
+            this.BCerrar = new System.Windows.Forms.PictureBox();
             this.panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.BCerrar)).BeginInit();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel4.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.BCerrar)).BeginInit();
             this.SuspendLayout();
             // 
             // panel1
@@ -67,9 +67,10 @@
             this.panel1.BackColor = System.Drawing.Color.DarkTurquoise;
             this.panel1.Controls.Add(this.label1);
             this.panel1.Controls.Add(this.BCerrar);
-            this.panel1.Location = new System.Drawing.Point(1, 1);
+            this.panel1.Location = new System.Drawing.Point(2, 2);
+            this.panel1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(473, 32);
+            this.panel1.Size = new System.Drawing.Size(710, 49);
             this.panel1.TabIndex = 0;
             this.panel1.MouseDown += new System.Windows.Forms.MouseEventHandler(this.header_MouseDown);
             // 
@@ -77,31 +78,21 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Franklin Gothic Medium", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(4, 4);
+            this.label1.Location = new System.Drawing.Point(6, 6);
+            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(90, 17);
+            this.label1.Size = new System.Drawing.Size(146, 25);
             this.label1.TabIndex = 8;
-            this.label1.Text = "Detalle Pedido";
-            // 
-            // BCerrar
-            // 
-            this.BCerrar.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.BCerrar.Image = ((System.Drawing.Image)(resources.GetObject("BCerrar.Image")));
-            this.BCerrar.Location = new System.Drawing.Point(443, 4);
-            this.BCerrar.Name = "BCerrar";
-            this.BCerrar.Size = new System.Drawing.Size(27, 23);
-            this.BCerrar.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.BCerrar.TabIndex = 5;
-            this.BCerrar.TabStop = false;
-            this.BCerrar.Click += new System.EventHandler(this.BCerrar_Click);
+            this.label1.Text = "Detalle Compra";
             // 
             // LNroPedido
             // 
             this.LNroPedido.AutoSize = true;
             this.LNroPedido.Font = new System.Drawing.Font("Franklin Gothic Medium", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.LNroPedido.Location = new System.Drawing.Point(3, 9);
+            this.LNroPedido.Location = new System.Drawing.Point(4, 14);
+            this.LNroPedido.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.LNroPedido.Name = "LNroPedido";
-            this.LNroPedido.Size = new System.Drawing.Size(80, 17);
+            this.LNroPedido.Size = new System.Drawing.Size(120, 25);
             this.LNroPedido.TabIndex = 6;
             this.LNroPedido.Text = "#00000001";
             // 
@@ -118,80 +109,99 @@
             this.panel2.Controls.Add(this.LCuit);
             this.panel2.Controls.Add(this.LNomComer);
             this.panel2.Controls.Add(this.LRazonSocial);
-            this.panel2.Location = new System.Drawing.Point(6, 8);
+            this.panel2.Location = new System.Drawing.Point(9, 12);
+            this.panel2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(456, 138);
+            this.panel2.Size = new System.Drawing.Size(684, 212);
             this.panel2.TabIndex = 1;
+            // 
+            // LFechaConfirmacion
+            // 
+            this.LFechaConfirmacion.AutoSize = true;
+            this.LFechaConfirmacion.Location = new System.Drawing.Point(286, 178);
+            this.LFechaConfirmacion.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.LFechaConfirmacion.Name = "LFechaConfirmacion";
+            this.LFechaConfirmacion.Size = new System.Drawing.Size(151, 20);
+            this.LFechaConfirmacion.TabIndex = 8;
+            this.LFechaConfirmacion.Text = "Fecha Confirmacion";
             // 
             // LEstado
             // 
             this.LEstado.AutoSize = true;
-            this.LEstado.Location = new System.Drawing.Point(3, 26);
+            this.LEstado.Location = new System.Drawing.Point(4, 40);
+            this.LEstado.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.LEstado.Name = "LEstado";
-            this.LEstado.Size = new System.Drawing.Size(40, 13);
+            this.LEstado.Size = new System.Drawing.Size(60, 20);
             this.LEstado.TabIndex = 7;
             this.LEstado.Text = "Estado";
             // 
             // LFechaPedido
             // 
             this.LFechaPedido.AutoSize = true;
-            this.LFechaPedido.Location = new System.Drawing.Point(3, 116);
+            this.LFechaPedido.Location = new System.Drawing.Point(4, 178);
+            this.LFechaPedido.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.LFechaPedido.Name = "LFechaPedido";
-            this.LFechaPedido.Size = new System.Drawing.Size(74, 13);
+            this.LFechaPedido.Size = new System.Drawing.Size(111, 20);
             this.LFechaPedido.TabIndex = 6;
             this.LFechaPedido.Text = "Fecha Emsion";
             // 
             // LCodPostal
             // 
             this.LCodPostal.AutoSize = true;
-            this.LCodPostal.Location = new System.Drawing.Point(191, 78);
+            this.LCodPostal.Location = new System.Drawing.Point(286, 120);
+            this.LCodPostal.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.LCodPostal.Name = "LCodPostal";
-            this.LCodPostal.Size = new System.Drawing.Size(72, 13);
+            this.LCodPostal.Size = new System.Drawing.Size(107, 20);
             this.LCodPostal.TabIndex = 5;
             this.LCodPostal.Text = "Codigo Postal";
             // 
             // LDireccion
             // 
             this.LDireccion.AutoSize = true;
-            this.LDireccion.Location = new System.Drawing.Point(191, 65);
+            this.LDireccion.Location = new System.Drawing.Point(286, 100);
+            this.LDireccion.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.LDireccion.Name = "LDireccion";
-            this.LDireccion.Size = new System.Drawing.Size(52, 13);
+            this.LDireccion.Size = new System.Drawing.Size(75, 20);
             this.LDireccion.TabIndex = 4;
             this.LDireccion.Text = "Direccion";
             // 
             // LTelefono
             // 
             this.LTelefono.AutoSize = true;
-            this.LTelefono.Location = new System.Drawing.Point(191, 91);
+            this.LTelefono.Location = new System.Drawing.Point(286, 140);
+            this.LTelefono.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.LTelefono.Name = "LTelefono";
-            this.LTelefono.Size = new System.Drawing.Size(49, 13);
+            this.LTelefono.Size = new System.Drawing.Size(71, 20);
             this.LTelefono.TabIndex = 3;
             this.LTelefono.Text = "Telefono";
             // 
             // LCuit
             // 
             this.LCuit.AutoSize = true;
-            this.LCuit.Location = new System.Drawing.Point(191, 52);
+            this.LCuit.Location = new System.Drawing.Point(286, 80);
+            this.LCuit.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.LCuit.Name = "LCuit";
-            this.LCuit.Size = new System.Drawing.Size(25, 13);
+            this.LCuit.Size = new System.Drawing.Size(37, 20);
             this.LCuit.TabIndex = 2;
             this.LCuit.Text = "Cuit";
             // 
             // LNomComer
             // 
             this.LNomComer.AutoSize = true;
-            this.LNomComer.Location = new System.Drawing.Point(191, 39);
+            this.LNomComer.Location = new System.Drawing.Point(286, 60);
+            this.LNomComer.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.LNomComer.Name = "LNomComer";
-            this.LNomComer.Size = new System.Drawing.Size(93, 13);
+            this.LNomComer.Size = new System.Drawing.Size(139, 20);
             this.LNomComer.TabIndex = 1;
             this.LNomComer.Text = "Nombre Comercial";
             // 
             // LRazonSocial
             // 
             this.LRazonSocial.AutoSize = true;
-            this.LRazonSocial.Location = new System.Drawing.Point(191, 26);
+            this.LRazonSocial.Location = new System.Drawing.Point(286, 40);
+            this.LRazonSocial.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.LRazonSocial.Name = "LRazonSocial";
-            this.LRazonSocial.Size = new System.Drawing.Size(67, 13);
+            this.LRazonSocial.Size = new System.Drawing.Size(99, 20);
             this.LRazonSocial.TabIndex = 0;
             this.LRazonSocial.Text = "RazonSocial";
             // 
@@ -201,18 +211,20 @@
             this.panel3.Controls.Add(this.LTotalPedido);
             this.panel3.Controls.Add(this.dataGridView1);
             this.panel3.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.panel3.Location = new System.Drawing.Point(6, 152);
+            this.panel3.Location = new System.Drawing.Point(9, 234);
+            this.panel3.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(456, 249);
+            this.panel3.Size = new System.Drawing.Size(684, 383);
             this.panel3.TabIndex = 2;
             // 
             // LTotalPedido
             // 
             this.LTotalPedido.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.LTotalPedido.AutoSize = true;
-            this.LTotalPedido.Location = new System.Drawing.Point(311, 229);
+            this.LTotalPedido.Location = new System.Drawing.Point(466, 352);
+            this.LTotalPedido.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.LTotalPedido.Name = "LTotalPedido";
-            this.LTotalPedido.Size = new System.Drawing.Size(31, 13);
+            this.LTotalPedido.Size = new System.Drawing.Size(44, 20);
             this.LTotalPedido.TabIndex = 8;
             this.LTotalPedido.Text = "Total";
             // 
@@ -239,48 +251,56 @@
             this.CPrecio,
             this.CCantidad});
             this.dataGridView1.GridColor = System.Drawing.SystemColors.Control;
-            this.dataGridView1.Location = new System.Drawing.Point(6, 3);
+            this.dataGridView1.Location = new System.Drawing.Point(9, 5);
+            this.dataGridView1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersVisible = false;
+            this.dataGridView1.RowHeadersWidth = 62;
             this.dataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dataGridView1.Size = new System.Drawing.Size(436, 214);
+            this.dataGridView1.Size = new System.Drawing.Size(671, 329);
             this.dataGridView1.TabIndex = 0;
             // 
             // CMarca
             // 
             this.CMarca.HeaderText = "Marca";
+            this.CMarca.MinimumWidth = 8;
             this.CMarca.Name = "CMarca";
-            this.CMarca.Width = 62;
+            this.CMarca.Width = 89;
             // 
             // CNombre
             // 
             this.CNombre.HeaderText = "Articulo";
+            this.CNombre.MinimumWidth = 8;
             this.CNombre.Name = "CNombre";
-            this.CNombre.Width = 67;
+            this.CNombre.Width = 98;
             // 
             // CDescripcion
             // 
             this.CDescripcion.HeaderText = "Descripcion";
+            this.CDescripcion.MinimumWidth = 8;
             this.CDescripcion.Name = "CDescripcion";
-            this.CDescripcion.Width = 88;
+            this.CDescripcion.Width = 128;
             // 
             // CContenido
             // 
             this.CContenido.HeaderText = "Contenido";
+            this.CContenido.MinimumWidth = 8;
             this.CContenido.Name = "CContenido";
-            this.CContenido.Width = 80;
+            this.CContenido.Width = 118;
             // 
             // CPrecio
             // 
             this.CPrecio.HeaderText = "Precio";
+            this.CPrecio.MinimumWidth = 8;
             this.CPrecio.Name = "CPrecio";
-            this.CPrecio.Width = 62;
+            this.CPrecio.Width = 89;
             // 
             // CCantidad
             // 
             this.CCantidad.HeaderText = "Cantidad";
+            this.CCantidad.MinimumWidth = 8;
             this.CCantidad.Name = "CCantidad";
-            this.CCantidad.Width = 74;
+            this.CCantidad.Width = 109;
             // 
             // panel4
             // 
@@ -288,9 +308,10 @@
             this.panel4.Controls.Add(this.BTNDescargar);
             this.panel4.Controls.Add(this.panel2);
             this.panel4.Controls.Add(this.panel3);
-            this.panel4.Location = new System.Drawing.Point(1, 31);
+            this.panel4.Location = new System.Drawing.Point(2, 48);
+            this.panel4.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(473, 442);
+            this.panel4.Size = new System.Drawing.Size(710, 680);
             this.panel4.TabIndex = 3;
             // 
             // BTNDescargar
@@ -300,39 +321,44 @@
             this.BTNDescargar.FlatAppearance.BorderSize = 0;
             this.BTNDescargar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTNDescargar.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.BTNDescargar.Location = new System.Drawing.Point(177, 407);
+            this.BTNDescargar.Location = new System.Drawing.Point(266, 626);
+            this.BTNDescargar.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.BTNDescargar.Name = "BTNDescargar";
-            this.BTNDescargar.Size = new System.Drawing.Size(92, 25);
+            this.BTNDescargar.Size = new System.Drawing.Size(194, 46);
             this.BTNDescargar.TabIndex = 3;
             this.BTNDescargar.Text = "Descargar PDF";
             this.BTNDescargar.UseVisualStyleBackColor = false;
             this.BTNDescargar.Click += new System.EventHandler(this.BGenPDF_Click);
             // 
-            // LFechaConfirmacion
+            // BCerrar
             // 
-            this.LFechaConfirmacion.AutoSize = true;
-            this.LFechaConfirmacion.Location = new System.Drawing.Point(191, 116);
-            this.LFechaConfirmacion.Name = "LFechaConfirmacion";
-            this.LFechaConfirmacion.Size = new System.Drawing.Size(101, 13);
-            this.LFechaConfirmacion.TabIndex = 8;
-            this.LFechaConfirmacion.Text = "Fecha Confirmacion";
+            this.BCerrar.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.BCerrar.Image = ((System.Drawing.Image)(resources.GetObject("BCerrar.Image")));
+            this.BCerrar.Location = new System.Drawing.Point(664, 6);
+            this.BCerrar.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.BCerrar.Name = "BCerrar";
+            this.BCerrar.Size = new System.Drawing.Size(40, 35);
+            this.BCerrar.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.BCerrar.TabIndex = 5;
+            this.BCerrar.TabStop = false;
+            this.BCerrar.Click += new System.EventHandler(this.BCerrar_Click);
             // 
             // Detalle
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.ClientSize = new System.Drawing.Size(475, 475);
+            this.ClientSize = new System.Drawing.Size(712, 731);
             this.ControlBox = false;
             this.Controls.Add(this.panel4);
             this.Controls.Add(this.panel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "Detalle";
-            this.Padding = new System.Windows.Forms.Padding(2);
+            this.Padding = new System.Windows.Forms.Padding(3, 3, 3, 3);
             this.Text = "Form1";
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.BCerrar)).EndInit();
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
             this.panel3.ResumeLayout(false);
@@ -340,6 +366,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.panel4.ResumeLayout(false);
             this.panel4.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.BCerrar)).EndInit();
             this.ResumeLayout(false);
 
         }

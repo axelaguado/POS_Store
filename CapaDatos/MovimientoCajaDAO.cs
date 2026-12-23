@@ -31,7 +31,12 @@ namespace WindowsFormsApp1.CapaDatos
         {
             return this.context.Movimientos_caja.FirstOrDefault(mc => mc.id_movimiento == id_movimiento);
         }
-          
+
+        public Movimiento_caja GetMovimiento(string descripcion_movimiento)
+        {
+            return this.context.Movimientos_caja.FirstOrDefault(mc => mc.descripcion_movimiento.Equals(descripcion_movimiento));
+        }
+
         public List<Movimiento_caja> GetAllActiveMovimientos()
         {
             return this.context.Movimientos_caja.Where(mc => mc.estado_movimiento == true).ToList();
@@ -40,7 +45,7 @@ namespace WindowsFormsApp1.CapaDatos
         // -- UPDATE --
         public void UpdateMovimiento(Movimiento_caja datos_modificados)
         {
-            Movimiento_caja moovimiento_modificar = this.context.Movimientos_caja.FirstOrDefault(mc => mc.id_movimiento == datos_modificados.id_tipo);
+            Movimiento_caja moovimiento_modificar = this.context.Movimientos_caja.FirstOrDefault(mc => mc.id_movimiento == datos_modificados.id_movimiento);
 
             if (moovimiento_modificar != null)
             {

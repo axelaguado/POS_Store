@@ -2,6 +2,7 @@ DROP DATABASE db_distribucion;
 USE master;  
 
 SELECT * FROM Caja
+
 SELECT * FROM Categoria_gasto
 SELECT * FROM Categoria_producto
 SELECT * FROM Cliente
@@ -25,6 +26,7 @@ SELECT * FROM Tipo_movimiento
 SELECT * FROM Tipo_usuario
 SELECT * FROM Usuario
 SELECT * FROM Venta
+ 
 
 --------------------------------------------------------------------  
 
@@ -337,7 +339,6 @@ ALTER TABLE Detalle_venta ADD CONSTRAINT CHK_subtotal_detalle CHECK (subtotal > 
 -----------------------------------------------------------------------------------------
 -- Sector Pago / Cobro --
 -----------------------------------------------------------------------------------------
-
 CREATE TABLE Metodo_pago(
   id_metodo INT IDENTITY (1, 1) NOT NULL,
   descripcion_metodo VARCHAR (100) NOT NULL,
@@ -385,8 +386,214 @@ BEGIN
 END
 GO
 
--- VErificamos el correcto funcionamiento ejecutando el codigo.  
+-- Verificamos el correcto funcionamiento ejecutando el codigo.  
 DECLARE @fecha_nacimiento DATE;
 SET @fecha_nacimiento = '1999-11-25';
 SELECT dbo.fn_CalcularEdad(@fecha_nacimiento) as Edad
+
+USE [db_distribucion];
+GO
+
+SET NOCOUNT ON;
+BEGIN TRAN;
+
+BEGIN TRY
+    -- 1. Tabla temporal en memoria con tus productos reales activos y con stock > 0
+    DECLARE @Productos TABLE (
+        idx INT IDENTITY(1,1),
+        id_producto INT,
+        precio_costo DECIMAL(18,2),
+        precio_venta DECIMAL(18,2),
+        es_por_peso BIT -- 1 = gramos (precios bajos por gramo), 0 = unidad
+    );
+
+    INSERT INTO @Productos (id_producto, precio_costo, precio_venta, es_por_peso)
+    VALUES
+        (1, 2000.00, 3000.00, 0), (2, 640.00, 1500.00, 0),   (3, 2.00, 4.50, 1),
+        (4, 2500.00, 3500.00, 0), (5, 1.82, 4.00, 1),       (6, 2.50, 5.00, 1),
+        (7, 2.00, 3.50, 1),       (8, 587.42, 3900.00, 0),  (9, 1.92, 3.60, 1),
+        (10, 0.90, 2.00, 1),      (11, 416.66, 1000.00, 0), (12, 2000.00, 3500.00, 0),
+        (13, 0.01, 1000.00, 0),   (14, 5.93, 9.00, 1),      (15, 1625.00, 2500.00, 0),
+        (16, 5.00, 8.00, 1),      (17, 580.33, 1000.00, 0), (18, 1.64, 5.00, 1),
+        (19, 1.77, 3.50, 1),      (20, 1.17, 2.40, 1),      (21, 1.63, 3.20, 1),
+        (22, 106.77, 250.00, 0),  (23, 1.00, 2.00, 1),      (24, 3.44, 5.50, 1),
+        (25, 3.00, 5.00, 1),      (26, 4700.61, 5900.00, 0),(27, 1.82, 6.50, 1),
+        (28, 1.30, 4.50, 1),      (29, 96.25, 250.00, 0),   (30, 125.00, 333.33, 0),
+        (31, 1425.00, 2500.00, 0),(32, 1.03, 2.00, 1),      (33, 357.14, 500.00, 0),
+        (35, 300.00, 2000.00, 0), (36, 5.00, 8.00, 1),      (37, 1.71, 3.40, 1),
+        (38, 1.08, 2.00, 1),      (39, 0.87, 3.00, 1),      (40, 1.50, 3.00, 1),
+        (41, 975.00, 1500.00, 0), (42, 2500.00, 4000.00, 0),(43, 2500.00, 3500.00, 0),
+        (44, 1.90, 4.20, 1),      (45, 2500.00, 4000.00, 0),(46, 5.50, 8.00, 1),
+        (53, 150.00, 400.00, 0),  (54, 25000.00, 30000.00, 0),(56, 1250.00, 2500.00, 0),
+        (57, 2200.00, 3500.00, 0),(62, 2200.00, 3500.00, 0),(63, 2200.00, 3500.00, 0);
+
+    DECLARE @totalProds INT = (SELECT COUNT(*) FROM @Productos);
+
+    -- 2. Variables de control de fechas y turnos
+    DECLARE @fechaActual DATE = '2026-01-01';
+    DECLARE @fechaFin DATE = '2026-12-20';
+
+    WHILE @fechaActual <= @fechaFin
+    BEGIN
+        DECLARE @turno INT = 1; -- 1: Mañana (User 2), 2: Tarde (User 3), 3: Noche (User 4)
+
+        WHILE @turno <= 3
+        BEGIN
+            DECLARE @idUsuario INT, @fechaApertura DATETIME, @fechaCierre DATETIME;
+            DECLARE @saldoInicial DECIMAL(18,2) = 10000.00;
+            DECLARE @idCaja INT;
+
+            IF @turno = 1
+            BEGIN
+                SET @idUsuario = 2;
+                SET @fechaApertura = DATEADD(HOUR, 6, CAST(@fechaActual AS DATETIME));
+                SET @fechaCierre   = DATEADD(MINUTE, 59, DATEADD(HOUR, 11, CAST(@fechaActual AS DATETIME)));
+            END
+            ELSE IF @turno = 2
+            BEGIN
+                SET @idUsuario = 3;
+                SET @fechaApertura = DATEADD(MINUTE, 1, DATEADD(HOUR, 12, CAST(@fechaActual AS DATETIME)));
+                SET @fechaCierre   = DATEADD(MINUTE, 59, DATEADD(HOUR, 17, CAST(@fechaActual AS DATETIME)));
+            END
+            ELSE
+            BEGIN
+                SET @idUsuario = 4;
+                SET @fechaApertura = DATEADD(HOUR, 18, CAST(@fechaActual AS DATETIME));
+                SET @fechaCierre   = DATEADD(MINUTE, 59, DATEADD(HOUR, 23, CAST(@fechaActual AS DATETIME)));
+            END
+
+            -- Insertamos la Caja inicialmente con saldos base y luego actualizamos el cierre exacto
+            INSERT INTO Caja (id_usuario, fecha_apertura, fecha_cierre, saldo_inicial, saldo_cierre, saldo_esperado, estado_caja)
+            VALUES (@idUsuario, @fechaApertura, @fechaCierre, @saldoInicial, 0, 0, 0);
+            SET @idCaja = SCOPE_IDENTITY();
+
+            -- Movimientos manuales ocasionales para dar realismo (1 ingreso cada 4 turnos, 1 egreso cada 3 turnos)
+            IF (ABS(CHECKSUM(NEWID())) % 4 = 0)
+            BEGIN
+                INSERT INTO Movimiento_caja (id_caja, id_tipo, monto_movimiento, descripcion_movimiento, fecha_movimiento, estado_movimiento)
+                VALUES (@idCaja, 2, 5000.00, 'Ingreso de cambio chico', DATEADD(MINUTE, 15, @fechaApertura), 1);
+            END
+
+            IF (ABS(CHECKSUM(NEWID())) % 3 = 0)
+            BEGIN
+                INSERT INTO Movimiento_caja (id_caja, id_tipo, monto_movimiento, descripcion_movimiento, fecha_movimiento, estado_movimiento)
+                VALUES (@idCaja, 1, 1500.00, 'Gasto bolsas y limpieza', DATEADD(MINUTE, 120, @fechaApertura), 1);
+            END
+
+            -- 3. Generamos exactamente 10 ventas para este turno
+            DECLARE @v INT = 1;
+            WHILE @v <= 10
+            BEGIN
+                -- Distribuimos las 10 ventas a lo largo de las ~5.5 horas del turno (cada 30 mins aprox)
+                DECLARE @fechaVenta DATETIME = DATEADD(MINUTE, (@v * 30) + (ABS(CHECKSUM(NEWID())) % 10), @fechaApertura);
+                
+                -- ~5% de las ventas serán canceladas (estado_venta = 0) para dar realismo a reportes y auditoría
+                DECLARE @estadoVenta BIT = CASE WHEN (ABS(CHECKSUM(NEWID())) % 20 = 0) THEN 0 ELSE 1 END;
+
+                DECLARE @idVenta INT;
+                INSERT INTO Venta (id_caja, id_cliente, fecha_venta, monto_venta, estado_venta)
+                VALUES (@idCaja, 1, @fechaVenta, 0, @estadoVenta);
+                SET @idVenta = SCOPE_IDENTITY();
+
+                -- Cada venta tendrá entre 1 y 3 productos distintos
+                DECLARE @cantItems INT = 1 + (ABS(CHECKSUM(NEWID())) % 3);
+                DECLARE @i INT = 1;
+                DECLARE @montoTotalVenta DECIMAL(18,2) = 0;
+
+                WHILE @i <= @cantItems
+                BEGIN
+                    DECLARE @randIdx INT = 1 + (ABS(CHECKSUM(NEWID())) % @totalProds);
+                    DECLARE @idProd INT, @pCosto DECIMAL(18,2), @pVenta DECIMAL(18,2), @esPeso BIT;
+
+                    SELECT @idProd = id_producto, @pCosto = precio_costo, @pVenta = precio_venta, @esPeso = es_por_peso
+                    FROM @Productos WHERE idx = @randIdx;
+
+                    -- Si es por peso: 500g, 1000g, 1500g o 2000g. Si es por unidad: 1 o 2 unidades.
+                    DECLARE @cantidad INT = CASE 
+                        WHEN @esPeso = 1 THEN (1 + (ABS(CHECKSUM(NEWID())) % 4)) * 500
+                        ELSE 1 + (ABS(CHECKSUM(NEWID())) % 2)
+                    END;
+
+                    DECLARE @subtotal DECIMAL(18,2) = ROUND(@cantidad * @pVenta, 2);
+                    SET @montoTotalVenta = @montoTotalVenta + @subtotal;
+
+                    INSERT INTO Detalle_venta (id_venta, id_producto, cantidad_producto, precio_costo, precio_unitario, subtotal)
+                    VALUES (@idVenta, @idProd, @cantidad, @pCosto, @pVenta, @subtotal);
+
+                    SET @i = @i + 1;
+                END
+
+                -- Actualizamos el monto total de la cabecera Venta
+                UPDATE Venta SET monto_venta = @montoTotalVenta WHERE id_venta = @idVenta;
+
+                -- 4. Generamos el Pago y (si es Efectivo y sobra cambio) el Movimiento de Vuelto
+                DECLARE @idMetodo INT = 1 + (ABS(CHECKSUM(NEWID())) % 4); -- 1: Efectivo, 2: Transf, 3: Debito, 4: Credito
+
+                IF @idMetodo = 1
+                BEGIN
+                    -- Redondeamos al billete de $1000 o $5000 superior para simular pago en efectivo real
+                    DECLARE @importePagado DECIMAL(18,2) = CEILING(@montoTotalVenta / 1000.0) * 1000.0;
+                    -- A veces paga con billete más grande (+1000 o +2000) para generar vuelto frecuente
+                    IF (ABS(CHECKSUM(NEWID())) % 2 = 0)
+                        SET @importePagado = @importePagado + 1000.00;
+
+                    INSERT INTO Pago (id_venta, id_metodo, importe_pago, fecha_pago, estado_pago)
+                    VALUES (@idVenta, 1, @importePagado, @fechaVenta, @estadoVenta);
+
+                    DECLARE @vuelto DECIMAL(18,2) = @importePagado - @montoTotalVenta;
+                    IF @vuelto > 0
+                    BEGIN
+                        INSERT INTO Movimiento_caja (id_caja, id_tipo, monto_movimiento, descripcion_movimiento, fecha_movimiento, estado_movimiento)
+                        VALUES (@idCaja, 1, @vuelto, 'Vuelto correspondiente a la Venta #' + CAST(@idVenta AS VARCHAR), @fechaVenta, @estadoVenta);
+                    END
+                END
+                ELSE
+                BEGIN
+                    -- Métodos electrónicos pagan el monto exacto
+                    INSERT INTO Pago (id_venta, id_metodo, importe_pago, fecha_pago, estado_pago)
+                    VALUES (@idVenta, @idMetodo, @montoTotalVenta, @fechaVenta, @estadoVenta);
+                END
+
+                SET @v = @v + 1;
+            END
+
+            -- 5. Calculamos y cerramos los saldos exactos de la Caja según tus reglas de arqueo
+            DECLARE @pagosEfectivo DECIMAL(18,2) = ISNULL((
+                SELECT SUM(p.importe_pago)
+                FROM Pago p
+                INNER JOIN Venta v ON p.id_venta = v.id_venta
+                WHERE v.id_caja = @idCaja AND v.estado_venta = 1 AND p.estado_pago = 1 AND p.id_metodo = 1
+            ), 0);
+
+            DECLARE @ingresosCaja DECIMAL(18,2) = ISNULL((
+                SELECT SUM(monto_movimiento)
+                FROM Movimiento_caja
+                WHERE id_caja = @idCaja AND estado_movimiento = 1 AND id_tipo = 2
+            ), 0);
+
+            DECLARE @egresosCaja DECIMAL(18,2) = ISNULL((
+                SELECT SUM(monto_movimiento)
+                FROM Movimiento_caja
+                WHERE id_caja = @idCaja AND estado_movimiento = 1 AND id_tipo = 1
+            ), 0);
+
+            DECLARE @saldoEsperado DECIMAL(18,2) = @saldoInicial + @pagosEfectivo + @ingresosCaja - @egresosCaja;
+
+            UPDATE Caja
+            SET saldo_esperado = @saldoEsperado,
+                saldo_cierre = @saldoEsperado
+            WHERE id_caja = @idCaja;
+
+            SET @turno = @turno + 1;
+        END
+		SET @fechaActual = DATEADD(DAY, 1, @fechaActual);
+END
+COMMIT TRAN;
+PRINT 'Carga masiva completada con éxito (1.062 cajas y 10.620 ventas generadas).';
+END TRY
+BEGIN CATCH
+ROLLBACK TRAN;
+PRINT 'Error en la carga masiva: ' + ERROR_MESSAGE();
+END CATCH;
+GO
  

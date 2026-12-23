@@ -26,8 +26,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             InitializeComponent();
             this.cargarPBienvenida();
             this.SetUpTimer();
-            this.SetUpAvailableMenuEmpleado();
-            this.SetUpAvailableMenuGerente();
+            this.LoadInit();
         }
 
         // Permiteel despalzamiento del formulario por la pantalla.
@@ -41,6 +40,21 @@ namespace WindowsFormsApp1.CapaPresentacion
         {
             ReleaseCapture();
             SendMessage(this.Handle, 0x112, 0xf012, 0);
+        }
+
+        public void LoadInit() 
+        {
+            if (!this.TipoUsuarioAutorizado()) 
+            {
+                this.SetUpAvailableMenuEmpleado();
+            }
+
+            if (!this.AutorizadoGerente()) 
+            {
+                this.SetUpAvailableMenuGerente();
+            }
+
+            Session.Iniciar(this.session);
         }
 
         public string GetUsernameSession() 
@@ -84,7 +98,6 @@ namespace WindowsFormsApp1.CapaPresentacion
         }
 
         // ---------------
-
         public void cargarPBienvenida()
         {
             this.BBienvenida.Text = "Bienvenido, " + this.session.nombre + " " + this.session.apellido;
@@ -162,7 +175,7 @@ namespace WindowsFormsApp1.CapaPresentacion
 
         private void BGestionUsuarios_Click(object sender, EventArgs e)
         {
-            if (!this.Autorizado()) return;
+            if (!this.TipoUsuarioAutorizado()) return;
 
             if (!this.AutorizadoGerente()) return;
 
@@ -178,7 +191,7 @@ namespace WindowsFormsApp1.CapaPresentacion
         }
         private void BGestionProveedor_Click(object sender, EventArgs e)
         {
-            if (!this.Autorizado()) return;
+            if (!this.TipoUsuarioAutorizado()) return;
 
             this.AbrirFormHijo(new GestionProveedor(this));
             this.LightOff(sender);
@@ -193,7 +206,7 @@ namespace WindowsFormsApp1.CapaPresentacion
 
         private void BTGestionCompras_Click(object sender, EventArgs e)
         {
-            if (!this.Autorizado()) return;
+            if (!this.TipoUsuarioAutorizado()) return;
 
             this.AbrirFormHijo(new GestionCompras(this));
             this.LightOff(sender);
@@ -201,7 +214,7 @@ namespace WindowsFormsApp1.CapaPresentacion
         } 
         private void BTGastos_Click(object sender, EventArgs e)
         {
-            if (!this.Autorizado()) return;
+            if (!this.TipoUsuarioAutorizado()) return;
 
             this.AbrirFormHijo(new GestionGastos(this));
             this.LightOff(sender);
@@ -217,7 +230,7 @@ namespace WindowsFormsApp1.CapaPresentacion
 
         private void BReportes_Click(object sender, EventArgs e)
         {
-            if (!this.Autorizado()) return;
+            if (!this.TipoUsuarioAutorizado()) return;
 
             this.AbrirFormHijo(new Reportes(this));
             this.LightOff(sender);
@@ -226,7 +239,7 @@ namespace WindowsFormsApp1.CapaPresentacion
 
         private void BBackUp_Click(object sender, EventArgs e)
         {
-            if (!this.Autorizado()) return;
+            if (!this.TipoUsuarioAutorizado()) return;
 
             this.AbrirFormHijo(new BackUp(this));
             this.LightOff(sender);
@@ -234,7 +247,7 @@ namespace WindowsFormsApp1.CapaPresentacion
              
         }
 
-        public bool Autorizado() 
+        public bool TipoUsuarioAutorizado() 
         {
             if ((this.GetTipoPerfilSession() == "Administrador") || this.GetTipoPerfilSession() == ("Gerente"))
             {
@@ -268,23 +281,23 @@ namespace WindowsFormsApp1.CapaPresentacion
         {
             List<Control> available = new List<Control>
             {
-                this.BGestionClientes,
-                this.BGestionProductos,
-                this.BVentas,
-                this.BCerrarSession
+                this.PMenuGestionClientes,
+                this.PMenuGestionProductos,
+                this.PMenuVentas,
+                this.PMenuCerrarSesion
             };
 
-            Control.ControlCollection controles = this.PMenu.Controls;
+            Control.ControlCollection controles = this.flowLayoutPanel1.Controls;
 
             // 2. Modificas o seteas propiedades en lote usando un bucle
             foreach (Control ctrl in controles)
             {
-                if (!this.Autorizado() && !available.Contains(ctrl)) 
+                if (!this.TipoUsuarioAutorizado() && !available.Contains(ctrl)) 
                 { 
-                    ctrl.ForeColor = Color.Gray; // Ejemplo: Desactivar todos
+                        ctrl.Visible = false; // Ejemplo: Desactivar todos
                 }
             }
-
+            
             // Faltaria Reportes, BackUp y Cerrar
         }
 
@@ -292,18 +305,18 @@ namespace WindowsFormsApp1.CapaPresentacion
         {
             List<Control> notAvailable = new List<Control>
             {
-                this.BGestionUsuarios,
-                this.BBackUp
+                this.PMenuGestionUsuarios,
+                this.PMenuBackup
             };
 
-            Control.ControlCollection controles = this.PMenu.Controls;
+            Control.ControlCollection controles = this.flowLayoutPanel1.Controls;
 
             // 2. Modificas o seteas propiedades en lote usando un bucle
             foreach (Control ctrl in controles)
             {
                 if (!this.AutorizadoGerente() && notAvailable.Contains(ctrl))
                 {
-                    ctrl.ForeColor = Color.Gray; // Ejemplo: Desactivar todos
+                    ctrl.Visible = false; // Ejemplo: Desactivar todos
                 }
             }
 
@@ -314,14 +327,17 @@ namespace WindowsFormsApp1.CapaPresentacion
         { 
             Button boton = sender as Button;
 
-            foreach(Control control in this.PMenu.Controls)
+            foreach (Control control in this.flowLayoutPanel1.Controls)
             {
-                if (control is Button) 
-                { 
-                    if(control.Name != boton.Name) 
+                foreach (Control control2 in control.Controls) 
+                {
+                    if (control2 is Button)
                     {
-                        control.BackColor = System.Drawing.Color.DarkSlateGray;
-                    }          
+                        if (control2.Name != boton.Name)
+                        {
+                            control2.BackColor = System.Drawing.Color.DarkSlateGray;
+                        }
+                    }
                 }
             }
         

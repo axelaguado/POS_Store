@@ -739,6 +739,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             if (lista == null || lista.Count == 0)
             {
                 List<ReporteVentaEmpleadoDTO> reporte = new List<ReporteVentaEmpleadoDTO>();
+                this.DGVVentas.DataSource = null;
                 this.DGVVentas.DataSource = this.LoadTable(reporte);
 
                 this.LVTotalTickets.Text = "-";
@@ -777,6 +778,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             if (lista == null || lista.Count == 0)
             {
                 List<ReporteVentaProductoDTO> reporte = new List<ReporteVentaProductoDTO>();
+                this.DGVVentas.DataSource = null;
                 this.DGVVentas.DataSource = this.LoadTable(reporte);
                  
                 return;
@@ -1316,7 +1318,8 @@ namespace WindowsFormsApp1.CapaPresentacion
                     case "Mensual":
 
                         this.PEmpleadoPeriodoHasta = this.PEmpleadoPeriodoDesde.AddMilliseconds(-1);
-                        this.PEmpleadoPeriodoDesde = this.PEmpleadoPeriodoHasta.AddMonths(-1).AddMilliseconds(1);
+                        // this.PEmpleadoPeriodoDesde = this.PEmpleadoPeriodoHasta.AddMonths(-1).AddMilliseconds(1);
+                        this.PEmpleadoPeriodoDesde = new DateTime(this.PEmpleadoPeriodoDesde.Year, this.PEmpleadoPeriodoDesde.Month, 1).AddMonths(-1);
 
                         if (this.FiltroDesdeHasta)
                         {
@@ -1352,7 +1355,7 @@ namespace WindowsFormsApp1.CapaPresentacion
                     case "Trimestral":
 
                         this.PEmpleadoPeriodoHasta = this.PEmpleadoPeriodoDesde.AddMilliseconds(-1);
-                        this.PEmpleadoPeriodoDesde = this.PEmpleadoPeriodoHasta.AddMonths(-3).AddMilliseconds(1);
+                        this.PEmpleadoPeriodoDesde = new DateTime(this.PEmpleadoPeriodoDesde.Year, this.PEmpleadoPeriodoDesde.Month, 1).AddMonths(-3);
 
                         if (this.FiltroDesdeHasta)
                         {
@@ -1387,7 +1390,7 @@ namespace WindowsFormsApp1.CapaPresentacion
 
                     case "Semestral":
                         this.PEmpleadoPeriodoHasta = this.PEmpleadoPeriodoDesde.AddMilliseconds(-1);
-                        this.PEmpleadoPeriodoDesde = this.PEmpleadoPeriodoHasta.AddMonths(-6).AddMilliseconds(1);
+                        this.PEmpleadoPeriodoDesde = new DateTime(this.PEmpleadoPeriodoDesde.Year, this.PEmpleadoPeriodoDesde.Month, 1).AddMonths(-6);
 
                         if (this.FiltroDesdeHasta)
                         {
@@ -1422,7 +1425,7 @@ namespace WindowsFormsApp1.CapaPresentacion
 
                     case "Anual":
                         this.PEmpleadoPeriodoHasta = this.PEmpleadoPeriodoDesde.AddMilliseconds(-1);
-                        this.PEmpleadoPeriodoDesde = this.PEmpleadoPeriodoHasta.AddYears(-1).AddMilliseconds(1);
+                        this.PEmpleadoPeriodoDesde = new DateTime(this.PEmpleadoPeriodoDesde.Year, this.PEmpleadoPeriodoDesde.Month, 1).AddYears(-1);
 
                         if (this.FiltroDesdeHasta)
                         {

@@ -79,20 +79,23 @@ namespace WindowsFormsApp1.CapaPresentacion
             List<Movimiento_caja> movimientos = this.cajaCierre.movimientos.ToList();
 
             // Movimientos.
-            this.Ingresos.Text = movimientos.Where(m => m.id_tipo == 3).Sum(m => m.monto_movimiento).ToString();
-            this.Egresos.Text = movimientos.Where(m => m.id_tipo == 2).Sum(m => m.monto_movimiento).ToString();
+            this.Ingresos.Text = movimientos.Where(m => m.id_tipo == 2 && m.estado_movimiento == true).Sum(m => m.monto_movimiento).ToString();
+            this.Egresos.Text = movimientos.Where(m => m.id_tipo == 1 && m.estado_movimiento == true).Sum(m => m.monto_movimiento).ToString();
 
-            // Necesito un metodo para calcular movimientos. --> esto quedo, no se a que hace referencia.
+            // Necesito un metodo para calcular movimientos. --> esto quedo, no se a que hace referencia. (Basicamente todos estos metodos que acumulan ddeberian estar en CN_Caja)
         }
 
         public void LoadVentas()
         {
             // Todas las ventas.
-            List<Venta> ventas = this.cajaCierre.ventas.ToList();
+            List<Venta> ventas = this.cajaCierre.ventas.Where(v => v.estado_venta == true).ToList();
 
             // Ventas.
             this.CantVentas.Text = ventas.Count.ToString();
-            this.CantProductos.Text = ventas.Sum(v => v.detalles.Count).ToString();
+            this.UnidadesVendidas.Text = ventas.SelectMany(v => v.detalles)  
+                                             .Sum(d => d.cantidad_producto)
+                                             .ToString();  
+
             // Si quisiera calcular la cantida de unidades totales de producto --> this.cajaCierre.ventas.Select(v => v.detalles).Sum(d => d.cantidad_producto) --> falta acumular la cantidad de cada detalle
             this.MontoTotal.Text = ventas.Sum(v => v.monto_venta).ToString();
 
@@ -107,15 +110,14 @@ namespace WindowsFormsApp1.CapaPresentacion
                                         .ToList();
 
             // Para podercalcular las compras en efectivo a los pagos debemos restarle los vueltos dados del mismo.
-            List<Movimiento_caja> movimientos = this.cajaCierre.movimientos.ToList();
+            // List<Movimiento_caja> movimientos = this.cajaCierre.movimientos.ToList();
 
-            decimal pagos_efectivo = pagos.Where(p => p.id_metodo == 1).Sum(p => p.importe_pago);
-            decimal vueltos = movimientos.Where(m => m.id_tipo == 4).Sum(m => m.monto_movimiento);
+            decimal pagos_efectivo = pagos.Where(p => p.id_metodo == 1 && p.estado_pago == true).Sum(p => p.importe_pago);
+            // decimal vueltos = movimientos.Where(m => m.id_tipo == 4).Sum(m => m.monto_movimiento);
 
             // Pagos.
-            this.Efectivo.Text = decimal.Round((pagos_efectivo - vueltos), 2).ToString();
-
-            this.Otros.Text = pagos.Where(p => p.id_metodo != 1).Sum(p => p.importe_pago).ToString();
+            this.Efectivo.Text = decimal.Round(pagos_efectivo, 2).ToString();
+            this.Otros.Text = pagos.Where(p => p.id_metodo != 1 && p.estado_pago == true).Sum(p => p.importe_pago).ToString();
 
             // Necesito un metodo para calcular pagos.
         }
@@ -128,25 +130,24 @@ namespace WindowsFormsApp1.CapaPresentacion
             // Todos los pagos
             List<Pago> pagos = this.cajaCierre.ventas
                                         .SelectMany(v => v.pagos)
+                                        .Where(p => p.estado_pago == true)
                                         .ToList();
 
-            List<Movimiento_caja> movimientos = this.cajaCierre.movimientos.ToList();
+            List<Movimiento_caja> movimientos = this.cajaCierre.movimientos.Where(m => m.estado_movimiento == true).ToList();
 
             decimal pagos_efectivo = pagos.Where(p => p.id_metodo == 1).Sum(p => p.importe_pago);
-            decimal vueltos = movimientos.Where(m => m.id_tipo == 4).Sum(p => p.monto_movimiento);
 
             // Saldo.
             this.SaldoInicial.Text = this.cajaCierre.saldo_inicial.ToString();
 
             // Valores asociados
-            decimal ventas_efectivo = pagos_efectivo - vueltos;
-            decimal ingresosTotal = movimientos.Where(m => m.id_tipo == 3).Sum(p => p.monto_movimiento);
-            decimal egresosTotal = movimientos.Where(m => m.id_tipo == 2).Sum(p => p.monto_movimiento);
+            // decimal ventas_efectivo = pagos_efectivo - vueltos;
+            decimal ingresosTotal = movimientos.Where(m => m.id_tipo == 2).Sum(p => p.monto_movimiento);
+            decimal egresosTotal = movimientos.Where(m => m.id_tipo == 1).Sum(p => p.monto_movimiento);
 
-            this.SaldoEsperado.Text = (this.cajaCierre.saldo_inicial + ventas_efectivo + ingresosTotal - egresosTotal).ToString();
+            this.SaldoEsperado.Text = (this.cajaCierre.saldo_inicial + pagos_efectivo + ingresosTotal - egresosTotal).ToString();
 
             this.LVDiferencia.Text = string.Empty;
-
             // Necesito un metodo para calcular saldo. 
         }
 
@@ -167,11 +168,13 @@ namespace WindowsFormsApp1.CapaPresentacion
                 }
             }
 
+            decimal.TryParse(this.SaldoEsperado.Text, out decimal saldo_esperado);
             decimal.TryParse(this.TBSaldoCierre.Text, out decimal saldo_cierre);
 
             CN_Caja caja = new CN_Caja();
 
             this.cajaCierre.fecha_cierre = DateTime.Now; // Probamos luego con una fecha < a fecha apertura.
+            this.cajaCierre.saldo_esperado = saldo_esperado;
             this.cajaCierre.saldo_cierre = saldo_cierre;
 
             try
@@ -263,7 +266,7 @@ namespace WindowsFormsApp1.CapaPresentacion
             // -----
             // Ventas
             Texto_Html = Texto_Html.Replace("{{cantidad_ventas}}", this.CantVentas.Text);
-            Texto_Html = Texto_Html.Replace("{{cantidad_productos}}", this.CantProductos.Text);
+            Texto_Html = Texto_Html.Replace("{{cantidad_productos}}", this.UnidadesVendidas.Text);
             Texto_Html = Texto_Html.Replace("{{ventas_total}}", this.MontoTotal.Text);
 
             // -----
