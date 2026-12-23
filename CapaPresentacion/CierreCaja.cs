@@ -136,7 +136,6 @@ namespace WindowsFormsApp1.CapaPresentacion
             List<Movimiento_caja> movimientos = this.cajaCierre.movimientos.Where(m => m.estado_movimiento == true).ToList();
 
             decimal pagos_efectivo = pagos.Where(p => p.id_metodo == 1).Sum(p => p.importe_pago);
-            decimal vueltos = movimientos.Where(m => m.id_tipo == 1).Sum(p => p.monto_movimiento);
 
             // Saldo.
             this.SaldoInicial.Text = this.cajaCierre.saldo_inicial.ToString();
@@ -169,11 +168,13 @@ namespace WindowsFormsApp1.CapaPresentacion
                 }
             }
 
+            decimal.TryParse(this.SaldoEsperado.Text, out decimal saldo_esperado);
             decimal.TryParse(this.TBSaldoCierre.Text, out decimal saldo_cierre);
 
             CN_Caja caja = new CN_Caja();
 
             this.cajaCierre.fecha_cierre = DateTime.Now; // Probamos luego con una fecha < a fecha apertura.
+            this.cajaCierre.saldo_esperado = saldo_esperado;
             this.cajaCierre.saldo_cierre = saldo_cierre;
 
             try

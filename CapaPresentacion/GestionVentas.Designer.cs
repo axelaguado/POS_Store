@@ -37,8 +37,6 @@
             this.panel2 = new System.Windows.Forms.Panel();
             this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
             this.panel4 = new System.Windows.Forms.Panel();
-            this.TBPrecio = new System.Windows.Forms.TextBox();
-            this.label6 = new System.Windows.Forms.Label();
             this.NUDCantidad = new System.Windows.Forms.NumericUpDown();
             this.BTNAddCarrito = new System.Windows.Forms.Button();
             this.label2 = new System.Windows.Forms.Label();
@@ -200,8 +198,6 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.tableLayoutPanel2.SetColumnSpan(this.panel4, 2);
-            this.panel4.Controls.Add(this.TBPrecio);
-            this.panel4.Controls.Add(this.label6);
             this.panel4.Controls.Add(this.NUDCantidad);
             this.panel4.Controls.Add(this.BTNAddCarrito);
             this.panel4.Controls.Add(this.label2);
@@ -215,29 +211,9 @@
             this.panel4.Size = new System.Drawing.Size(748, 284);
             this.panel4.TabIndex = 0;
             // 
-            // TBPrecio
-            // 
-            this.TBPrecio.Location = new System.Drawing.Point(346, 52);
-            this.TBPrecio.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.TBPrecio.Name = "TBPrecio";
-            this.TBPrecio.Size = new System.Drawing.Size(120, 26);
-            this.TBPrecio.TabIndex = 8;
-            this.TBPrecio.Validating += new System.ComponentModel.CancelEventHandler(this.TBPrecio_Validating);
-            // 
-            // label6
-            // 
-            this.label6.AutoSize = true;
-            this.label6.ForeColor = System.Drawing.SystemColors.Control;
-            this.label6.Location = new System.Drawing.Point(260, 55);
-            this.label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(57, 20);
-            this.label6.TabIndex = 7;
-            this.label6.Text = "Precio:";
-            // 
             // NUDCantidad
             // 
-            this.NUDCantidad.Location = new System.Drawing.Point(346, 6);
+            this.NUDCantidad.Location = new System.Drawing.Point(349, 30);
             this.NUDCantidad.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.NUDCantidad.Maximum = new decimal(new int[] {
             10000,
@@ -253,7 +229,6 @@
             this.NUDCantidad.Size = new System.Drawing.Size(120, 26);
             this.NUDCantidad.TabIndex = 6;
             this.NUDCantidad.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            this.NUDCantidad.ThousandsSeparator = true;
             this.NUDCantidad.UpDownAlign = System.Windows.Forms.LeftRightAlignment.Left;
             this.NUDCantidad.Value = new decimal(new int[] {
             1,
@@ -280,7 +255,7 @@
             // 
             this.label2.AutoSize = true;
             this.label2.ForeColor = System.Drawing.SystemColors.Control;
-            this.label2.Location = new System.Drawing.Point(260, 9);
+            this.label2.Location = new System.Drawing.Point(264, 33);
             this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(77, 20);
@@ -291,7 +266,7 @@
             // 
             this.label1.AutoSize = true;
             this.label1.ForeColor = System.Drawing.SystemColors.Control;
-            this.label1.Location = new System.Drawing.Point(4, 9);
+            this.label1.Location = new System.Drawing.Point(7, 33);
             this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(63, 20);
@@ -300,7 +275,7 @@
             // 
             // TBCodigoProducto
             // 
-            this.TBCodigoProducto.Location = new System.Drawing.Point(78, 6);
+            this.TBCodigoProducto.Location = new System.Drawing.Point(78, 30);
             this.TBCodigoProducto.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.TBCodigoProducto.Name = "TBCodigoProducto";
             this.TBCodigoProducto.Size = new System.Drawing.Size(148, 26);
@@ -1322,7 +1297,5 @@
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Timer timer1;
-        private System.Windows.Forms.TextBox TBPrecio;
-        private System.Windows.Forms.Label label6;
     }
 }

@@ -41,6 +41,15 @@ namespace WindowsFormsApp1.CapaNegocio
             }
         }
 
+        public void RestoreConPermisos(string ruta, int posicion = 1)
+        {
+            using (var context = new MiDbContext())
+            {
+                BackUpDAO backupDAO = new BackUpDAO(context);
+                backupDAO.RestoreConPermisos(ruta, posicion);
+            }
+        }
+
         public void Restore(string ruta, int posicion = 1)
         {
             using (var context = new MiDbContext())

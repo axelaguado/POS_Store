@@ -46,6 +46,8 @@ namespace WindowsFormsApp1.CapaNegocio
             _venta.id_caja = _venta.caja.id_caja;
             _venta.caja = null;
 
+            _venta.estado_venta = true; 
+
             VentaDAO venta = new VentaDAO(_context);
             venta.CrearVenta(_venta);
         }
@@ -102,8 +104,6 @@ namespace WindowsFormsApp1.CapaNegocio
                 {
                     try
                     {  
-                        this.GuardarVenta(nuevaVenta, _context);
-
                         // Con el UPDATE condicionado conseguimos que el stock sea consultado al momento de la modificacion.
 
                         // 2.Ejecutamos el UPDATE atómico directamente en SQL
@@ -133,9 +133,13 @@ namespace WindowsFormsApp1.CapaNegocio
                             // detalle.producto = null;
 
                             // Attach a pleno de producto.
-                            ProductoDAO producto = new ProductoDAO(_context);
-                            producto.AttachProducto(detalle.producto);
+                            // ProductoDAO producto = new ProductoDAO(_context);
+                            // producto.AttachProducto(detalle.producto);
+                            // Nulleada cosmica
+                            detalle.producto = null;
                         }
+
+                        this.GuardarVenta(nuevaVenta, _context);
 
                         // Confirmo y hago attach de los metodos de pago?
                         pago.SetConfirmationPay(nuevaVenta.pagos);
@@ -168,7 +172,7 @@ namespace WindowsFormsApp1.CapaNegocio
         public Movimiento_caja GenerarVueltoPago(Venta nuevaVenta) 
         {
             CN_TipoMovimiento tipo = new CN_TipoMovimiento();
-            Tipo_movimiento tipo_egreso = tipo.ObtenerTipo("Vuelto");
+            Tipo_movimiento tipo_egreso = tipo.ObtenerTipo("Egreso");
 
             if(nuevaVenta.pagos.Sum(p => p.importe_pago) > nuevaVenta.monto_venta)
             {

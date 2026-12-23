@@ -31,10 +31,10 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.LoadInit();
         }
 
-        public ResumenCaja(int id_caja, GestionCajas _formulario)
+        public ResumenCaja(Caja caja, GestionCajas _formulario)
         {
             InitializeComponent();
-            this.cajaResumen = this.GetCajaResumen(id_caja);
+            this.cajaResumen = caja;
             this.gestion_cajas = _formulario;
             this.LoadInit();
         }
@@ -74,7 +74,7 @@ namespace WindowsFormsApp1.CapaPresentacion
         // Cargamos la info inicial en los distintos paneles.
         public void LoadPInfoGeneral()
         {
-            this.LVUsuario.Text = this.cajaResumen.usuario.username;
+            this.LVUsuario.Text = this.cajaResumen.usuario.empleado.nombreCompleto_empleado;
             this.LVCaja.Text = this.cajaResumen.id_caja.ToString();
             this.LVApertura.Text = this.cajaResumen.fecha_apertura.ToString();
             TimeSpan transcurrido = DateTime.Now.Subtract(this.cajaResumen.fecha_apertura);

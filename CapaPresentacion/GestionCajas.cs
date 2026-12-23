@@ -211,11 +211,11 @@ namespace WindowsFormsApp1.CapaPresentacion
                     }
 
                     CN_Caja cn_caja = new CN_Caja();
-                    Caja caja_encontrada = cn_caja.ObtenerCaja(id_caja);
+                    Caja caja_encontrada = cn_caja.ObtenerCajaResumen(id_caja);
 
                     if (caja_encontrada != null)
                     {
-                        ResumenCaja resumen = new ResumenCaja(caja_encontrada.id_caja, this);
+                        ResumenCaja resumen = new ResumenCaja(caja_encontrada, this);
                         resumen.OnVolver += () => this.actual.principal.AbrirFormHijo(this);
                         this.actual.principal.AbrirFormHijo(resumen);
                     }

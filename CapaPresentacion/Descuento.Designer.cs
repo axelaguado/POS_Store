@@ -192,6 +192,7 @@
             this.TBCantidad.Name = "TBCantidad";
             this.TBCantidad.Size = new System.Drawing.Size(147, 26);
             this.TBCantidad.TabIndex = 27;
+            this.TBCantidad.TextChanged += new System.EventHandler(this.TBCantidad_TextChanged);
             this.TBCantidad.Validating += new System.ComponentModel.CancelEventHandler(this.TBCantidad_Validating);
             // 
             // LVPrecioCosto

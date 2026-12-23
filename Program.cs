@@ -32,8 +32,8 @@ namespace WindowsFormsApp1
 
                     if (File.Exists(rutaPlantilla))
                     {
-                        // Reutilizamos tu propio Restore() que ya crea y reubica todo solo
-                        cn_backup.Restore(rutaPlantilla);
+                        // Reutilizamos Restore() que ya crea y reubica todo solo
+                        cn_backup.RestoreConPermisos(rutaPlantilla);
                         MessageBox.Show("Base de datos inicial configurada correctamente.", "Instalación Inicial.", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
                     else

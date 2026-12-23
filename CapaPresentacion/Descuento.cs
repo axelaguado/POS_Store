@@ -31,6 +31,19 @@ namespace WindowsFormsApp1.CapaPresentacion
             this.cts = new CancellationTokenSource();
         }
 
+        public void LimpiarForm() 
+        {
+            producto_seleccionado = null;
+
+            this.CBProducto.SelectedIndex = -1;
+            this.CBProducto.Text = string.Empty;
+
+            this.LVPrecioCosto.Text = "-";
+            this.LVPrecioVentaActual.Text = "-";
+
+            this.LVDescuento.Text = "-";
+        }
+
         private async void CBProdoucto_TextChanged(object sender, EventArgs e)
         {
             // Si se esta cargando el combobox no ejecuto el evento.
@@ -102,6 +115,8 @@ namespace WindowsFormsApp1.CapaPresentacion
 
             this.LVPrecioCosto.Text = this.producto_seleccionado != null? $"${this.producto_seleccionado.precio_costo}" : "-";
             this.LVPrecioVentaActual.Text = this.producto_seleccionado != null ? $"${this.producto_seleccionado.precio_venta}" : "-";
+
+            this.CalcularDescuentoFinal();
         }
 
         public void CargarCBProducto(List<Producto> _lista, string text)
@@ -273,6 +288,9 @@ namespace WindowsFormsApp1.CapaPresentacion
                     textBox.SelectionStart = textBox.Text.Length;
                 }
             }
+
+            this.CalcularDescuentoFinal();
+
         }
 
         private void BTNAgregar_Click(object sender, EventArgs e)
@@ -292,7 +310,8 @@ namespace WindowsFormsApp1.CapaPresentacion
                 };
 
                 this.OnItemAgregado?.Invoke(item); // Lo manda directo al carrito sin cerrar la ventana
-                  
+                MessageBox.Show($"El producto con descuento se agrego al carrito.", "Confirmacion.", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                this.LimpiarForm();
             }
             catch (Exception ex)
             {
@@ -303,6 +322,11 @@ namespace WindowsFormsApp1.CapaPresentacion
         private void BTNVolver_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void TBCantidad_TextChanged(object sender, EventArgs e)
+        {
+            this.CalcularDescuentoFinal();
         }
     }
 }
